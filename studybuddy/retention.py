@@ -9,10 +9,11 @@ step (see ``scripts/purge_stale_data.py`` and the BLOCKED list in the
 audit-fixes progress note — a Render Cron Job, not code).
 
 Scope decisions (documented, not accidental):
-* Purged: exactly the 10 inventory tables with a 90-day line —
+* Purged: exactly the 12 inventory tables with a 90-day line —
   resume/jd/bullet/linkedin analyses, interview sessions,
   communication analyses, aptitude + quiz attempts, career
-  assessments, lab experiments. All have ``created_at``.
+  assessments, lab experiments, daily plans, topic mastery. All have
+  ``created_at``.
 * NOT purged: ResumeVersion, CoverDoc, Portfolio and other saved
   artifacts. Those ARE the "unless you save them" half of the promise:
   a user who saves an analysis as a version/doc keeps it.
@@ -44,6 +45,11 @@ PURGE_TABLES = [
     ("QuizAttempt", "quiz_attempt"),
     ("CareerAssessment", "career_assessment"),
     ("Experiment", "experiment"),
+    # Adaptive Daily Plan (Phase 1+2, 2026-12-05): plan payloads and
+    # diagnostic baselines are transient analyses; they age out with
+    # the rest. Saved progress (XP ledger, streaks) is not purged.
+    ("DailyPlan", "daily_plan"),
+    ("TopicMastery", "topic_mastery"),
 ]
 
 DEFAULT_RETENTION_DAYS = 90

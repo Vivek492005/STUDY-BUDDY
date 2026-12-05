@@ -91,6 +91,9 @@ USER_ID_MODELS = [
     ("LabToolFavorite", "lab_tool_favorites"),
     ("LabPathProgress", "lab_path_progress"),
     ("BenchmarkContribution", "benchmark_contributions"),
+    # Adaptive Daily Plan (Phase 1+2, 2026-12-05).
+    ("DailyPlan", "daily_plans"),
+    ("TopicMastery", "topic_mastery"),
     ("StreakState", "streak_states"),
     ("TractionEvent", "traction_events"),
     ("LeagueMember", "league_members"),

@@ -1,0 +1,36 @@
+{# Today's Plan widget for the Hub (index.html). Rendered only for signed-in
+   users; data loads from GET /api/plan/readiness so the landing page
+   itself stays cheap. Without JS (or on a failed fetch) the link still
+   works — the widget degrades to a plain "Open today's plan" card. #}
+{% if current_user.is_authenticated %}
+<section class="sb-section" aria-label="Today's Plan" id="plan-widget-section">
+    <div class="sb-section-head">
+        <h2 class="sb-section-title">Today's<br>plan.</h2>
+        <p class="sb-section-note" id="plan-widget-readiness">Your next hour, decided by the app.</p>
+    </div>
+    <p id="plan-widget-next">Loading your next step…</p>
+    <p><a class="sb-btn sb-btn--primary" href="{{ url_for('plan.plan_page') }}">Open today's plan →</a></p>
+</section>
+<script nonce="{{ csp_nonce() }}">
+(function () {
+    var next = document.getElementById("plan-widget-next");
+    var readiness = document.getElementById("plan-widget-readiness");
+    if (!next) return;
+    fetch("/api/plan/readiness")
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+            if (!data || !data.ok) { next.textContent = "See what to do next — open today's plan."; return; }
+            var block = data.next_block;
+            if (block) {
+                next.textContent = "Next: " + block.topic_label + " — " + block.slice_count + " " + block.slice_unit + ". " + block.reason;
+            } else {
+                next.textContent = "Today's plan is done — nice work.";
+            }
+            if (data.readiness) {
+                readiness.textContent = data.readiness.label + " — " + data.readiness.basis + ".";
+            }
+        })
+        .catch(function () { next.textContent = "See what to do next — open today's plan."; });
+})();
+</script>
+{% endif %}

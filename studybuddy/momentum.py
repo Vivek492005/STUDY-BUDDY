@@ -1342,6 +1342,12 @@ CAREER_XP_ACTIONS = {
     "lab_run": ("lab_run", 5, "lab_run"),
     "lab_path_step": ("lab_path_step", 10, "lab_path_step"),
     "lab_path_complete": ("lab_path_complete", 25, "lab_path_complete"),
+    # Adaptive Daily Plan (Phase 1+2): finishing a plan block pays like
+    # a Lab path step (ref "plan:<date>:<block index>"); completing the
+    # diagnostic pays like an assessment (ref "diagnostic:<date>").
+    "plan_block_done": ("plan_block_done", 10, "plan_block_done"),
+    "diagnostic_complete": ("diagnostic_completed", 15,
+                            "diagnostic_completed"),
 }
 
 

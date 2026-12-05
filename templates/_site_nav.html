@@ -1,6 +1,6 @@
 {# Shared site navigation (Wave 4 nav redesign).
    Include in place of any hardcoded <header class="b-nav"> block.
-   Reads optional `nav_active`: 'hub' | 'resume' | 'practice' | 'learn' | 'research' | 'career'.
+   Reads optional `nav_active`: 'hub' | 'resume' | 'plan' | 'practice' | 'learn' | 'research' | 'career'.
    Set it before including: {% set nav_active = 'practice' %} #}
 {% set _nav = nav_active|default('') %}
 <header class="b-nav" id="navbar">
@@ -15,6 +15,7 @@
         <nav aria-label="Primary" id="b-nav-menu">
             <ul class="b-nav-links" style="list-style:none;margin:0;padding:0;">
                 <li><a href="{{ url_for('index') }}" class="{{ 'b-active' if _nav == 'hub' }}">{{ _('Hub') }}</a></li>
+                <li><a href="{{ url_for('plan.plan_page') }}" class="{{ 'b-active' if _nav == 'plan' }}">{{ _('Today\'s Plan') }}</a></li>
                 <li><a href="{{ url_for('resume_home') }}" class="{{ 'b-active' if _nav == 'resume' }}">{{ _('Resume') }}</a></li>
                 <li class="b-dropdown">
                     <button type="button" class="b-dropbtn {{ 'b-active' if _nav == 'practice' }}" aria-haspopup="true" aria-expanded="false">{{ _('Practice') }}
