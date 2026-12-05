@@ -2807,7 +2807,15 @@ def _ensure_prod_schema(app):
                         lg.disabled = _saved_disabled.get(name, False)
                 _root.handlers = _saved_root_handlers
                 _root.setLevel(_saved_root_level)
-        except Exception:
+        except BaseException:
+            # BaseException, not Exception: flask_migrate.stamp is wrapped
+            # in @catch_errors, which turns a CommandError into
+            # sys.exit(1) — a SystemExit that sailed straight through the
+            # old `except Exception` and crash-looped the 2026-12-05
+            # revert deploy ("Can't locate revision identified by
+            # 'a7b8c9d0e1f2'"). The stamp is advisory — create_all above
+            # already repaired the schema — so a stamp failure must never
+            # kill boot again.
             log.warning("schema-ensure: alembic stamp skipped", exc_info=True)
         log.info("schema-ensure: production schema verified")
     except Exception:
