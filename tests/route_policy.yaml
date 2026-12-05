@@ -302,10 +302,3 @@
 "/api/health/share-with-mentor": auth
 "/api/health/shared-with": auth
 "/api/health/shared-with/<int:mentor_id>": auth
-"/plan": public
-"/api/plan/replan": public
-"/api/plan/block/<int:index>/done": public
-"/api/plan/diagnostic": public
-"/api/plan/diagnostic/submit": public
-"/api/plan/readiness": auth
-"/api/plan/preferences": auth

@@ -34,8 +34,6 @@ Generated 2026-10-18. Retention defaults per roadmap DECISION D-3 recommendation
 | `star_draft` | `content` | STAR stories | Until user deletes |
 | `roadmap_progress` | `progress_json` | Learning roadmaps | Until user deletes |
 | `career_assessment` | `answers_json`, `result_json` | Assessments | 90 days inactivity |
-| `daily_plan` | `payload` | Adaptive daily plan (blocks, readiness) | 90 days inactivity |
-| `topic_mastery` | `attempts`, `correct`, `mastery` | Diagnostic baseline per topic | 90 days inactivity |
 | `retrospective` | `content` | Weekly retros | Until user deletes |
 | `cert_plan` | `plan_json` | Certification plans | Until user deletes |
 | `study_doc` | `content` | Study documents | Until user deletes |

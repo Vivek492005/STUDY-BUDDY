@@ -73,14 +73,6 @@ PUBLIC_POST_PROBES = {
          "answer": "I am a developer with three years of Python experience",
          "key_points": ["communication"]},
         200, ["score", "rubric", "improvements"]),
-    # Adaptive Daily Plan (Phase 1+2, 2026-12-05). Replan with an empty
-    # body rebuilds the default 60-minute plan; block 0 is unfinished on
-    # a fresh session plan; submit without starting honestly 400s.
-    "/api/plan/replan": ("/api/plan/replan", {}, 200, ["ok", "plan"]),
-    "/api/plan/block/{index}/done": (
-        "/api/plan/block/0/done", {}, 200, ["ok", "block", "duplicate", "xp"]),
-    "/api/plan/diagnostic/submit": (
-        "/api/plan/diagnostic/submit", {}, 400, ["error"]),
 }
 
 
@@ -105,9 +97,8 @@ def test_spec_well_formed():
     ops = list(_operations(spec))
     # 24 paths as of 2026-10-19 + 9 public paths added 2026-10-28
     # (audit fix: the spec now covers the full public /api/* surface)
-    # + /api/traction (live traction tracker, 2026-11-05)
-    # + 6 /api/plan/* paths (Adaptive Daily Plan, Phase 1+2, 2026-12-05).
-    assert len(spec["paths"]) == 40, f"expected 40 /api/* paths, got {len(spec['paths'])}"
+    # + /api/traction (live traction tracker, 2026-11-05).
+    assert len(spec["paths"]) == 34, f"expected 34 /api/* paths, got {len(spec['paths'])}"
     for path, method, op in ops:
         assert path.startswith("/api/"), path
         assert op.get("x-flask-path"), f"{method} {path}: missing x-flask-path"

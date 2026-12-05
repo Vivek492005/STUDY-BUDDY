@@ -445,13 +445,6 @@ class User(UserMixin, db.Model):
     # see migrations/versions/*_session_version.py (Postgres needs the
     # migration — dev SQLite gets it via create_all).
     session_version = db.Column(db.Integer, default=0, nullable=False)
-    # --- Adaptive Daily Plan (Phase 1+2, 2026-12-05) ---
-    # Optional placement/interview target date (no date -> no countdown
-    # UI anywhere) and preferred daily time budget in minutes (15/30/60).
-    # Both nullable; dev SQLite gets them via create_all, prod via the
-    # plan-tables Alembic migration (+ _ensure_prod_schema self-heal).
-    target_date = db.Column(db.Date, nullable=True)
-    daily_minutes = db.Column(db.Integer, nullable=True)
 
     def set_password(self, password):
         self.password_hash = generate_password_hash(password)
@@ -1635,64 +1628,6 @@ class LabPathProgress(db.Model):
                                                       cascade="all, delete-orphan"))
     __table_args__ = (db.UniqueConstraint("user_id", "path", "step",
                                           name="uq_lab_path_user_step"),)
-
-
-class DailyPlan(db.Model):
-    """One adaptive daily plan (Phase 1, 2026-12-05).
-
-    One row per user per IST calendar day. ``payload`` is the engine's
-    plan dict (blocks with topic, slice, reason, deep link, done flags;
-    readiness + blocked notes) — see studybuddy/daily_plan.build_plan.
-    Completion is derived from the payload, so a replan just rewrites
-    the row. Guests never get a row: their plan lives in the session.
-    """
-    __tablename__ = "daily_plan"
-    id = db.Column(db.Integer, primary_key=True)
-    user_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False, index=True)
-    plan_date = db.Column(db.Date, nullable=False, index=True)
-    status = db.Column(db.String(20), default="active", nullable=False)  # active|completed
-    payload = db.Column(db.JSON, nullable=False, default=dict)
-    created_at = db.Column(db.DateTime, default=lambda: datetime.now(UTC), nullable=False)
-    updated_at = db.Column(db.DateTime, default=lambda: datetime.now(UTC),
-                           onupdate=lambda: datetime.now(UTC), nullable=False)
-
-    user = db.relationship("User", backref=db.backref("daily_plans", lazy="dynamic",
-                                                      cascade="all, delete-orphan"))
-    __table_args__ = (db.UniqueConstraint("user_id", "plan_date",
-                                          name="uq_daily_plan_user_date"),)
-
-
-class TopicMastery(db.Model):
-    """Per-topic mastery baseline (Phase 1+2, 2026-12-05).
-
-    One row per (user, topic, source). ``source`` is "diagnostic" (the
-    14-question diagnostic baseline, overwritten on re-take) or
-    "practice" (reserved for a future sync from attempt tables; practice
-    mastery is computed live from DSAProgress / QuizAttempt /
-    AptitudeAttempt / InterviewSession today). ``mastery`` is None when
-    the topic is not assessed — never 0. Diagnostic rows may be
-    self-reported (DSA / interview items), flagged honestly.
-    """
-    __tablename__ = "topic_mastery"
-    id = db.Column(db.Integer, primary_key=True)
-    user_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False, index=True)
-    topic_key = db.Column(db.String(80), nullable=False, index=True)
-    attempts = db.Column(db.Integer, default=0, nullable=False)
-    correct = db.Column(db.Integer, default=0, nullable=False)
-    last_practised = db.Column(db.DateTime, nullable=True)
-    mastery = db.Column(db.Float, nullable=True)
-    source = db.Column(db.String(20), default="diagnostic", nullable=False)
-    self_reported = db.Column(db.Boolean, default=False, nullable=False)
-    created_at = db.Column(db.DateTime, default=lambda: datetime.now(UTC), nullable=False)
-    updated_at = db.Column(db.DateTime, default=lambda: datetime.now(UTC),
-                           onupdate=lambda: datetime.now(UTC), nullable=False)
-
-    user = db.relationship("User", backref=db.backref("topic_mastery", lazy="dynamic",
-                                                      cascade="all, delete-orphan"))
-    __table_args__ = (db.UniqueConstraint("user_id", "topic_key", "source",
-                                          name="uq_topic_mastery_user_topic_source"),
-                      db.Index("ix_topic_mastery_user_topic",
-                               "user_id", "topic_key"))
 
 
 class BenchmarkContribution(db.Model):
@@ -3845,10 +3780,6 @@ def register_routes(app):
     # ---------- ULTIMATE LAB (91 power tools) ----------
     from studybuddy.ultimate_routes import register_ultimate_bp
     register_ultimate_bp(app, limiter)
-
-    # ---------- ADAPTIVE DAILY PLAN (Phase 1+2) ----------
-    from studybuddy.plan_routes import register_plan_bp
-    register_plan_bp(app, limiter)
 
     # ---------- MAIN HUB ----------
     @app.route('/')

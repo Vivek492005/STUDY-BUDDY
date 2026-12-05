@@ -54,22 +54,6 @@ def _seed(app, uid):
                           target="t", created_at=OLD),
             ua.Experiment(user_id=uid, hypothesis="h", change="c",
                           target="t", created_at=RECENT),
-            # Adaptive Daily Plan (Phase 1+2, 2026-12-05): plan payloads
-            # and diagnostic baselines are transient analyses, purged
-            # with the rest. Distinct topic_keys keep the diagnostic
-            # unique constraint (user_id, topic_key, source) happy.
-            ua.DailyPlan(user_id=uid, plan_date=OLD.date(),
-                         status="active", payload={"blocks": []},
-                         created_at=OLD),
-            ua.DailyPlan(user_id=uid, plan_date=RECENT.date(),
-                         status="active", payload={"blocks": []},
-                         created_at=RECENT),
-            ua.TopicMastery(user_id=uid, topic_key="dsa:sorting",
-                            attempts=5, correct=2, source="diagnostic",
-                            created_at=OLD),
-            ua.TopicMastery(user_id=uid, topic_key="quiz:python",
-                            attempts=5, correct=4, source="diagnostic",
-                            created_at=RECENT),
             # Saved artifacts: must NEVER be purged.
             ua.ResumeVersion(user_id=uid, name="keep-me",
                              resume_text="kept resume text",
