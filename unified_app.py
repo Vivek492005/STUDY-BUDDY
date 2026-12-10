@@ -6093,21 +6093,25 @@ def register_routes(app):
                                star_competencies=dict((c[0], c[1]) for c in COMPETENCIES))
 
     # ---------- LIVE TRACTION TRACKER ----------
-    # PUBLIC endpoint: the tracker lives on the public landing page, so
-    # logged-out visitors poll it too. No PII in the response (aggregate
-    # counts only), so no auth is needed.
+    # Aggregate counts only, no PII, so no auth is needed — but since
+    # P0-8 (Batch B, 2026-12-10) the landing page no longer polls it
+    # (the zero-wall showcase was removed), so the limit is tightened
+    # from 6000/hour to 120/hour per key (a 60s poller needs 60/hour;
+    # 2x headroom) and responses carry a 60s public cache header
+    # matching the server-side cache TTL, so repeat hits are cheap.
     @app.route('/api/traction')
-    @limiter.limit("6000 per hour", key_func=_traction_rate_key)
+    @limiter.limit("120 per hour", key_func=_traction_rate_key)
     def api_traction():
         """Live traction metrics — real DB counts, 60s server-side cache.
 
         Fail-open by design (100%-working law): traction.get_traction()
         never raises — on any error it returns the last good payload or
         honest zeros — so this endpoint never 500s for any user, under
-        any condition. Rate limit is generous (6000/hour per key) so a
-        real user polling every 60s can never be locked out.
+        any condition.
         """
-        return jsonify(traction_mod.get_traction())
+        resp = jsonify(traction_mod.get_traction())
+        resp.headers["Cache-Control"] = "public, max-age=60"
+        return resp
 
     # ---------- INDIA SALARY EXPLORER (Wave 1 #8) ----------
     @app.route('/salary')

@@ -72,10 +72,22 @@ def test_dockerfile_uses_gunicorn_conf():
     assert '"--workers"' not in text and '"--timeout"' not in text
 
 
-def test_render_yaml_database_block_present():
-    """The acra-db block is the live wiring until the Neon cutover
-    documented in docs/ops/neon-database-decision.md is verified.
-    Removing it without that cutover breaks production deploys."""
+def test_render_yaml_never_wires_expired_acra_db():
+    """P0-7 (Batch B, 2026-12-10): production is Neon (dashboard-set
+    DATABASE_URL); the Render free database acra-db EXPIRED. This
+    file must never wire DATABASE_URL from it again — applying that
+    Blueprint would break production. No databases block, and
+    DATABASE_URL/SECRET_KEY are dashboard-only (sync: false)."""
     cfg = _load()
-    dbs = {d["name"] for d in cfg.get("databases", [])}
-    assert "acra-db" in dbs
+    assert not cfg.get("databases"), cfg.get("databases")
+    text = (ROOT / "render.yaml").read_text(encoding="utf-8")
+    env_vars = cfg["services"][0]["envVars"]
+    # No env var may be wired from a Render database or generated.
+    for entry in env_vars:
+        assert "fromDatabase" not in entry, entry
+        assert "generateValue" not in entry, entry
+    by_key = {e["key"]: e for e in env_vars}
+    assert by_key["DATABASE_URL"].get("sync") is False
+    assert by_key["SECRET_KEY"].get("sync") is False
+    # The dashboard-is-authoritative warning must stay loud.
+    assert "DASHBOARD" in text and "authoritative" in text

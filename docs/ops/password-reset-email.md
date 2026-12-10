@@ -1,8 +1,14 @@
 # Password reset: email integration follow-up (audit SEC-01)
 
-Status (2026-10-28): **self-service reset is intentionally non-functional
-until an email channel exists.** This is the honest state, not a bug to
-work around by exposing the link.
+Status (2026-12-10, P0-2): **the mailer exists and is wired**
+(`studybuddy/mailer.py`, B-2; reset + registration-verification mail).
+Activation is env-vars only: set `SMTP_USER`, `SMTP_PASSWORD` and
+`MAIL_FROM` (Brevo example in `.env.example`; full table in
+`docs/configuration.md`) in the Render dashboard. Until then the
+mailer is a no-op and self-service reset sends nothing — still never
+expose the link in-page to work around it. Delivery with a real inbox
+has not yet been proven; that proof is part of activation.
+The rest of this document is the 2026-10-28 history of why.
 
 ## What changed and why
 

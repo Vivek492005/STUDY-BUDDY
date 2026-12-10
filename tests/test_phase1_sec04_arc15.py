@@ -34,8 +34,14 @@ class TestRateLimitKeying:
         # ARC-01: limiter moved to app/extensions.py (strangler pattern)
         from app import extensions as ext
         src = inspect.getsource(ext)
-        # SEC-04: global defaults + env-driven storage + user-aware key func
-        assert '"200 per day"' in src and '"60 per hour"' in src
+        # SEC-04 + P0-5 (Batch B): defaults for writes/API, page-view
+        # GETs exempt, generous application ceiling; env-driven
+        # storage + user-aware key func. The old 60/hour + 200/day
+        # on everything (hostel-NAT wall) must not return.
+        assert '"300 per hour"' in src and '"2000 per day"' in src
+        assert '"12000 per hour"' in src
+        assert "default_limits_exempt_when" in src
+        assert '"60 per hour"' not in src.split("limiter = Limiter(")[1]
         assert 'RATELIMIT_STORAGE_URI' in src
         assert 'def _rate_limit_key' in src
         assert 'user:{' in src  # user id preferred when authenticated

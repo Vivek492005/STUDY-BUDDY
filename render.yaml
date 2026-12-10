@@ -1,5 +1,27 @@
-# Render deployment for the AI Career & Research Assistant (Flask + gunicorn).
-# Replaces dashboard-only manual config (P2#19).
+# =====================================================================
+# WARNING — READ BEFORE APPLYING THIS FILE AS A RENDER BLUEPRINT
+# =====================================================================
+# Production is configured in the Render DASHBOARD, and the dashboard
+# is authoritative. Both live services (study-buddy on
+# studdybuddy.online + the second Study_Buddy service) auto-deploy
+# from GitHub main and IGNORE this file. It is kept only as a truthful
+# record of the public service's shape (build/start commands, env var
+# NAMES) for a future rebuild.
+#
+# Do NOT apply it as a Blueprint against the live services without
+# first diffing every value against the dashboard: a Blueprint sync
+# can overwrite dashboard env vars. In particular SECRET_KEY and
+# DATABASE_URL below are `sync: false` (dashboard-only) on purpose —
+# never let a config file generate/rotate SECRET_KEY (it would
+# invalidate every session) or re-point DATABASE_URL.
+#
+# History: this file used to wire DATABASE_URL from the Render free
+# database `acra-db`. That database EXPIRED (Render free Postgres
+# expires after 30 days) and production runs on Neon Postgres
+# (Singapore) set directly in the dashboard. The acra-db wiring was
+# removed 2026-12-10 (P0-7) because applying the old file would have
+# broken production. See docs/ops/neon-database-decision.md.
+# =====================================================================
 services:
   - type: web
     name: study-buddy
@@ -10,25 +32,48 @@ services:
     # exactly once. A previous version declared it twice; in YAML the
     # last block wins, which silently dropped the PYTHON_VERSION pin.
     # tests/test_render_yaml.py fails on duplicate keys.
+    # Every secret below is `sync: false`: the NAME is documented here,
+    # the VALUE lives only in the Render dashboard.
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.0
-      - key: SECRET_KEY
-        generateValue: true
       - key: FLASK_ENV
         value: production
-      - key: GEMINI_API_KEY
-        sync: false # set in the Render dashboard (from Google AI Studio)
-      - key: GOOGLE_CLIENT_ID
-        sync: false # set in the Render dashboard (Google Cloud Console OAuth client)
-      - key: GOOGLE_CLIENT_SECRET
-        sync: false # set in the Render dashboard (Google Cloud Console OAuth client)
-      - key: GITHUB_TOKEN
-        sync: false # optional: raises GitHub API rate limits for the paper constructor
+      - key: SECRET_KEY
+        sync: false # dashboard only; NEVER rotate casually (kills sessions)
       - key: DATABASE_URL
-        fromDatabase:
-          name: acra-db
-          property: connectionString
+        sync: false # Neon direct connection string, dashboard only.
+        # NOT fromDatabase: production is Neon, not Render Postgres.
+      - key: GEMINI_API_KEY
+        sync: false # Google AI Studio
+      - key: GROQ_API_KEY
+        sync: false # optional LLM fallback
+      - key: OPENROUTER_API_KEY
+        sync: false # optional LLM fallback
+      - key: GOOGLE_CLIENT_ID
+        sync: false # Google Cloud Console OAuth client
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false # Google Cloud Console OAuth client
+      - key: GITHUB_TOKEN
+        sync: false # optional: raises GitHub API rate limits
+      - key: FERNET_KEY
+        sync: false # BYOK key encryption; must match across services
+      - key: SMTP_HOST
+        sync: false # Brevo relay (default smtp-relay.brevo.com)
+      - key: SMTP_PORT
+        sync: false # Brevo relay port (default 587)
+      - key: SMTP_USER
+        sync: false # Brevo login email; required for reset/verify mail
+      - key: SMTP_PASSWORD
+        sync: false # Brevo SMTP key; required for reset/verify mail
+      - key: MAIL_FROM
+        sync: false # verified sender; required for reset/verify mail
+      - key: SENTRY_DSN
+        sync: false # optional; no-op when unset
+      - key: RATELIMIT_STORAGE_URI
+        sync: false # optional Redis URL; memory:// when unset
+      - key: STUDYBUDDY_ADMINS
+        sync: false # comma-separated admin emails
     # DEPLOY-FIX (2026-11-05): upgrade pip BEFORE the hashed install.
     # Render's base image ships pip 23.2.1, whose --require-hashes
     # resolver chokes on google-genai's transitive range dep
@@ -49,17 +94,10 @@ services:
     startCommand: gunicorn -c gunicorn.conf.py unified_app:app
     healthCheckPath: /healthz
 
-# DATABASE DECISION — READ BEFORE CHANGING THIS BLOCK (audit SEC-02,
-# 2026-10-28): docs/ops/hosting-plan.md records a decision to use Neon
-# free Postgres because Render free Postgres expires 30 days after
-# creation (14-day grace, then deletion), but this file still wires
-# DATABASE_URL from the Render free database acra-db below. Do NOT edit
-# this block from the config alone: confirm which database production
-# actually uses in the Render dashboard, then follow the migration /
-# cutover steps in docs/ops/neon-database-decision.md. Changing this
-# block without a verified cutover either breaks production deploys
-# (pointing at a Neon database that does not exist yet) or silently
-# re-points a Neon-backed production at Render free Postgres.
-databases:
-  - name: acra-db
-    plan: free
+# No `databases:` block on purpose: production data lives in Neon
+# (external to Render), and the old Render free database acra-db is
+# expired. Declaring a database here would provision/wire the wrong
+# thing. The second live service (Study_Buddy) is deliberately not
+# declared either — its fate (kill vs staging) is a pending founder
+# decision, and declaring it here would pretend this file describes
+# production when the dashboard does.

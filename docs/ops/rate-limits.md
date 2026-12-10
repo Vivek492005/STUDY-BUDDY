@@ -1,12 +1,27 @@
 # Rate limiting: storage, limits, and the per-process caveat
 
-## Current state (2026-10-28, verified from code + config)
+## Current state (2026-12-10, P0-5 — verified from code)
 
-- Enforcement: Flask-Limiter (`app/extensions.py`). Global defaults
-  `200 per day` + `60 per hour`, keyed by user id when authed, else IP
-  (after ProxyFix); stricter per-route limits on auth (10–20/hour),
-  forgot/reset (5–10/hour), and write endpoints (typically 20–30/hour).
-  Clients get `X-RateLimit-Limit/-Remaining/-Reset` headers.
+- Enforcement: Flask-Limiter (`app/extensions.py`), keyed by user id
+  when authed, else IP (after ProxyFix). Three layers:
+  1. **Default bucket `300/hour` + `2000/day`** — writes
+     (POST/PUT/PATCH/DELETE) and every `/api/` request.
+  2. **Page-view GETs exempt from the default bucket** (safe methods
+     on non-API paths, static assets included). The old global
+     `60/hour + 200/day` on *everything* throttled a whole hostel NAT
+     during a campus launch — page loads alone burned the allowance.
+  3. **Application ceiling `12000/hour`** across all routes per key,
+     page views included — a generous anti-scraping backstop
+     (~3.3 req/s sustained from one IP/user), not a browsing limit.
+  Stricter per-route limits are unchanged and now bind as intended:
+  auth (10–20/hour), forgot/reset (5–10/hour), write endpoints
+  (typically 20–60/hour). Clients get
+  `X-RateLimit-Limit/-Remaining/-Reset` headers.
+- Known remaining NAT caveat: the per-route auth limits are keyed by
+  IP for anonymous users, so >10 login attempts/hour from one shared
+  hostel IP still 429s. That is deliberate brute-force protection;
+  revisit (e.g. IP+email keying) only with evidence it bites real
+  users, never by loosening blindly.
 - Storage: `RATELIMIT_STORAGE_URI` from the environment, defaulting to
   `memory://` (in-process). **`render.yaml` does NOT set
   `RATELIMIT_STORAGE_URI`, so production runs on in-memory buckets.**

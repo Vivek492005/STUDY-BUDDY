@@ -38,7 +38,13 @@ class BaseConfig:
     REMEMBER_COOKIE_SAMESITE = "Lax"
     REMEMBER_COOKIE_DURATION = timedelta(days=30)
 
-    RATELIMIT_DEFAULTS = ["200 per day", "60 per hour"]
+    # Rate-limit defaults live ONLY in app/extensions.py (the Limiter
+    # constructor): 300/hour + 2000/day for writes and /api/ requests,
+    # page-view GETs exempt, 12000/hour application ceiling (P0-5).
+    # A RATELIMIT_DEFAULTS key used to sit here, but Flask-Limiter
+    # reads RATELIMIT_DEFAULT — the old key was dead config that
+    # disagreed with reality, so it was removed rather than renamed
+    # into a second source of truth.
 
     # B-5: when the shared store is unreachable (or its free quota is
     # exhausted) Flask-Limiter raises on every request by default — the

@@ -200,23 +200,21 @@ def test_endpoint_zero_data_shows_zero(app):
     assert data["degraded"] is False
 
 
-def test_landing_page_renders_tracker(client):
-    """Landing page carries the live strip (honest 0s before JS fills in)."""
+def test_landing_page_has_no_traction_zero_wall(client):
+    """P0-8 (Batch B, 2026-12-10): the live-traction showcase was
+    removed from the landing page — with single-digit users it was a
+    wall of zeros (anti-social-proof) polling /api/traction from
+    every visitor. The endpoint itself stays (tests above/below);
+    the page must not render or poll the showcase. Honest content
+    proof (verified counts) remains in the hero trust line."""
     resp = client.get("/")
     assert resp.status_code == 200
     html = resp.get_data(as_text=True)
-    assert 'id="traction-grid"' in html
-    assert "LIVE" in html
-    assert 'id="tr-active-today"' in html
-    assert 'id="tr-quizzes-total"' in html
-    assert "Today · 12:00 AM IST onwards" in html
-    # Growth showcase (2026-11-05): slogan + analytics row.
-    assert "sb-traction-showcase" in html
-    assert "Real students. Real growth." in html
-    assert "Every day." in html
-    assert 'id="traction-trend"' in html
-    assert 'id="tr-new-users-week"' in html
-    assert 'id="tr-active-week-delta"' in html
+    assert 'id="traction-grid"' not in html
+    assert "sb-traction-showcase" not in html
+    assert "Real students. Real growth." not in html
+    assert "fetch('/api/traction'" not in html
+    assert "interview questions" in html  # verified-count trust line
 
 
 def test_dashboard_has_no_tracker(client):

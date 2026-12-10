@@ -23,14 +23,23 @@ functional — the privacy differentiator doubles as the reliability story).
 
 ## DR runbook
 
-**RPO:** ≤ 24 h (daily automated `pg_dump`; roadmap: 8 weekly + 3 monthly
-retention, encrypted, off-Render storage — OPS-02 item 5).
+**RPO target:** ≤ 24 h. **Honest status (2026-12-10, P0-4):** the
+nightly backup workflow exists (`.github/workflows/db-backup.yml`:
+`pg_dump` → gpg AES-256 → GitHub artifact, 30-day retention) but is
+**not yet activated** — it needs the `DATABASE_URL` and
+`BACKUP_PASSPHRASE` repo secrets, and fails loudly until they exist.
+Until the first green run *and* a restore drill (§4) are done, treat
+the RPO as **unbounded: there is no verified backup.** This runbook
+previously claimed a daily automated backup that did not exist; that
+claim was wrong. Roadmap after activation: longer retention
+(8 weekly + 3 monthly, off-GitHub storage — OPS-02 item 5).
 **RTO:** ≤ 4 h (redeploy + restore + verify).
 
 ### 1. Restore the database
 
 ```bash
-# newest backup from off-site storage -> local file
+# newest encrypted artifact from GitHub Actions (db-backup-*) -> local file
+gpg --decrypt studybuddy-YYYYMMDD-HHMMSS.dump.gpg > backup.dump
 pg_restore --no-owner --no-acl --clean -d "$NEW_DATABASE_URL" backup.dump
 # verify
 psql "$NEW_DATABASE_URL" -c "SELECT count(*) FROM \"user\";"

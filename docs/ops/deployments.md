@@ -35,7 +35,7 @@ git push origin <previous-tag>   # re-point deploy, or redeploy tag in Render
 
 **Database rollback:** migrations are forward-only. If a deploy shipped a migration:
 1. Do NOT roll the schema back by hand — write a down-migration or a fix-forward migration.
-2. If data was corrupted, restore from the latest automated backup (see `docs/runbooks/dr.md`).
+2. If data was corrupted, restore from the latest nightly backup artifact (see `docs/runbooks/dr.md` — note the backup workflow's activation status recorded there; do not assume a backup exists).
 
 ## Deploy checklist (short form — full list in docs/release-checklist.md)
 

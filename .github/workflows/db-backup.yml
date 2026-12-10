@@ -1,0 +1,112 @@
+# P0-4 (Batch B, 2026-12-10): nightly encrypted database backup.
+#
+# WHY: until this workflow's first green run, STUDY-BUDDY has NO
+# verified backup. Production data lives in Neon Postgres; the DR
+# runbook (docs/runbooks/dr.md) used to claim a daily automated
+# pg_dump that did not exist. This workflow is that backup.
+#
+# ACTIVATION (founder, one-time): add two repo secrets in
+# Settings -> Secrets and variables -> Actions:
+#   DATABASE_URL       Neon DIRECT (non-pooler) connection string —
+#                      the same value the Render services use.
+#                      Dashboard/secrets only, never in the repo.
+#   BACKUP_PASSPHRASE  Long random passphrase for the encryption
+#                      below. Store a copy in your password manager:
+#                      without it the backups are unrecoverable.
+# Until both exist, every run FAILS LOUDLY (by design — a backup job
+# that silently no-ops is worse than none, because it looks done).
+#
+# WHAT: pg_dump (custom format) -> gpg symmetric AES-256 encryption
+# -> workflow artifact, 30-day retention. The plaintext dump is
+# deleted before upload; only the .gpg file leaves the runner.
+# pg_dump runs from the postgres:18 image so the client is never
+# older than the Neon server (an older pg_dump refuses to dump a
+# newer server). DATABASE_URL is passed via the environment, never
+# on a command line.
+#
+# RESTORE (drill this before trusting it — see docs/runbooks/dr.md):
+#   gpg --decrypt studybuddy-YYYYMMDD-HHMMSS.dump.gpg > backup.dump
+#   pg_restore --no-owner --no-acl --clean -d "$NEW_DATABASE_URL" backup.dump
+#
+# Retention note: GitHub artifacts expire after 30 days here, so this
+# gives a rolling month of nightly backups. Longer/off-GitHub
+# retention is a later decision, not silently assumed.
+name: Nightly database backup (P0-4)
+
+on:
+  schedule:
+    # 21:30 UTC = 03:00 IST — quiet hours for the Indian audience.
+    - cron: "30 21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: db-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check required secrets (fail loudly, never silently skip)
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          missing=0
+          if [ -z "$DATABASE_URL" ]; then
+            echo "::error::DATABASE_URL secret is not set. Add it in Settings -> Secrets and variables -> Actions (Neon DIRECT connection string, same value as the Render services). No backup was taken."
+            missing=1
+          fi
+          if [ -z "$BACKUP_PASSPHRASE" ]; then
+            echo "::error::BACKUP_PASSPHRASE secret is not set. Add a long random passphrase in Settings -> Secrets and variables -> Actions, and keep a copy in your password manager. No backup was taken."
+            missing=1
+          fi
+          if [ "$missing" = "1" ]; then
+            exit 1
+          fi
+          echo "Both backup secrets are present."
+
+      - name: Dump database (pg_dump, custom format)
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          set -euo pipefail
+          STAMP="$(date -u +%Y%m%d-%H%M%S)"
+          echo "BACKUP_STAMP=$STAMP" >> "$GITHUB_ENV"
+          docker run --rm -e DATABASE_URL postgres:18-alpine \
+            sh -c 'pg_dump --format=custom --no-owner --no-acl "$DATABASE_URL"' \
+            > "studybuddy-$STAMP.dump"
+          if [ ! -s "studybuddy-$STAMP.dump" ]; then
+            echo "::error::pg_dump produced an empty file. No backup was taken."
+            exit 1
+          fi
+          ls -lh "studybuddy-$STAMP.dump"
+
+      - name: Encrypt dump (gpg symmetric AES-256) and delete plaintext
+        env:
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$BACKUP_PASSPHRASE" | gpg --batch --yes \
+            --pinentry-mode loopback --passphrase-fd 0 \
+            --symmetric --cipher-algo AES256 \
+            --output "studybuddy-$BACKUP_STAMP.dump.gpg" \
+            "studybuddy-$BACKUP_STAMP.dump"
+          rm -f "studybuddy-$BACKUP_STAMP.dump"
+          if [ ! -s "studybuddy-$BACKUP_STAMP.dump.gpg" ]; then
+            echo "::error::Encryption produced an empty file. No backup was taken."
+            exit 1
+          fi
+          ls -lh "studybuddy-$BACKUP_STAMP.dump.gpg"
+
+      - name: Upload encrypted backup artifact (30-day retention)
+        uses: actions/upload-artifact@v6
+        with:
+          name: db-backup-${{ env.BACKUP_STAMP }}
+          path: studybuddy-${{ env.BACKUP_STAMP }}.dump.gpg
+          retention-days: 30
+          if-no-files-found: error
