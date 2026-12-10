@@ -281,6 +281,32 @@ def _gemini_generate(prompt: str) -> str:
     return app_mod.call_gemini_direct(prompt)
 
 
+class ConsentRequired(AIError):
+    """The account has not consented (or withdrew consent) to LLM use."""
+
+
+def _consent_allows(user_id: int) -> bool:
+    """P0-10: True only with a current-version LLM consent record.
+
+    Fail-closed: any lookup problem counts as no consent. The consent
+    model lives in unified_app; imported lazily to avoid a cycle.
+    """
+    try:
+        from flask import has_app_context
+        if not has_app_context():
+            return False
+        import unified_app as app_mod
+        consent = app_mod.LLMConsent.query.filter_by(
+            user_id=user_id).first()
+        return (consent is not None
+                and consent.policy_version
+                == app_mod.CONSENT_POLICY_VERSION)
+    except Exception:
+        log.warning("llm consent check failed; failing closed",
+                    exc_info=True)
+        return False
+
+
 def _model_for(provider_name: str) -> str:
     """Map a gateway provider key to the model id for the LLM ledger.
 
@@ -319,9 +345,21 @@ def generate(
     LLM-03: pass _llm_user_id (int) + _llm_feature (str) to enforce the
     daily quota / monthly budget ledger. Raises QuotaExceeded when exhausted
     (callers catch it and render the rule-based UX). When _llm_user_id is
-    None (system call / not logged in) the guard is a no-op.
+    None (system call / not logged in) the per-user guard is a no-op, but
+    the global daily circuit-breaker still applies.
+
+    P0-10: when _llm_user_id is given, LLM consent is enforced here —
+    the single choke point every provider path passes through. No
+    current consent record (never given, withdrawn, or stale policy
+    version) raises ConsentRequired before any cache/provider access,
+    so callers fall back to rule-based results.
     """
-    # LLM-03: quota/budget guard (no-op when _llm_user_id is None)
+    if _llm_user_id is not None and not _consent_allows(_llm_user_id):
+        raise ConsentRequired(
+            "AI features need your consent first. Review the AI data-use "
+            "notice under Profile to enable them; rule-based results "
+            "are shown meanwhile.")
+    # LLM-03: quota/budget guard (per-user part no-ops when id is None)
     from studybuddy.llm_ledger import guard_llm_action, log_llm_action
     guard_llm_action(_llm_user_id, _llm_feature)
     # LLM-06: Pre-LLM redaction

@@ -134,3 +134,38 @@ def send_password_reset_email(to_addr: str, reset_link: str) -> bool:
         "<p>— STUDY-BUDDY</p>"
     )
     return send_mail(to_addr, RESET_SUBJECT, text_body, html_body)
+
+
+VERIFY_SUBJECT = "Verify your STUDY-BUDDY email"
+
+
+def send_verification_email(to_addr: str, verify_link: str) -> bool:
+    """Send the email-ownership verification link (SEC-09 / P0-1).
+
+    Same contract as the reset mailer: best-effort, never raises, never
+    logs the recipient or the link. The link is built by the caller.
+    """
+    if not to_addr or not verify_link:
+        log.warning("send_verification_email called without address/link.")
+        return False
+    text_body = (
+        "Hi,\n\n"
+        "Welcome to STUDY-BUDDY. Please confirm this is your email "
+        "address by opening the link below. The link expires in 24 "
+        "hours.\n\n"
+        f"{verify_link}\n\n"
+        "If you did not create a STUDY-BUDDY account, ignore this "
+        "email — no account will be activated for this address.\n\n"
+        "— STUDY-BUDDY"
+    )
+    html_body = (
+        "<p>Hi,</p>"
+        "<p>Welcome to STUDY-BUDDY. Please confirm this is your email "
+        "address by clicking the link below. The link expires in 24 "
+        "hours.</p>"
+        f'<p><a href="{verify_link}">Verify your email</a></p>'
+        "<p>If you did not create a STUDY-BUDDY account, ignore this "
+        "email — no account will be activated for this address.</p>"
+        "<p>— STUDY-BUDDY</p>"
+    )
+    return send_mail(to_addr, VERIFY_SUBJECT, text_body, html_body)

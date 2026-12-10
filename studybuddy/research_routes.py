@@ -674,7 +674,7 @@ def litreview_generate():
             return call_gemini_ai(
                 "Polish this academic synthesis paragraph for clarity and flow. "
                 "Do not add new claims or citations; keep every [Title, p.X] "
-                "marker exactly as-is:\n\n" + text)
+                "marker exactly as-is:\n\n" + text, feature="lit_review")
 
         review = lr_generate_review(
             docs, paper_metas=_review_paper_metas(current_user.id, docs),

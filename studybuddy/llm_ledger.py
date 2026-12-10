@@ -39,6 +39,11 @@ UTC = timezone.utc
 DEFAULT_DAILY_QUOTA = 20
 ENV_DAILY_QUOTA = "LLM_DAILY_QUOTA"
 ENV_MONTHLY_BUDGET_USD = "LLM_MONTHLY_BUDGET_USD"
+# P0-11: global daily circuit-breaker across ALL users (incl. anonymous).
+# Free-tier provider quotas are shared by everyone; one abuser must not
+# be able to burn the whole day's allowance. 0 = unlimited (not advised).
+DEFAULT_GLOBAL_DAILY_CAP = 1000
+ENV_GLOBAL_DAILY_CAP = "LLM_GLOBAL_DAILY_CAP"
 
 BUDGET_ALERT_LEVELS = (50, 80, 100)
 
@@ -56,6 +61,9 @@ COST_PER_MTOK = {
 # (month_key, level) pairs already alerted on, per process (ARC-14: not shared
 # across workers — worst case a level logs twice, once per worker).
 _alerted: set[tuple[str, int]] = set()
+
+# UTC days the global breaker already alerted on, per process.
+_breaker_alerted: set[str] = set()
 
 # Set once a missing table is lazily created (dev/test SQLite safety net).
 _table_ensured = False
@@ -108,6 +116,19 @@ def daily_quota() -> int:
         return max(1, int(os.getenv(ENV_DAILY_QUOTA, str(DEFAULT_DAILY_QUOTA))))
     except (TypeError, ValueError):
         return DEFAULT_DAILY_QUOTA
+
+
+def global_daily_cap() -> int:
+    """Global AI-action cap per UTC day (env LLM_GLOBAL_DAILY_CAP).
+
+    Default 1000; 0 disables the breaker. Invalid values fall back to
+    the default (never crash, never silently unlimited).
+    """
+    try:
+        return max(0, int(os.getenv(ENV_GLOBAL_DAILY_CAP,
+                                     str(DEFAULT_GLOBAL_DAILY_CAP))))
+    except (TypeError, ValueError):
+        return DEFAULT_GLOBAL_DAILY_CAP
 
 
 def monthly_budget_usd() -> float:
@@ -164,9 +185,16 @@ def log_llm_action(user_id, feature, provider="", model="",
     providers), they are estimated from character counts (~4 chars/token);
     pass explicit counts when available.
 
-    Anonymous/system calls (user_id None) are not metered: no-op.
+    Anonymous/system calls (user_id None) ARE recorded with a NULL
+    user_id so the global daily circuit-breaker counts them too
+    (P0-11); they just don't consume anyone's per-user quota.
+    Outside a Flask app context there is no DB to write to: no-op.
     """
-    if user_id is None:
+    try:
+        from flask import has_app_context
+        if not has_app_context():
+            return None
+    except Exception:
         return None
     if not tokens_in and prompt_chars:
         tokens_in = _estimate_tokens(prompt_chars)
@@ -210,6 +238,18 @@ def actions_used_today(user_id, now=None) -> int:
         LLMUsage.query
         .filter(LLMUsage.user_id == user_id,
                 LLMUsage.created_at >= start,
+                LLMUsage.created_at < end)
+        .count()
+    )
+
+
+def global_actions_today(now=None) -> int:
+    """All ledger rows today (every user + anonymous) — breaker input."""
+    _ensure_table()
+    start, end = _day_bounds_utc(now)
+    return (
+        LLMUsage.query
+        .filter(LLMUsage.created_at >= start,
                 LLMUsage.created_at < end)
         .count()
     )
@@ -300,12 +340,40 @@ def guard_llm_action(user_id, feature="generate") -> int:
     """Enforce quota + budget before an AI call. Returns actions remaining.
 
     Raises:
-        QuotaExceeded: monthly budget spent (rule-based fallback) or the
-            user's daily quota is exhausted. Callers catch this and render
-            the rule-based UX with a clear banner (LLM-09).
+        QuotaExceeded: global daily circuit-breaker tripped, monthly
+            budget spent (rule-based fallback), or the user's daily
+            quota is exhausted. Callers catch this and render the
+            rule-based UX with a clear banner (LLM-09).
     """
+    # P0-11: global daily circuit-breaker — applies to anonymous and
+    # system calls too, since provider free-tier quota is shared.
+    # Needs the DB, so it only runs inside an app context (always true
+    # for real requests; unit tests without a context skip it).
+    cap = global_daily_cap()
+    if cap > 0:
+        try:
+            from flask import has_app_context
+            in_context = has_app_context()
+        except Exception:
+            in_context = False
+        if in_context and global_actions_today() >= cap:
+            day_key = datetime.now(UTC).strftime("%Y-%m-%d")
+            if day_key not in _breaker_alerted:
+                _breaker_alerted.add(day_key)
+                # Founder alert hook: no alert channel is wired yet
+                # (monitoring is a later batch), so this ERROR log is
+                # the signal — grep for LLM_GLOBAL_BREAKER.
+                log.error(
+                    "LLM_GLOBAL_BREAKER tripped: %d AI actions today "
+                    "reached cap LLM_GLOBAL_DAILY_CAP=%d; serving "
+                    "rule-based results until midnight UTC.",
+                    global_actions_today(), cap)
+            raise QuotaExceeded(
+                "AI features have reached today's overall usage limit "
+                "— showing rule-based results. The limit resets at "
+                "midnight UTC.")
     if user_id is None:
-        # Not logged in / system call: nothing to meter against; allow.
+        # Not logged in / system call: no per-user quota to meter.
         return daily_quota()
     if rule_based_fallback_active():
         maybe_alert_budget()

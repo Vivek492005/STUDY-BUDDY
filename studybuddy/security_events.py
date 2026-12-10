@@ -37,6 +37,9 @@ EVENT_TYPES = frozenset({
     # account_exists boolean for abuse detection. The boolean is
     # internal-only — the user-facing response never reveals it.
     "register_attempt",
+    # P0-1 (2026-12-10): verified Google identity claimed an
+    # unverified password account; prior password was revoked.
+    "google_claim_unverified_account",
 })
 
 # Keys that must never appear in details (defense in depth — callers

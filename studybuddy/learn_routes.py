@@ -142,7 +142,7 @@ def _learn_ai_tip(prompt, fallback):
     try:
         raw = call_gemini_ai(
             "You are a concise study coach. In 2-3 sentences, give one "
-            "actionable study tip. No preamble, no bullet list.\n" + prompt[:1500])
+            "actionable study tip. No preamble, no bullet list.\n" + prompt[:1500], feature="learn_tip")
         tip = (raw or "").strip()
         if len(tip) >= 20:
             return tip[:600], True

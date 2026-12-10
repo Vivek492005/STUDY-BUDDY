@@ -270,7 +270,7 @@ def test_research_chat_saves_session_when_logged_in(client, app, monkeypatch):
     import unified_app
     monkeypatch.setattr(unified_app, "_ai_ready", lambda: True)
     monkeypatch.setattr(unified_app, "call_gemini_ai",
-                        lambda prompt: "## Summary\nThis is a test answer.")
+                        lambda prompt, **kw: "## Summary\nThis is a test answer.")
 
     register(client)
     login(client)
@@ -304,7 +304,7 @@ def test_research_chat_saves_session_when_logged_in(client, app, monkeypatch):
 def test_research_session_new_doc_starts_new_session(client, app, monkeypatch):
     import unified_app
     monkeypatch.setattr(unified_app, "_ai_ready", lambda: True)
-    monkeypatch.setattr(unified_app, "call_gemini_ai", lambda prompt: "answer")
+    monkeypatch.setattr(unified_app, "call_gemini_ai", lambda prompt, **kw: "answer")
 
     register(client)
     login(client)

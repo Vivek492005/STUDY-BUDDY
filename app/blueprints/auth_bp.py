@@ -23,6 +23,7 @@ from unified_app import (  # noqa: E402
     User,
     _google_configured,
     _rotate_session_on_login,
+    _send_verification_email,
     check_password_policy,
     db,
     is_safe_next,
@@ -64,17 +65,20 @@ def register():
                 # redirect, same flash, no auto-login either way (an
                 # auto-logged-in new account vs a login redirect for
                 # an existing one would still distinguish them).
-                # There is no mailer yet, so no "check your inbox"
-                # promise is made — the message is true for both cases
-                # (a new account was just created; an existing one was
-                # already ready). Existence is recorded only in the
-                # internal security log, never in the response.
+                # Existence is recorded only in the internal security
+                # log, never in the response.
+                # P0-1: a NEW account gets a verification link by email
+                # (best-effort; the link is never shown in-page). The
+                # account stays unverified until the link is opened,
+                # which is what makes Google auto-linking safe to gate
+                # on email_verified.
                 existing = User.query.filter_by(email=email).first()
                 if existing is None:
                     user = User(name=name, email=email)
                     user.set_password(password)
                     db.session.add(user)
                     db.session.commit()
+                    _send_verification_email(user)
                 else:
                     user = existing
                 log_security_event("register_attempt", user_id=user.id,

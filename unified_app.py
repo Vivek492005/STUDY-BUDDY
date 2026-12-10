@@ -36,6 +36,7 @@ from flask import (
     Flask,
     Response,
     abort,
+    current_app,
     flash,
     jsonify,
     redirect,
@@ -2597,18 +2598,52 @@ def _register_google_oauth(app):
     )
 
 
+def _send_verification_email(user):
+    """Best-effort: mail the email-ownership verification link (P0-1).
+
+    The link is delivered ONLY by email — it is never flashed in-page
+    or logged (the old /resend-verification flashed it to whoever was
+    logged in, which made ``email_verified`` prove nothing). Returns
+    True when the mailer accepted the message; never raises, so a
+    mail failure can never break registration.
+    """
+    try:
+        from studybuddy.mailer import send_verification_email
+        token = generate_email_token(user.id, current_app.config['SECRET_KEY'])
+        link = url_for('verify_email', token=token, _external=True)
+        sent = send_verification_email(user.email, link)
+        log.info("verification_email_issued user_id_hash=%s sent=%s",
+                 _safe_user_ref_id(user.id), sent)
+        return sent
+    except Exception:
+        log.warning("verification email failed", exc_info=True)
+        return False
+
+
 def _process_google_login(userinfo):
     """Find-or-create the user for a verified Google identity.
 
-    Never creates a duplicate account for the same email: an existing
-    password user with the same email gets their Google identity linked.
+    P0-1 (account pre-hijack fix): a Google identity may only merge
+    into an existing password account when that account's email
+    ownership was already proven (``email_verified is True``). If the
+    existing account is UNVERIFIED, Google has just proven the person
+    signing in owns the email, while the password on file proves
+    nothing — it may belong to an attacker who squatted the address.
+    So the verified identity wins the account and the unverified
+    credentials are revoked: password replaced with an unusable
+    random secret, all existing sessions invalidated. The legitimate
+    owner keeps access via Google and can set a new password through
+    the email reset flow; an attacker's password stops working.
+
     Returns (user, is_new). Raises ValueError on unverifiable identity.
     """
     sub = (userinfo.get("sub") or "").strip()
     email = (userinfo.get("email") or "").strip().lower()
     if not sub or not email or "@" not in email:
         raise ValueError("Google did not return a verifiable identity. Please try again.")
-    if userinfo.get("email_verified") is False:
+    # Strict: only an explicit True counts as verified (missing/None
+    # used to pass, which weakened the one check that mattered).
+    if userinfo.get("email_verified") is not True:
         raise ValueError("Your Google email is not verified. Please verify it and try again.")
 
     user = User.query.filter_by(google_sub=sub).first()
@@ -2616,25 +2651,53 @@ def _process_google_login(userinfo):
         return user, False
     user = User.query.filter_by(email=email).first()
     if user:
+        if user.google_sub and user.google_sub != sub:
+            # Email already bound to a different Google identity:
+            # refuse rather than silently rebind.
+            raise ValueError(
+                "This email is already linked to a different Google "
+                "account. Please sign in with that account or use "
+                "your password.")
         user.google_sub = sub
         if not user.avatar_url:
             user.avatar_url = (userinfo.get("picture") or "")[:512] or None
-        db.session.commit()
-        log.info("Linked Google identity to existing account %s", email)
+        if user.email_verified:
+            # Both sides proved ownership — plain link, password stays.
+            db.session.commit()
+            log.info("Linked Google identity to verified account "
+                     "user_id_hash=%s", _safe_user_ref_id(user.id))
+        else:
+            # Unverified password account + verified Google identity:
+            # revoke the unverified credentials (pre-hijack defence).
+            user.email_verified = True
+            user.email_verified_at = datetime.now(UTC)
+            user.set_password(secrets.token_hex(32))
+            user.session_version = (user.session_version or 0) + 1
+            db.session.commit()
+            log.warning(
+                "Google sign-in claimed unverified account; prior "
+                "password revoked user_id_hash=%s",
+                _safe_user_ref_id(user.id))
+            log_security_event(
+                "google_claim_unverified_account", user_id=user.id)
         return user, False
     # Brand-new account. The password hash is a random secret that can never
     # validate, so this account is Google-sign-in-only (password_hash stays
-    # NOT NULL, no schema change needed).
+    # NOT NULL, no schema change needed). Google proved email ownership,
+    # so the account starts verified.
     user = User(
         name=(userinfo.get("name") or email.split("@")[0])[:120],
         email=email,
         google_sub=sub,
         avatar_url=(userinfo.get("picture") or "")[:512] or None,
+        email_verified=True,
+        email_verified_at=datetime.now(UTC),
     )
     user.set_password(secrets.token_hex(32))
     db.session.add(user)
     db.session.commit()
-    log.info("Created account via Google sign-in: %s", email)
+    log.info("Created account via Google sign-in user_id_hash=%s",
+             _safe_user_ref_id(user.id))
     return user, True
 
 
@@ -3379,7 +3442,7 @@ def _jd_match_suggestions(report, jd_text):
     # Robust JSON parsing: strip fences, retry once (constructor pattern).
     for _attempt in range(2):
         try:
-            raw = call_gemini_ai(prompt)
+            raw = call_gemini_ai(prompt, feature="jd_match")
         except GeminiError as e:
             log.warning("JD-match suggestions: Gemini unavailable: %s", e)
             return fallback, False
@@ -3431,7 +3494,7 @@ def _linkedin_suggestions(report, fields):
     )
     for _attempt in range(2):
         try:
-            raw = call_gemini_ai(prompt)
+            raw = call_gemini_ai(prompt, feature="linkedin")
         except GeminiError as e:
             log.warning("LinkedIn suggestions: Gemini unavailable: %s", e)
             return fallback, False
@@ -3481,7 +3544,7 @@ def _interview_feedback(scored_answers, questions):
     )
     for _attempt in range(2):
         try:
-            raw = call_gemini_ai(prompt)
+            raw = call_gemini_ai(prompt, feature="interview")
         except GeminiError as e:
             log.warning("Interview feedback: Gemini unavailable: %s", e)
             return fallback, False
@@ -3528,7 +3591,7 @@ def _coach_polish(report, text):
     )
     for _attempt in range(2):
         try:
-            raw = call_gemini_ai(prompt)
+            raw = call_gemini_ai(prompt, feature="coach")
         except GeminiError as e:
             log.warning("Coach polish: Gemini unavailable: %s", e)
             return fallback_cleaned, fallback_drills, False
@@ -3576,7 +3639,7 @@ def _assessment_explanations(clusters):
     ).format(summaries, ", ".join(c["id"] for c in clusters))
     for _attempt in range(2):
         try:
-            raw = call_gemini_ai(prompt)
+            raw = call_gemini_ai(prompt, feature="assessment")
         except GeminiError as e:
             log.warning("Assessment explanations: Gemini unavailable: %s", e)
             return clusters, False
@@ -3624,7 +3687,7 @@ def _rewrite_bullet_ai(bullet):
     )
     for _attempt in range(2):
         try:
-            raw = call_gemini_ai(prompt)
+            raw = call_gemini_ai(prompt, feature="rewrite_bullet")
         except GeminiError as e:
             log.warning("Bullet rewrite: Gemini unavailable: %s", e)
             return fallback, False
@@ -3670,7 +3733,7 @@ def _generate_cover_ai(resume_text, jd_text, tone):
     )
     for _attempt in range(2):
         try:
-            raw = call_gemini_ai(prompt)
+            raw = call_gemini_ai(prompt, feature="cover_letter")
         except GeminiError as e:
             log.warning("Cover generator: Gemini unavailable: %s", e)
             return fallback, False
@@ -4007,14 +4070,17 @@ def register_routes(app):
 
     @app.route('/resend-verification', methods=['POST'])
     @login_required
+    @limiter.limit("5 per hour")
     def resend_verification():
-        # In production, send email via mailer. For now, flash the link
-        # (dev mode). Production should integrate with email service.
-        token = generate_email_token(current_user.id, app.config['SECRET_KEY'])
-        link = url_for('verify_email', token=token, _external=True)
-        log.info("verification_link_issued user_id_hash=%s",
-                 _safe_user_ref_id(current_user.id))
-        flash(f'Verification link: {link}', 'info')
+        # P0-1: the link goes ONLY to the account's email inbox. The old
+        # code flashed it to whoever was logged in ("dev mode"), which
+        # let anyone "verify" an email they did not own and fed the
+        # account pre-hijack chain. Never flash or log the link.
+        if current_user.email_verified:
+            flash('Your email is already verified.', 'info')
+            return redirect(url_for('dashboard'))
+        _send_verification_email(current_user)
+        flash('A verification link has been sent to your email.', 'info')
         return redirect(url_for('dashboard'))
 
     # ---------- SEC-09: Password reset ----------
@@ -4256,7 +4322,12 @@ def register_routes(app):
         try:
             LLMConsent.query.filter_by(user_id=current_user.id).delete()
             db.session.commit()
-            flash('AI consent withdrawn. AI features are now disabled for your account.', 'info')
+            # P0-10: this is now true — consent is enforced at the AI
+            # gateway choke point (studybuddy/ai_gateway.py), so AI
+            # calls for this account are blocked until re-consent.
+            flash('AI consent withdrawn. AI features are now disabled '
+                  'for your account; rule-based results still work.',
+                  'info')
         except Exception:
             db.session.rollback()
         return redirect(url_for('profile'))
@@ -5791,7 +5862,7 @@ def register_routes(app):
         )
         for _attempt in range(2):
             try:
-                raw = call_gemini_ai(prompt)
+                raw = call_gemini_ai(prompt, feature="star")
             except GeminiError as e:
                 log.warning("STAR suggestions: Gemini unavailable: %s", e)
                 return fallback, False
@@ -8446,7 +8517,7 @@ border-bottom:1px solid #ccc;padding-bottom:4px}}a{{color:#2447ff}}
             """
 
             try:
-                response_text = call_gemini_ai(prompt)
+                response_text = call_gemini_ai(prompt, feature="chat_research")
             except GeminiError as e:
                 return jsonify({'error': str(e)}), 502
 
@@ -8567,7 +8638,7 @@ border-bottom:1px solid #ccc;padding-bottom:4px}}a{{color:#2447ff}}
             while attempts < 2 and analysis is None:
                 attempts += 1
                 try:
-                    response_text = call_gemini_ai(prompt)
+                    response_text = call_gemini_ai(prompt, feature="constructor")
                 except GeminiError as e:
                     return jsonify({'error': str(e)}), 502
                 try:
@@ -9186,15 +9257,34 @@ def call_gemini_direct(prompt, max_attempts=4):
         "The AI service is temporarily unavailable. Please try again shortly.")
 
 
-def call_gemini_ai(prompt, max_attempts=4):
+def call_gemini_ai(prompt, max_attempts=4, feature="generate"):
     """AI generation via the multi-provider gateway (Gemini -> Groq -> OpenRouter).
 
     Keeps the historic name so all call sites work unchanged; failures raise
     GeminiError with user-safe messages, as before.
+
+    P0-10/P0-11: the signed-in user's id is threaded through so the
+    gateway can enforce LLM consent and the daily quota / budget ledger
+    on the main path (previously no call site passed it, so both
+    controls were dead code). Anonymous/system calls pass None and are
+    metered only against the global daily circuit-breaker.
     """
     from studybuddy import ai_gateway
+    from studybuddy.llm_ledger import QuotaExceeded
+    user_id = None
     try:
-        return ai_gateway.generate(prompt)
+        from flask import has_request_context
+        if has_request_context() and current_user.is_authenticated:
+            user_id = current_user.id
+    except Exception:
+        user_id = None
+    try:
+        return ai_gateway.generate(prompt, _llm_user_id=user_id,
+                                   _llm_feature=feature)
+    except QuotaExceeded as e:
+        # Rule-based fallback at every call site keys off GeminiError;
+        # never let a quota refusal escape as a 500.
+        raise GeminiError(str(e))
     except ai_gateway.AIError as e:
         raise GeminiError(str(e))
 

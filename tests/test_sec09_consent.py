@@ -8,13 +8,10 @@ What is covered here (honest scope):
   "AI consent" prompt in the shared nav; anonymous users never
   do (consent is a per-account record).
 
-What is NOT covered here: route-level enforcement. No AI route
-currently checks consent (``_llm_consent_given`` is only read by the
-template context processor), and the LLM surface has no central choke
-point (``call_gemini_ai`` sites + ``ai_gateway`` + per-module clients),
-so per-route gating needs an AI-route inventory first. See the
-audit-fixes progress note for the exact follow-up. This file must not
-be read as claiming every AI route enforces consent.
+What is NOT covered here: gateway enforcement itself — that landed
+in Phase 1 Batch A (P0-10, 2026-12-10) and is covered by
+tests/test_batch_a_security.py (no/withdrawn consent blocks
+ai_gateway.generate before any provider call).
 """
 
 from tests.conftest import login, register

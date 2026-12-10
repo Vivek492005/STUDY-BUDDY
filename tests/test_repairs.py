@@ -160,7 +160,7 @@ def test_chat_history_included_in_prompt(client, monkeypatch):
     monkeypatch.setattr(unified_app, "_ai_ready", lambda: True)
     captured = {}
     monkeypatch.setattr(unified_app, "call_gemini_ai",
-                        lambda prompt: captured.setdefault("prompt", prompt) or "answer")
+                        lambda prompt, **kw: captured.setdefault("prompt", prompt) or "answer")
     history = [{"role": "user", "content": "what is attention?"},
                {"role": "assistant", "content": "attention is a mechanism"}]
     resp = client.post("/api/chat_research",
@@ -180,7 +180,7 @@ def test_chat_missing_message_rejected(client, monkeypatch):
     monkeypatch.setattr(unified_app, "_ai_ready", lambda: True)
     called = []
     monkeypatch.setattr(unified_app, "call_gemini_ai",
-                        lambda prompt: called.append(prompt) or "x")
+                        lambda prompt, **kw: called.append(prompt) or "x")
     for payload in [{}, {"message": ""}, {"message": "   "}, {"document_text": "doc"}]:
         resp = client.post("/api/chat_research", json=payload)
         assert resp.status_code == 400
@@ -191,7 +191,7 @@ def test_chat_gemini_failure_is_502_not_500(client, monkeypatch):
     _login(client)
     monkeypatch.setattr(unified_app, "_ai_ready", lambda: True)
     monkeypatch.setattr(unified_app, "call_gemini_ai",
-                        lambda prompt: (_ for _ in ()).throw(GeminiError("down")))
+                        lambda prompt, **kw: (_ for _ in ()).throw(GeminiError("down")))
     resp = client.post("/api/chat_research",
                        json={"message": "hi", "document_text": "doc"})
     assert resp.status_code == 502
@@ -233,7 +233,7 @@ def test_constructor_malformed_json_never_500s(client, monkeypatch):
     # P1#5: model returns garbage twice -> friendly 502, never 500.
     monkeypatch.setattr(unified_app, "_ai_ready", lambda: True)
     monkeypatch.setattr(unified_app, "_fetch_repo_data", lambda o, r: _FAKE_REPO)
-    monkeypatch.setattr(unified_app, "call_gemini_ai", lambda prompt: "not json at all {{{")
+    monkeypatch.setattr(unified_app, "call_gemini_ai", lambda prompt, **kw: "not json at all {{{")
     resp = client.post("/api/constructor_generate",
                        json={"repo_url": "https://github.com/octo/hello"})
     assert resp.status_code == 502
@@ -245,7 +245,7 @@ def test_constructor_parses_fenced_json_and_uses_real_stats(client, monkeypatch)
     monkeypatch.setattr(unified_app, "_ai_ready", lambda: True)
     monkeypatch.setattr(unified_app, "_fetch_repo_data", lambda o, r: _FAKE_REPO)
     captured = {}
-    def fake_call(prompt):
+    def fake_call(prompt, **kw):
         captured["prompt"] = prompt
         return '```json\n{"title": "T", "abstract": "A", "introduction": "I", ' \
                '"lit_review": "L", "architecture": "Ar", "implementation": "Im", ' \
