@@ -605,9 +605,9 @@ execnet==2.1.2 \
     --hash=sha256:63d83bfdd9a23e35b9c6a3261412324f964c2ec8dcd8d3c6916ee9373e0befcd \
     --hash=sha256:67fba928dd5a544b783f6056f449e5e3931a5c378b128bc18501f7ea79e296ec
     # via pytest-xdist
-filelock==4.2.2 \
-    --hash=sha256:1851d2f14ca2901e98069d68333b33ad7409f56904e17b48cc0c32a0db8ed73a \
-    --hash=sha256:b29ff2ae9140bb17b3bc77c648dc4f010d9ac0955eccabff4f2b01dde859f787
+filelock==4.5.1 \
+    --hash=sha256:12898bdcbcf55f9e8aaca891edb9d8005cec14e6526e5f8e76d35046e168d405 \
+    --hash=sha256:45cc800b5371a30a688357e39462584ea36dfacc1409aa6e9fc384de395922aa
     # via
     #   cachecontrol
     #   python-discovery
@@ -2629,9 +2629,9 @@ urllib3==2.8.0 \
     # via
     #   requests
     #   sentry-sdk
-virtualenv==21.14.11 \
-    --hash=sha256:593052d8477ea8c55a842387ce111bd08c72618f0c1133c302cafe335e570a57 \
-    --hash=sha256:b319f8590a84e5de5f8f2c803ecd2237e9bc0ffa7c1e875e3169c107cecb7454
+virtualenv==21.17.4 \
+    --hash=sha256:85c4373f108e9bca4e7e4f4e02de9fc1cf03aedfbc848c5b741a59914451c6a6 \
+    --hash=sha256:f9891fc1c2ffb9d4170457de0abebb40f3868359c172c5cea486a60e878a1f29
     # via pre-commit
 websockets==16.1.1 \
     --hash=sha256:01fbdcbac298efe19360b94bc0039c8f746f0220ba570f327577bfee81059175 \
