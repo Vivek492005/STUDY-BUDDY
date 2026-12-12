@@ -1,3 +1,7 @@
+{# CUT list (founder-approved 2026-12-12, items 2-8): Ultimate Lab,
+   Mentors/peer mocks, Momentum, Opportunity radar, Portfolio builder,
+   Retrospectives/career health, and one-shot graders are hidden from
+   nav only — routes stay live (reversible freeze). Research stays. #}
 {# Shared site navigation (Wave 4 nav redesign).
    Include in place of any hardcoded <header class="b-nav"> block.
    Reads optional `nav_active`: 'hub' | 'resume' | 'practice' | 'learn' | 'research' | 'career'.
@@ -24,10 +28,8 @@
                         <li><a href="{{ url_for('practice') }}" role="menuitem">{{ _('Practice hub') }}</a></li>
                         <li><a href="{{ url_for('dsa.dsa_home') }}" role="menuitem">{{ _('DSA practice') }}</a></li>
                         <li><a href="{{ url_for('interview_home') }}" role="menuitem">{{ _('Mock interviews') }}</a></li>
-                        <li><a href="{{ url_for('coach_home') }}" role="menuitem">{{ _('Communication coach') }}</a></li>
                         <li><a href="{{ url_for('aptitude_home') }}" role="menuitem">{{ _('Aptitude tests') }}</a></li>
                         <li><a href="{{ url_for('star_home') }}" role="menuitem">{{ _('STAR builder') }}</a></li>
-                        <li><a href="{{ url_for('peer_hub') }}" role="menuitem">{{ _('Peer mock interviews') }}</a></li>
                     </ul>
                 </li>
                 <li class="b-dropdown">
@@ -38,7 +40,6 @@
                         <li><a href="{{ url_for('learn.learn_hub') }}" role="menuitem">{{ _('Learning hub') }}</a></li>
                         <li><a href="{{ url_for('learn.roadmaps_home') }}" role="menuitem">{{ _('Skill roadmaps') }}</a></li>
                         <li><a href="{{ url_for('learn.quizzes_home') }}" role="menuitem">{{ _('Skill quizzes') }}</a></li>
-                        <li><a href="{{ url_for('learn.certs_home') }}" role="menuitem">{{ _('Certifications') }}</a></li>
                     </ul>
                 </li>
                 <li class="b-dropdown">
@@ -61,17 +62,8 @@
                     </button>
                     <ul class="b-dropdown-menu" role="menu" aria-label="Career tools">
                         <li><a href="{{ url_for('career.tracker_board') }}" role="menuitem">{{ _('Application tracker') }}</a></li>
-                        <li><a href="{{ url_for('career.assessment_quiz') }}" role="menuitem">{{ _('Career discovery') }}</a></li>
-                        <li><a href="{{ url_for('salary_explorer') }}" role="menuitem">{{ _('Salary explorer') }}</a></li>
-                        <li><a href="{{ url_for('opportunity_board') }}" role="menuitem">{{ _('Opportunity radar') }}</a></li>
-                        <li><a href="{{ url_for('portfolio_builder') }}" role="menuitem">{{ _('Portfolio builder') }}</a></li>
-                        <li><a href="{{ url_for('momentum_hub') }}" role="menuitem">{{ _('Momentum') }}</a></li>
-                        <li><a href="{{ url_for('retrospectives_hub') }}" role="menuitem">{{ _('Rejection retrospectives') }}</a></li>
-                        <li><a href="{{ url_for('mentors.mentors_hub') }}" role="menuitem">{{ _('Mentors') }}</a></li>
-                        <li><a href="{{ url_for('health_review_hub') }}" role="menuitem">{{ _('Career health review') }}</a></li>
                     </ul>
                 </li>
-                <li><a href="/ultimate/lab" class="{{ 'b-active' if _nav == 'lab' }}">{{ _('Ultimate Lab') }}</a></li>
                 {% include "_auth_links.html" %}
             </ul>
         </nav>

@@ -110,10 +110,11 @@ def test_nav_labels_render_in_hindi(client):
     assert resp.status_code == 200
     for label in ("रिज़्यूमे", "करियर", "रिसर्च", "हब", "साइन अप"):
         assert label.encode("utf-8") in resp.data
-    # Same nav on a non-landing page.
+    # Same nav on a non-landing page. (Ultimate Lab label dropped
+    # 2026-12-12: CUT list hid it from nav; Practice stays.)
     resp = client.get("/learn/roadmaps?lang=hi")
     assert resp.status_code == 200
-    for label in ("रिज़्यूमे", "करियर", "अल्टीमेट लैब"):
+    for label in ("रिज़्यूमे", "करियर", "अभ्यास करें"):
         assert label.encode("utf-8") in resp.data
 
 
