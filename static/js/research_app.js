@@ -169,8 +169,8 @@ document.addEventListener('DOMContentLoaded', () => {
             // Stats
             const stats = analysis.stats || {};
             document.getElementById('stat-files').textContent = stats.files || "--";
-            document.getElementById('stat-complexity').textContent = stats.complexity || "High";
-            document.getElementById('stat-confidence').textContent = stats.confidence || "90%";
+            document.getElementById('stat-complexity').textContent = stats.complexity || "--";
+            document.getElementById('stat-confidence').textContent = stats.confidence || "--";
 
         } catch (err) {
             console.error("Constructor Error:", err);
@@ -319,7 +319,7 @@ function getIEEEHeader(title, author, institution) {
             uploadScreen.innerHTML = `
                 <div class="processor-card glass">
                     <div class="spinner"></div>
-                    <p style="margin-top: 1rem; font-weight: 600;">Deep Scanning ${file.name}...</p>
+                    <p style="margin-top: 1rem; font-weight: 600;">Deep Scanning ${escapeHtml(file.name)}...</p>
                     <p style="margin-top: 0.5rem; font-size: 0.85rem; color: var(--text-muted);">Extracting document-grounded intelligence...</p>
                 </div>
             `;

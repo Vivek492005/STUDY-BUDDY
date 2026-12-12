@@ -253,6 +253,7 @@ def study_ask():
     return jsonify(response)
 
 @study_library_bp.route('/study/api/documents/<int:doc_id>/dna')
+@limiter.limit("60 per hour")
 def study_dna(doc_id):
     StudyDoc, _ = _models()
     if not current_user.is_authenticated:
@@ -322,6 +323,7 @@ def study_exam_grade():
                                         payload.get('answers') or {})})
 
 @study_library_bp.route('/study/api/documents/<int:doc_id>/history')
+@limiter.limit("60 per hour")
 def study_history(doc_id):
     StudyDoc, StudyQuestion = _models()
     if not current_user.is_authenticated:
@@ -339,6 +341,7 @@ def study_history(doc_id):
         'created': q.created_at.strftime('%Y-%m-%d %H:%M')} for q in qs]})
 
 @study_library_bp.route('/study/api/documents/<int:doc_id>', methods=['DELETE'])
+@limiter.limit("30 per hour")
 def study_delete(doc_id):
     StudyDoc, _ = _models()
     if not current_user.is_authenticated:

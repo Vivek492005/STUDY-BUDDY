@@ -3,7 +3,7 @@
 Two free, keyless sources (verified working 2026-10-14):
 
 1. ArxivSource — GET https://export.arxiv.org/api/query
-   Atom feed; sortBy=submitted&sortOrder=descending gives newest papers
+   Atom feed; sortBy=submittedDate&sortOrder=descending gives newest papers
    per category (cs.AI, cs.LG, cs.CL, ...).
 
 2. OpenAlexSource — GET https://api.openalex.org/works
@@ -68,11 +68,14 @@ def _arxiv_fetch():
     papers = []
     query = " OR ".join(f"cat:{c}" for c in CATEGORIES)
     try:
-        # NB: no sortBy/sortOrder — arXiv rejects them (400); the default
-        # order for category queries is newest-submitted first anyway.
+        # sortBy must be "submittedDate" (arXiv 400s on "submitted");
+        # without it the default relevance order returns decade-old
+        # papers, which is how the Oct-2026 cache ended up "trending"
+        # papers from 2018-2019.
         r = _http_get(ARXIV_URL, params={
             "search_query": query,
             "start": 0, "max_results": MAX_PER_CATEGORY * len(CATEGORIES),
+            "sortBy": "submittedDate", "sortOrder": "descending",
         })
         root = ET.fromstring(r.text)
         ns = {"a": "http://www.w3.org/2005/Atom"}

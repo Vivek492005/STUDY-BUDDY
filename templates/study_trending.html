@@ -6,9 +6,9 @@
 {% block content %}
 <section style="padding-top:2.6rem;">
     <div class="b-sec-head b-reveal">
-        <span class="b-pill"><span class="b-pulse"></span>Live &mdash; {{ freshness.label }}</span>
+        <span class="b-pill">{% if not freshness.stale %}<span class="b-pulse"></span>Live &mdash; {% endif %}{{ freshness.label }}</span>
         <h1>Trending <span class="b-grad">research</span></h1>
-        <p class="b-lede">The freshest AI/ML papers from arXiv and the most-cited recent works from OpenAlex — refreshed daily, automatically.</p>
+        <p class="b-lede">{% if freshness.stale %}AI/ML papers from arXiv and OpenAlex. This snapshot is stale — the daily refresh has not succeeded recently, so treat the list as dated, not current.{% else %}The freshest AI/ML papers from arXiv and the most-cited recent works from OpenAlex — refreshed daily, automatically.{% endif %}</p>
     </div>
 
     {% if freshness.stale %}

@@ -49,7 +49,8 @@ PUBLIC_POST_PROBES = {
     "/api/parse_preview": ("/api/parse_preview", {}, 400, ["error"]),
     "/api/cite/format": ("/api/cite/format", {}, 400, ["error"]),
     "/api/cite/bibtex/export": (
-        "/api/cite/bibtex/export", {"meta": {}}, 200, ["bibtex"]),
+        "/api/cite/bibtex/export",
+        {"meta": {"title": "Attention Is All You Need"}}, 200, ["bibtex"]),
     "/api/cite/bibtex/import": (
         "/api/cite/bibtex/import", {}, 400, ["error"]),
     "/api/eng/jd-v2/match": (

@@ -390,6 +390,7 @@ def study_import_full():
     return jsonify(json_safe(response))
 
 @research_bp.route('/api/study/import/<int:paper_id>', methods=['DELETE'])
+@limiter.limit("30 per hour")
 def study_import_delete(paper_id):
     from unified_app import PaperImport
     if not current_user.is_authenticated:
@@ -492,6 +493,7 @@ def _validate_collection_paper_ids(raw_ids):
     return clean, None
 
 @research_bp.route('/api/study/collections', methods=['POST'])
+@limiter.limit("30 per hour")
 def study_collection_create():
     from unified_app import Collection
     if not current_user.is_authenticated:
@@ -528,6 +530,7 @@ def study_collection_list():
     return jsonify({'collections': [_collection_dict(c) for c in collections]})
 
 @research_bp.route('/api/study/collections/<token>/papers', methods=['POST'])
+@limiter.limit("30 per hour")
 def study_collection_set_papers(token):
     from unified_app import Collection
     if not current_user.is_authenticated:
@@ -1006,6 +1009,8 @@ def cite_format():
     meta = payload.get('meta') or {}
     if not isinstance(meta, dict):
         return jsonify({'error': 'Invalid metadata.'}), 400
+    if not str(meta.get('title') or '').strip():
+        return jsonify({'error': 'Add at least the paper title to format a citation.'}), 400
     try:
         citation = format_citation(meta, style)
     except ValueError as e:
@@ -1023,6 +1028,8 @@ def cite_bibtex_export():
     meta = payload.get('meta') or {}
     if not isinstance(meta, dict):
         return jsonify({'error': 'Invalid metadata.'}), 400
+    if not str(meta.get('title') or '').strip():
+        return jsonify({'error': 'Add at least the paper title to export BibTeX.'}), 400
     try:
         bibtex = to_bibtex(meta)
     except Exception:

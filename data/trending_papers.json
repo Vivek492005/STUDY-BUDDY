@@ -5,818 +5,604 @@
       "OpenAlex"
     ],
     "notice": "Live trending papers, refreshed daily. Falls back to cache when sources are unreachable.",
-    "last_updated": "2026-10-14"
+    "last_updated": "2026-12-12"
   },
   "papers": [
     {
-      "id": "1909.07930v1",
-      "title": "Ludwig: a type-based declarative deep learning toolbox",
-      "abstract": "In this work we present Ludwig, a flexible, extensible and easy to use toolbox which allows users to train deep learning models and use them for obtaining predictions without writing code. Ludwig implements a novel approach to deep learning model building based on two main abstractions: data types and declarative configuration files. The data type abstraction allows for easier code and sub-model reuse, and the standardized interfaces imposed by this abstraction allow for encapsulation and make the code easy to extend. Declarative model definition configuration files enable inexperienced users ",
+      "id": "2612.17347v1",
+      "title": "MI-MMSearch: Multi-Image Vision Centric Benchmark for Multimodal Agentic Search",
+      "abstract": "Multimodal large language models (MLLMs) are now capable of leveraging external search tools for visual question answering. However, existing multimodal deep research systems still exhibit shallow multimodal reasoning. Current benchmarks typically rely on a single image, after which retrieval and reasoning proceed largely in the textual domain. Likewise, most data generation pipelines remain text-centric, using images primarily as retrieval cues rather than integral components of reasoning. This setup fails to capture challenges such as cross-image evidence aggregation, visual disambiguation, ",
       "authors": [
-        "Piero Molino",
-        "Yaroslav Dudin",
-        "Sai Sumanth Miryala"
+        "Kartik Narayan",
+        "Tian Cao",
+        "Zhen Yang",
+        "Peng Zhou",
+        "Vishal M. Patel"
       ],
-      "published": "2019-09-17",
-      "url": "http://arxiv.org/abs/1909.07930v1",
+      "published": "2026-12-10",
+      "url": "http://arxiv.org/abs/2612.17347v1",
       "source": "arXiv",
-      "category": "cs.LG"
+      "category": "cs.CV"
     },
     {
-      "id": "1904.12848v6",
-      "title": "Unsupervised Data Augmentation for Consistency Training",
-      "abstract": "Semi-supervised learning lately has shown much promise in improving deep learning models when labeled data is scarce. Common among recent approaches is the use of consistency training on a large amount of unlabeled data to constrain model predictions to be invariant to input noise. In this work, we present a new perspective on how to effectively noise unlabeled examples and argue that the quality of noising, specifically those produced by advanced data augmentation methods, plays a crucial role in semi-supervised learning. By substituting simple noising operations with advanced data augmentati",
+      "id": "2612.17346v1",
+      "title": "Code as Pixels: Language Model Programs for Better Image Diffusion",
+      "abstract": "Traditional computer graphics separates building a scene's layout and geometry from rendering it into pixels. By contrast, diffusion and flow-matching models dominate image generation and editing, yet struggle with text, layout, and structure. Natural language prompts cannot specify exact glyphs, counts, or spatial coordinates. Prior work steers generation in latent space via inversion, velocity editing, or attention manipulation, yet entangled latent representations remain hard to control. We argue that precise control belongs instead in explicit pixel space, and introduce Code as Pixels, a t",
       "authors": [
-        "Qizhe Xie",
-        "Zihang Dai",
-        "Eduard Hovy",
-        "Minh-Thang Luong",
-        "Quoc V. Le"
+        "Hongyang Du",
+        "Yunfei Xie",
+        "Cheng Wan",
+        "Xiaoyan Cong",
+        "Shihang Gui"
       ],
-      "published": "2019-04-29",
-      "url": "http://arxiv.org/abs/1904.12848v6",
+      "published": "2026-12-10",
+      "url": "http://arxiv.org/abs/2612.17346v1",
       "source": "arXiv",
-      "category": "cs.LG"
+      "category": "cs.CV"
     },
     {
-      "id": "1806.00047v1",
-      "title": "Following High-level Navigation Instructions on a Simulated Quadcopter with Imitation Learning",
-      "abstract": "We introduce a method for following high-level navigation instructions by mapping directly from images, instructions and pose estimates to continuous low-level velocity commands for real-time control. The Grounded Semantic Mapping Network (GSMN) is a fully-differentiable neural network architecture that builds an explicit semantic map in the world reference frame by incorporating a pinhole camera projection model within the network. The information stored in the map is learned from experience, while the local-to-world transformation is computed explicitly. We train the model using DAggerFM, a ",
+      "id": "2612.17345v1",
+      "title": "VITRO: Extracting Objects Sealed in Refractive Containers with Gaussian Ray Tracing",
+      "abstract": "Museum specimens sealed in jars of preserving fluid or embedded in resin can only be photographed through their containers, where straight-ray methods bake the refraction into the object. Implicit methods trace refracted rays through a closed container but render at less than one frame per second, while fast Gaussian methods handle only one open water surface or thin glass that does not bend light. We present VITRO, a Gaussian ray tracing method that refracts each ray through a closed container and confines a medium to its interior. With the container, medium, and object kept separate, the obj",
       "authors": [
-        "Valts Blukis",
-        "Nataly Brukhim",
-        "Andrew Bennett",
-        "Ross A. Knepper",
-        "Yoav Artzi"
+        "Li-Zhong Szu-Tu",
+        "Ting-Lin Wu",
+        "Chia-Jui Chang",
+        "He Syu",
+        "Yi-Ruei Liu"
       ],
-      "published": "2018-05-31",
-      "url": "http://arxiv.org/abs/1806.00047v1",
+      "published": "2026-12-10",
+      "url": "http://arxiv.org/abs/2612.17345v1",
+      "source": "arXiv",
+      "category": "cs.CV"
+    },
+    {
+      "id": "2612.17344v1",
+      "title": "SoPhy: Physically Plausible Video Generation via Self-Distillation",
+      "abstract": "Video diffusion models can synthesize visually realistic scenes but often struggle to generate physically plausible motion and interactions. Recent approaches address this limitation by transferring knowledge from separately pretrained video understanding models. We investigate whether useful physical guidance can instead be obtained from the generative model itself. Our approach builds on a simple observation: conditioning a video model on sparse keyframes improves the physical plausibility of the videos generated through interpolation. Motivated by this property, we introduce SoPhy, a method",
+      "authors": [
+        "Md Haider Zama",
+        "David Romero",
+        "Salman Khan",
+        "Ivan Laptev",
+        "Fabio Pizzati"
+      ],
+      "published": "2026-12-10",
+      "url": "http://arxiv.org/abs/2612.17344v1",
+      "source": "arXiv",
+      "category": "cs.CV"
+    },
+    {
+      "id": "2612.17342v1",
+      "title": "MAGE: Metric Agentic Geometry Estimation using Accidental Rulers",
+      "abstract": "Modern geometry estimation models can reliably recover relative scene geometry from an image or video, but often struggle to accurately estimate its metric scale. Learning to estimate scale accurately requires large amounts of real-world data, which are difficult to collect outside of controlled indoor environments or driving vehicles. As a result, current metric depth estimators rely heavily on synthetic datasets or narrow sensor domains, causing severe generalization errors when applied to arbitrary and unconstrained real-world inputs. In this work, we unlock vast quantities of in-the-wild s",
+      "authors": [
+        "Guangzhao He",
+        "Linyi Jin",
+        "Pratul P. Srinivasan",
+        "Hadar Averbuch-Elor",
+        "Wei-Chiu Ma"
+      ],
+      "published": "2026-12-10",
+      "url": "http://arxiv.org/abs/2612.17342v1",
+      "source": "arXiv",
+      "category": "cs.CV"
+    },
+    {
+      "id": "2612.17343v1",
+      "title": "SoundingBoxes: What, When, and Where Sounds Occur in Videos",
+      "abstract": "Understanding the sounds in a video requires knowing what each sound is, when it occurs, and where it is coming from. Existing works address these questions through separate tasks, such as sound source localization, diarization, sound event detection, and captioning, leading to specialized models and disconnected outputs. We instead unify these into one task called dense audio-visual grounding and train a single model, SoundingBoxes, that jointly captions, timestamps, transcribes, and localizes every sound event. To train our model, we develop an annotation pipeline that cascades specialized a",
+      "authors": [
+        "Mengyu Yang",
+        "Oriol Nieto",
+        "Johannes Imort",
+        "Anqi Yang",
+        "Zhiwen Cao"
+      ],
+      "published": "2026-12-10",
+      "url": "http://arxiv.org/abs/2612.17343v1",
+      "source": "arXiv",
+      "category": "cs.CV"
+    },
+    {
+      "id": "2612.17340v1",
+      "title": "Learning Electron Densities for Quantum-Informed Modeling of Biological Systems",
+      "abstract": "All ground-state properties of a molecular system are encoded in its electron density. However, accurately predicting these properties requires computationally expensive ab initio methods to calculate the density, restricting simulations to small systems and short timescales. Machine learning offers a faster route to electron densities, but its ability to reproduce experimental observables and generalize to large systems remains largely unexplored. Here we introduce RhoVER (Rho Via Equivariant Representations), a machine-learning framework for accurate and efficient prediction of electron dens",
+      "authors": [
+        "Alejandro J. Garza",
+        "Duccio Malinverni",
+        "Nidhin Thomas",
+        "Franco Pellegrini",
+        "Debojyoti Das"
+      ],
+      "published": "2026-12-10",
+      "url": "http://arxiv.org/abs/2612.17340v1",
+      "source": "arXiv",
+      "category": "physics.chem-ph"
+    },
+    {
+      "id": "2612.17336v1",
+      "title": "Agentic Video Motion Editing with Point Tracks",
+      "abstract": "Many video edits change what happens rather than how things look: a pass should reach another player, or a ball should knock down all ten pins. Such motion edits must change the actions and the events they cause while keeping the rest of the video intact. Yet existing instruction-based editors and video generation models struggle with these tasks. We present an agentic framework for text-driven video motion editing. First, a coding agent measures the motion of the source video as point tracks with vision tools and writes code that turns these source tracks into target tracks for the prompt. We",
+      "authors": [
+        "Cheng-De Fan",
+        "Mian-Heng Shan",
+        "Ming-Lun Lee",
+        "Kun-Ru Wu",
+        "Yu-Chee Tseng"
+      ],
+      "published": "2026-12-10",
+      "url": "http://arxiv.org/abs/2612.17336v1",
+      "source": "arXiv",
+      "category": "cs.CV"
+    },
+    {
+      "id": "2612.17335v1",
+      "title": "Feed-Forward Long Sequence Streaming 3D Gaussian Splatting with Token Memory Retrieval",
+      "abstract": "Streaming feed-forward 3D Gaussian Splatting (3DGS) processes a stream of input images, enabling scalable reconstruction of long sequences and scene updates as new observations arrive. However, existing methods predict pixel-aligned Gaussians and therefore generate redundant Gaussians in overlapping regions, which make the representation heavy and expensive, accumulate misalignment across chunks, and interfere with one another, corrupting the renderings of other chunks. In this paper, we present ReMemSplat (Retrieval from Token Memory for Gaussian Splatting), which extends query-based feed-for",
+      "authors": [
+        "Honggyu An",
+        "Mungyeom Kim",
+        "Minkyeong Jeon",
+        "Jisang Han",
+        "Jaewoo Jung"
+      ],
+      "published": "2026-12-10",
+      "url": "http://arxiv.org/abs/2612.17335v1",
+      "source": "arXiv",
+      "category": "cs.CV"
+    },
+    {
+      "id": "2612.17333v1",
+      "title": "Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?",
+      "abstract": "AI systems are becoming increasingly capable of building their successors, turning recursive self-improvement (RSI) from an idea into a measurable capability. However, most existing benchmarks on RSI cover only limited settings with a focus on small models and limited GPU access. We introduce Mini-Frontier-Lab (MFL), a benchmark that emulates the development loop of frontier models. Our benchmark consists of 29 long-horizon, open-ended research tasks on large-scale architectures, realistic LLM training stacks and an 8-GPU node. Key to the realism and difficulty of the benchmark is \\emph{chain-",
+      "authors": [
+        "Jiacheng Zhu",
+        "Yuxiang Wei",
+        "Fred Zhang",
+        "Kilian Lieret",
+        "John Yang"
+      ],
+      "published": "2026-12-10",
+      "url": "http://arxiv.org/abs/2612.17333v1",
       "source": "arXiv",
       "category": "cs.AI"
     },
     {
-      "id": "1903.03166v2",
-      "title": "CLEVR-Dialog: A Diagnostic Dataset for Multi-Round Reasoning in Visual Dialog",
-      "abstract": "Visual Dialog is a multimodal task of answering a sequence of questions grounded in an image, using the conversation history as context. It entails challenges in vision, language, reasoning, and grounding. However, studying these subtasks in isolation on large, real datasets is infeasible as it requires prohibitively-expensive complete annotation of the 'state' of all images and dialogs. We develop CLEVR-Dialog, a large diagnostic dataset for studying multi-round reasoning in visual dialog. Specifically, we construct a dialog grammar that is grounded in the scene graphs of the images from the ",
+      "id": "2612.17326v1",
+      "title": "Cognitive Zeitgeist: Interactive Framework to map how Tools impact Humans",
+      "abstract": "Humans are fragile species, we evolved to survive in societies, working together, relying closely on how we model other humans' performance and behaviors, ultimately making information our survival currency. Cognitively, there is a tax on all information we input, output, process, keep, remember, and even when we forget. We built tools to help ourselves with all types of cognitive tasks, from students who are learning to older adults living with neurodegenerative diseases such as Alzheimer's or other forms of dementia. The distribution of our cognitive efforts around how we process information",
       "authors": [
-        "Satwik Kottur",
-        "José M. F. Moura",
-        "Devi Parikh",
-        "Dhruv Batra",
-        "Marcus Rohrbach"
+        "Nataliya Kosmyna",
+        "Eugene Hauptmann",
+        "Diane Balallo",
+        "Pattie Maes"
       ],
-      "published": "2019-03-07",
-      "url": "http://arxiv.org/abs/1903.03166v2",
+      "published": "2026-12-10",
+      "url": "http://arxiv.org/abs/2612.17326v1",
       "source": "arXiv",
-      "category": "cs.CV"
+      "category": "cs.HC"
     },
     {
-      "id": "1902.09705v1",
-      "title": "Beyond the Self: Using Grounded Affordances to Interpret and Describe Others' Actions",
-      "abstract": "We propose a developmental approach that allows a robot to interpret and describe the actions of human agents by reusing previous experience. The robot first learns the association between words and object affordances by manipulating the objects in its environment. It then uses this information to learn a mapping between its own actions and those performed by a human in a shared environment. It finally fuses the information from these two models to interpret and describe human actions in light of its own experience. In our experiments, we show that the model can be used flexibly to do inferenc",
+      "id": "2612.17324v1",
+      "title": "PhysHow: Grounding Procedural Knowledge into Physical Experience",
+      "abstract": "Coding agents improve quickly because every software task can be checked by running its tests. Physical procedures, however, have no such check. Over 200,000 online guides tell a person to \"rinse the test tube,\" but not that water enters only beneath the running spout or that a filled tube spills when tilted, details a robot can learn only by trying. We present PhysHow, which grounds written procedures into simulation environments where such details become physical experience. From a guide, a coding agent writes the scene, subgoals with safety constraints, and physical interaction rules, and r",
       "authors": [
-        "Giovanni Saponaro",
-        "Lorenzo Jamone",
-        "Alexandre Bernardino",
-        "Giampiero Salvi"
+        "Jieneng Chen",
+        "Ruihong Shen",
+        "Chengxin Qian",
+        "Evans Han",
+        "Haowen Zhou"
       ],
-      "published": "2019-02-26",
-      "url": "http://arxiv.org/abs/1902.09705v1",
-      "source": "arXiv",
-      "category": "cs.RO"
-    },
-    {
-      "id": "1805.09701v2",
-      "title": "R-VQA: Learning Visual Relation Facts with Semantic Attention for Visual Question Answering",
-      "abstract": "Recently, Visual Question Answering (VQA) has emerged as one of the most significant tasks in multimodal learning as it requires understanding both visual and textual modalities. Existing methods mainly rely on extracting image and question features to learn their joint feature embedding via multimodal fusion or attention mechanism. Some recent studies utilize external VQA-independent models to detect candidate entities or attributes in images, which serve as semantic knowledge complementary to the VQA task. However, these candidate entities or attributes might be unrelated to the VQA task and",
-      "authors": [
-        "Pan Lu",
-        "Lei Ji",
-        "Wei Zhang",
-        "Nan Duan",
-        "Ming Zhou"
-      ],
-      "published": "2018-05-24",
-      "url": "http://arxiv.org/abs/1805.09701v2",
-      "source": "arXiv",
-      "category": "cs.CV"
-    },
-    {
-      "id": "2011.07384v1",
-      "title": "Few-shot Object Grounding and Mapping for Natural Language Robot Instruction Following",
-      "abstract": "We study the problem of learning a robot policy to follow natural language instructions that can be easily extended to reason about new objects. We introduce a few-shot language-conditioned object grounding method trained from augmented reality data that uses exemplars to identify objects and align them to their mentions in instructions. We present a learned map representation that encodes object locations and their instructed use, and construct it from our few-shot grounding output. We integrate this mapping approach into an instruction-following policy, thereby allowing it to reason about pr",
-      "authors": [
-        "Valts Blukis",
-        "Ross A. Knepper",
-        "Yoav Artzi"
-      ],
-      "published": "2020-11-14",
-      "url": "http://arxiv.org/abs/2011.07384v1",
+      "published": "2026-12-10",
+      "url": "http://arxiv.org/abs/2612.17324v1",
       "source": "arXiv",
       "category": "cs.RO"
     },
     {
-      "id": "2401.09454v1",
-      "title": "Voila-A: Aligning Vision-Language Models with User's Gaze Attention",
-      "abstract": "In recent years, the integration of vision and language understanding has led to significant advancements in artificial intelligence, particularly through Vision-Language Models (VLMs). However, existing VLMs face challenges in handling real-world applications with complex scenes and multiple objects, as well as aligning their focus with the diverse attention patterns of human users. In this paper, we introduce gaze information, feasibly collected by AR or VR devices, as a proxy for human attention to guide VLMs and propose a novel approach, Voila-A, for gaze alignment to enhance the interpret",
+      "id": "2612.17323v1",
+      "title": "Thinking with Spatial Evidence: 3D-Grounded Evidence Learning for Video Spatial Understanding",
+      "abstract": "Video spatial reasoning requires models to integrate visual information across frames to understand spatial relationships. Models trained with final-answer-only supervision can exploit biases in the training distribution without learning to identify the visual evidence that supports their predictions. This motivates explicit supervision of both what spatial evidence a model should extract and how it should reason from that evidence. We present Thinking with Spatial Evidence, a framework for learning task-driven 3D evidence grounding and spatial question answering by reasoning on the same geome",
       "authors": [
-        "Kun Yan",
-        "Lei Ji",
-        "Zeyu Wang",
-        "Yuntao Wang",
-        "Nan Duan"
+        "Deheng Zhang",
+        "Letian Shi",
+        "Sayan Deb Sarkar",
+        "Runyi Yang",
+        "Yuqian Fu"
       ],
-      "published": "2023-12-22",
-      "url": "http://arxiv.org/abs/2401.09454v1",
+      "published": "2026-12-10",
+      "url": "http://arxiv.org/abs/2612.17323v1",
       "source": "arXiv",
       "category": "cs.CV"
     },
     {
-      "id": "2312.03818v2",
-      "title": "Alpha-CLIP: A CLIP Model Focusing on Wherever You Want",
-      "abstract": "Contrastive Language-Image Pre-training (CLIP) plays an essential role in extracting valuable content information from images across diverse tasks. It aligns textual and visual modalities to comprehend the entire image, including all the details, even those irrelevant to specific tasks. However, for a finer understanding and controlled editing of images, it becomes crucial to focus on specific regions of interest, which can be indicated as points, masks, or boxes by humans or perception models. To fulfill the requirements, we introduce Alpha-CLIP, an enhanced version of CLIP with an auxiliary ",
+      "id": "2612.17322v1",
+      "title": "Multi-Objective Layout Optimization for Multi-Robot Coordination in Automated Warehouse",
+      "abstract": "We study the problem of multi-objective layout optimization for automated warehouses, where hundreds to thousands of robots are coordinated to transport packages from one location to another. Previous works have attempted to optimize the system throughput of warehouses by optimizing their layout (e.g., the physical locations of the storage shelves) while assuming a fixed storage capacity (i.e., the number of storage shelves). However, in practice, storage capacity also significantly affects the operating cost of the warehouse, because a smaller storage capacity requires the warehouse to occupy",
       "authors": [
-        "Zeyi Sun",
-        "Ye Fang",
-        "Tong Wu",
-        "Pan Zhang",
-        "Yuhang Zang"
+        "Yulun Zhang",
+        "Ren-jian Wang",
+        "Zixiang Jiang",
+        "Haopu Shang",
+        "Shishen Lin"
       ],
-      "published": "2023-12-06",
-      "url": "http://arxiv.org/abs/2312.03818v2",
+      "published": "2026-12-10",
+      "url": "http://arxiv.org/abs/2612.17322v1",
       "source": "arXiv",
-      "category": "cs.CV"
+      "category": "cs.RO"
     },
     {
-      "id": "2401.08577v1",
-      "title": "MultiPLY: A Multisensory Object-Centric Embodied Large Language Model in 3D World",
-      "abstract": "Human beings possess the capability to multiply a melange of multisensory cues while actively exploring and interacting with the 3D world. Current multi-modal large language models, however, passively absorb sensory data as inputs, lacking the capacity to actively interact with the objects in the 3D environment and dynamically collect their multisensory information. To usher in the study of this area, we propose MultiPLY, a multisensory embodied large language model that could incorporate multisensory interactive data, including visual, audio, tactile, and thermal information into large langua",
+      "id": "2612.17321v1",
+      "title": "A reliable AI-powered Kaplan-Meier estimator",
+      "abstract": "A major failure mode for clinical trials is enrolling too few patients to draw meaningful conclusions, particularly when the outcome of interest is an event time---the duration of time until some adverse event, such as a cardiac event or cancer progression---which we may not observe for every patient. Suppose one also has access to the covariates of many more individuals from the same population, who are not in the trial and whose outcomes are unknown. We describe a nonparametric estimator for the population survival function, the AI-powered Kaplan-Meier estimator, that combines the trial data",
       "authors": [
-        "Yining Hong",
-        "Zishuo Zheng",
-        "Peihao Chen",
-        "Yian Wang",
-        "Junyan Li"
+        "Rebecca Farina",
+        "Allen Goodman",
+        "Nikita Makarov",
+        "Clara Fannjiang"
       ],
-      "published": "2024-01-16",
-      "url": "http://arxiv.org/abs/2401.08577v1",
+      "published": "2026-12-10",
+      "url": "http://arxiv.org/abs/2612.17321v1",
       "source": "arXiv",
-      "category": "cs.CV"
+      "category": "stat.ML"
     },
     {
-      "id": "2311.11090v1",
-      "title": "Beyond Images: An Integrative Multi-modal Approach to Chest X-Ray Report Generation",
-      "abstract": "Image-to-text radiology report generation aims to automatically produce radiology reports that describe the findings in medical images. Most existing methods focus solely on the image data, disregarding the other patient information accessible to radiologists. In this paper, we present a novel multi-modal deep neural network framework for generating chest X-rays reports by integrating structured patient data, such as vital signs and symptoms, alongside unstructured clinical notes.We introduce a conditioned cross-multi-head attention module to fuse these heterogeneous data modalities, bridging ",
+      "id": "2612.17319v1",
+      "title": "On-Policy Self Distillation As Automatisation: When and Why Thinking Collapses in Reasoning Models",
+      "abstract": "On-policy self-distillation (OPSD) is a post-training technique in which a model teaches itself by distilling from a copy which is granted privileged context, such as the ground-truth answer to the task. It has been reported to match or outperform reinforcement learning with verifiable rewards, such as GRPO, while producing much shorter reasoning. However, on some tasks OPSD cuts reasoning so aggressively that accuracy drops sharply, a phenomenon called thinking collapse. Using the framework of usable, or $\\mathcal{V}$-, information, we find that the longer and more relevant to the answer the ",
       "authors": [
-        "Nurbanu Aksoy",
-        "Serge Sharoff",
-        "Selcuk Baser",
-        "Nishant Ravikumar",
-        "Alejandro F Frangi"
+        "Tommaso Green",
+        "Ava Batchkala",
+        "Henry Conklin",
+        "Seraphina Goldfarb-Tarrant"
       ],
-      "published": "2023-11-18",
-      "url": "http://arxiv.org/abs/2311.11090v1",
-      "source": "arXiv",
-      "category": "cs.CV"
-    },
-    {
-      "id": "2311.17076v3",
-      "title": "Compositional Chain-of-Thought Prompting for Large Multimodal Models",
-      "abstract": "The combination of strong visual backbones and Large Language Model (LLM) reasoning has led to Large Multimodal Models (LMMs) becoming the current standard for a wide range of vision and language (VL) tasks. However, recent research has shown that even the most advanced LMMs still struggle to capture aspects of compositional visual reasoning, such as attributes and relationships between objects. One solution is to utilize scene graphs (SGs)--a formalization of objects and their relations and attributes that has been extensively used as a bridge between the visual and textual domains. Yet, scen",
-      "authors": [
-        "Chancharik Mitra",
-        "Brandon Huang",
-        "Trevor Darrell",
-        "Roei Herzig"
-      ],
-      "published": "2023-11-27",
-      "url": "http://arxiv.org/abs/2311.17076v3",
-      "source": "arXiv",
-      "category": "cs.CV"
-    },
-    {
-      "id": "2311.17593v1",
-      "title": "LanGWM: Language Grounded World Model",
-      "abstract": "Recent advances in deep reinforcement learning have showcased its potential in tackling complex tasks. However, experiments on visual control tasks have revealed that state-of-the-art reinforcement learning models struggle with out-of-distribution generalization. Conversely, expressing higher-level concepts and global contexts is relatively easy using language. Building upon recent success of the large language models, our main objective is to improve the state abstraction technique in reinforcement learning by leveraging language for robust action selection. Specifically, we focus on learning",
-      "authors": [
-        "Rudra P. K. Poudel",
-        "Harit Pandya",
-        "Chao Zhang",
-        "Roberto Cipolla"
-      ],
-      "published": "2023-11-29",
-      "url": "http://arxiv.org/abs/2311.17593v1",
+      "published": "2026-12-10",
+      "url": "http://arxiv.org/abs/2612.17319v1",
       "source": "arXiv",
       "category": "cs.LG"
     },
     {
-      "id": "2311.10111v1",
-      "title": "VideoCon: Robust Video-Language Alignment via Contrast Captions",
-      "abstract": "Despite being (pre)trained on a massive amount of data, state-of-the-art video-language alignment models are not robust to semantically-plausible contrastive changes in the video captions. Our work addresses this by identifying a broad spectrum of contrast misalignments, such as replacing entities, actions, and flipping event order, which alignment models should be robust against. To this end, we introduce the VideoCon, a video-language alignment dataset constructed by a large language model that generates plausible contrast video captions and explanations for differences between original and ",
+      "id": "2612.17316v1",
+      "title": "VOLT: 3D Medical Foundation Model for Volumetric Latent Tokenization",
+      "abstract": "Medical foundation model (FM) development faces a critical trade-off between semantically aligned multimodal models constrained by paired data and scalable scan-only models with weaker clinical grounding, compounded by volumetric anisotropy and the scarcity of paired scan-text data. To bridge this gap, we introduce VOLT, a 3D medical FM for high-fidelity volumetric tokenization trained through a two-stage report-free pretraining strategy. Stage-1 learns robust through-plane priors through Depth Shuffle reconstruction and discretizes latents into compact codewords using the proposed Additive Bi",
       "authors": [
-        "Hritik Bansal",
-        "Yonatan Bitton",
-        "Idan Szpektor",
-        "Kai-Wei Chang",
-        "Aditya Grover"
+        "Gayatri Deshmukh",
+        "Onkar Susladkar",
+        "Kiet A. Nguyen",
+        "Muntasir Wahed",
+        "Halil Ertugrul Aktas"
       ],
-      "published": "2023-11-15",
-      "url": "http://arxiv.org/abs/2311.10111v1",
+      "published": "2026-12-10",
+      "url": "http://arxiv.org/abs/2612.17316v1",
       "source": "arXiv",
       "category": "cs.CV"
     },
     {
-      "id": "2403.10499v1",
-      "title": "Benchmarking Zero-Shot Robustness of Multimodal Foundation Models: A Pilot Study",
-      "abstract": "Pre-training image representations from the raw text about images enables zero-shot vision transfer to downstream tasks. Through pre-training on millions of samples collected from the internet, multimodal foundation models, such as CLIP, produce state-of-the-art zero-shot results that often reach competitiveness with fully supervised methods without the need for task-specific training. Besides the encouraging performance on classification accuracy, it is reported that these models close the robustness gap by matching the performance of supervised models trained on ImageNet under natural distri",
+      "id": "2612.17314v1",
+      "title": "Scaling Backward-Differentiable Beam Dynamics Simulations with the Adjoint Method: Reversibility Is All You Need",
+      "abstract": "Backward-differentiable beam dynamics simulations compute gradients with respect to many beam and lattice parameters at a computational cost that does not grow with the number of parameters, which makes them attractive for inverse problems and digital twins of particle accelerators. Today's implementations store all intermediate simulation states on a so-called tape, whose memory grows linearly with the number of tracking steps and limits the length and fidelity of simulated beamlines. This work introduces a tape-free adjoint method for particle tracking. With reversible maps, the backward pas",
       "authors": [
-        "Chenguang Wang",
-        "Ruoxi Jia",
-        "Xin Liu",
-        "Dawn Song"
+        "Axel Huebl",
+        "Chad E. Mitchell"
       ],
-      "published": "2024-03-15",
-      "url": "http://arxiv.org/abs/2403.10499v1",
+      "published": "2026-12-10",
+      "url": "http://arxiv.org/abs/2612.17314v1",
       "source": "arXiv",
-      "category": "cs.LG"
+      "category": "physics.acc-ph"
     },
     {
-      "id": "2312.03025v1",
-      "title": "Training on Synthetic Data Beats Real Data in Multimodal Relation Extraction",
-      "abstract": "The task of multimodal relation extraction has attracted significant research attention, but progress is constrained by the scarcity of available training data. One natural thought is to extend existing datasets with cross-modal generative models. In this paper, we consider a novel problem setting, where only unimodal data, either text or image, are available during training. We aim to train a multimodal classifier from synthetic data that perform well on real multimodal test data. However, training with synthetic data suffers from two obstacles: lack of data diversity and label information lo",
+      "id": "2612.17312v1",
+      "title": "Learning Without Looking Back: Spherical Prototype Routing and Chebyshev Adaptation for Domain-Incremental Learning",
+      "abstract": "Domain-incremental learning (DIL) requires adapting to sequential domains without catastrophic forgetting or access to domain identities at inference. We propose ScePA, a rehearsal-free framework that integrates spherical prototype-based domain routing with parameter-efficient continual adaptation. First, our k-nearest-neighbor Domain Spherical Codebooks (kNN-DSC) identify domains by aggregating top-$k$ cosine similarities over spherical prototypes constructed from frozen DINOv3 features. Second, we introduce domain-specific low-rank adaptation of higher-order Chebyshev coefficients in a pretr",
       "authors": [
-        "Zilin Du",
-        "Haoxin Li",
-        "Xu Guo",
-        "Boyang Li"
+        "Soham Lahiri",
+        "Bikash Santra"
       ],
-      "published": "2023-12-05",
-      "url": "http://arxiv.org/abs/2312.03025v1",
+      "published": "2026-12-10",
+      "url": "http://arxiv.org/abs/2612.17312v1",
+      "source": "arXiv",
+      "category": "cs.CV"
+    },
+    {
+      "id": "2612.17307v1",
+      "title": "Know Where Photos Don't: A Place-Knowledge Prior for Image Geolocation",
+      "abstract": "Worldwide image geolocators learn from geotagged images, yet these images cover the world unevenly. In MP-16, the standard training set, 28% of inhabited 71 km cells contain no photos and 59% have at most five photographers. A gazetteer like GeoNames does not have this gap. We call a cell inhabited when GeoNames lists a populated place in it, so every inhabited cell, photographed or not, comes with a named place, region, and country. We turn this knowledge into a training-free prior that plugs into any geolocator. CLIP matches the query photo against GeoNames descriptions of 15,850 inhabited c",
+      "authors": [
+        "Dinura Dissanayake",
+        "Vishal M. Patel"
+      ],
+      "published": "2026-12-10",
+      "url": "http://arxiv.org/abs/2612.17307v1",
+      "source": "arXiv",
+      "category": "cs.CV"
+    },
+    {
+      "id": "2612.17306v1",
+      "title": "Smoke on the AI Waters: Benevolent Intentions, Unintended Consequences. A Perspective on AI Alignment through Representational Shifts",
+      "abstract": "AI alignment involves both making systems follow intended objectives and deciding whose intentions and values should guide them. Technical control and independent safety evaluation do not, by themselves, establish the legitimacy of those choices or the accountability of the institutions making them. This perspective examines alignment through seven representational shifts drawing on sociology, industrial history, urban planning, oncology, and philosophy of technology. The tobacco precedent distinguishes declared benevolence from independently supported assurance; urban planning separates opera",
+      "authors": [
+        "Augusto Camargo"
+      ],
+      "published": "2026-12-10",
+      "url": "http://arxiv.org/abs/2612.17306v1",
       "source": "arXiv",
       "category": "cs.AI"
     },
     {
-      "id": "2402.07023v1",
-      "title": "Gemini Goes to Med School: Exploring the Capabilities of Multimodal Large Language Models on Medical Challenge Problems & Hallucinations",
-      "abstract": "Large language models have the potential to be valuable in the healthcare industry, but it's crucial to verify their safety and effectiveness through rigorous evaluation. For this purpose, we comprehensively evaluated both open-source LLMs and Google's new multimodal LLM called Gemini across Medical reasoning, hallucination detection, and Medical Visual Question Answering tasks. While Gemini showed competence, it lagged behind state-of-the-art models like MedPaLM 2 and GPT-4 in diagnostic accuracy. Additionally, Gemini achieved an accuracy of 61.45\\% on the medical VQA dataset, significantly l",
+      "id": "2612.17303v1",
+      "title": "Random Splits Overstate Knowledge Tracing",
+      "abstract": "Knowledge tracing (KT) models predict whether a learner will answer the next question correctly. Public KT benchmarks, including the widely used pyKT protocol, assign whole learners at random to training and test sets, so a model is trained on other learners' interactions that happen later in calendar time than the interactions it is tested on. A deployed model never has that information. We introduce KT-Timeline, a paired protocol that measures what this does to reported accuracy. On five public benchmarks we fix a cut-off time and score every model twice on exactly the same test interactions",
       "authors": [
-        "Ankit Pal",
-        "Malaikannan Sankarasubbu"
+        "Haiwei Yu"
       ],
-      "published": "2024-02-10",
-      "url": "http://arxiv.org/abs/2402.07023v1",
-      "source": "arXiv",
-      "category": "cs.CL"
-    },
-    {
-      "id": "2403.01248v1",
-      "title": "SceneCraft: An LLM Agent for Synthesizing 3D Scene as Blender Code",
-      "abstract": "This paper introduces SceneCraft, a Large Language Model (LLM) Agent converting text descriptions into Blender-executable Python scripts which render complex scenes with up to a hundred 3D assets. This process requires complex spatial planning and arrangement. We tackle these challenges through a combination of advanced abstraction, strategic planning, and library learning. SceneCraft first models a scene graph as a blueprint, detailing the spatial relationships among assets in the scene. SceneCraft then writes Python scripts based on this graph, translating relationships into numerical constr",
-      "authors": [
-        "Ziniu Hu",
-        "Ahmet Iscen",
-        "Aashi Jain",
-        "Thomas Kipf",
-        "Yisong Yue"
-      ],
-      "published": "2024-03-02",
-      "url": "http://arxiv.org/abs/2403.01248v1",
-      "source": "arXiv",
-      "category": "cs.CV"
-    },
-    {
-      "id": "2404.09516v1",
-      "title": "State Space Model for New-Generation Network Alternative to Transformers: A Survey",
-      "abstract": "In the post-deep learning era, the Transformer architecture has demonstrated its powerful performance across pre-trained big models and various downstream tasks. However, the enormous computational demands of this architecture have deterred many researchers. To further reduce the complexity of attention models, numerous efforts have been made to design more efficient methods. Among them, the State Space Model (SSM), as a possible replacement for the self-attention based Transformer model, has drawn more and more attention in recent years. In this paper, we give the first comprehensive review o",
-      "authors": [
-        "Xiao Wang",
-        "Shiao Wang",
-        "Yuhe Ding",
-        "Yuehang Li",
-        "Wentao Wu"
-      ],
-      "published": "2024-04-15",
-      "url": "http://arxiv.org/abs/2404.09516v1",
+      "published": "2026-12-10",
+      "url": "http://arxiv.org/abs/2612.17303v1",
       "source": "arXiv",
       "category": "cs.LG"
     },
     {
-      "id": "2404.16030v1",
-      "title": "MoDE: CLIP Data Experts via Clustering",
-      "abstract": "The success of contrastive language-image pretraining (CLIP) relies on the supervision from the pairing between images and captions, which tends to be noisy in web-crawled data. We present Mixture of Data Experts (MoDE) and learn a system of CLIP data experts via clustering. Each data expert is trained on one data cluster, being less sensitive to false negative noises in other clusters. At inference time, we ensemble their outputs by applying weights determined through the correlation between task metadata and cluster conditions. To estimate the correlation precisely, the samples in one cluste",
+      "id": "2612.17289v1",
+      "title": "In Silico Analysis of Visual Property Representations Across Cortical Regions and Representational Metrics",
+      "abstract": "Visual neuroscience often faces a tradeoff between experimental control and stimulus richness: tightly controlled studies typically probe a small number of properties, whereas natural-image datasets provide scale and realism, but contain many entangled sources of variation. We introduce an in silico framework that combines generative image editing with image-to-fMRI models to study controlled variation in naturalistic face images. We vary one facial property at a time within matched image sets and repeat the same edits across diverse identities. The predicted responses show broad but heterogen",
       "authors": [
-        "Jiawei Ma",
-        "Po-Yao Huang",
-        "Saining Xie",
-        "Shang-Wen Li",
-        "Luke Zettlemoyer"
+        "Navve Wasserman",
+        "Colin Conwell"
       ],
-      "published": "2024-04-24",
-      "url": "http://arxiv.org/abs/2404.16030v1",
+      "published": "2026-12-10",
+      "url": "http://arxiv.org/abs/2612.17289v1",
       "source": "arXiv",
-      "category": "cs.CV"
+      "category": "q-bio.NC"
     },
     {
-      "id": "2404.02183v1",
-      "title": "Self-Organized Agents: A LLM Multi-Agent Framework toward Ultra Large-Scale Code Generation and Optimization",
-      "abstract": "Recent advancements in automatic code generation using large language model (LLM) agent have brought us closer to the future of automated software development. However, existing single-agent approaches face limitations in generating and improving large-scale, complex codebases due to constraints in context length. To tackle this challenge, we propose Self-Organized multi-Agent framework (SoA), a novel multi-agent framework that enables the scalable and efficient generation and optimization of large-scale code. In SoA, self-organized agents operate independently to generate and modify code comp",
+      "id": "2612.17287v1",
+      "title": "ATLAS: Agentic ASR Tuning for Research Labor Scaling",
+      "abstract": "Multilingual automatic speech recognition (ASR) models now cover a wide range of languages, but adapting them to a specific low-resource language still requires substantial research labor. This labor does not scale easily, because adaptation to each new language remains dependent on human trial-and-error. We tackle this bottleneck by introducing \\textit{A}gentic ASR \\textit{T}uning for Research \\textit{LA}bor \\textit{S}caling (\\textit{ATLAS}), an open-source agent workflow built on ESPnet3 that automates iterative experimentation. Given a natural-language objective and an initial recipe, ATLAS",
       "authors": [
-        "Yoichi Ishibashi",
-        "Yoshimasa Nishimura"
+        "Masao Someki",
+        "Samuele Cornell",
+        "Kuang-Da Wang",
+        "Shinji Watanabe"
       ],
-      "published": "2024-04-02",
-      "url": "http://arxiv.org/abs/2404.02183v1",
-      "source": "arXiv",
-      "category": "cs.SE"
-    },
-    {
-      "id": "2303.00855v2",
-      "title": "Grounded Decoding: Guiding Text Generation with Grounded Models for Embodied Agents",
-      "abstract": "Recent progress in large language models (LLMs) has demonstrated the ability to learn and leverage Internet-scale knowledge through pre-training with autoregressive models. Unfortunately, applying such models to settings with embodied agents, such as robots, is challenging due to their lack of experience with the physical world, inability to parse non-language observations, and ignorance of rewards or safety constraints that robots may require. On the other hand, language-conditioned robotic policies that learn from interaction data can provide the necessary grounding that allows the agent to ",
-      "authors": [
-        "Wenlong Huang",
-        "Fei Xia",
-        "Dhruv Shah",
-        "Danny Driess",
-        "Andy Zeng"
-      ],
-      "published": "2023-03-01",
-      "url": "http://arxiv.org/abs/2303.00855v2",
-      "source": "arXiv",
-      "category": "cs.RO"
-    },
-    {
-      "id": "2309.12460v2",
-      "title": "Multimodal Deep Learning for Scientific Imaging Interpretation",
-      "abstract": "In the domain of scientific imaging, interpreting visual data often demands an intricate combination of human expertise and deep comprehension of the subject materials. This study presents a novel methodology to linguistically emulate and subsequently evaluate human-like interactions with Scanning Electron Microscopy (SEM) images, specifically of glass materials. Leveraging a multimodal deep learning framework, our approach distills insights from both textual and visual data harvested from peer-reviewed articles, further augmented by the capabilities of GPT-4 for refined data synthesis and eva",
-      "authors": [
-        "Abdulelah S. Alshehri",
-        "Franklin L. Lee",
-        "Shihu Wang"
-      ],
-      "published": "2023-09-21",
-      "url": "http://arxiv.org/abs/2309.12460v2",
-      "source": "arXiv",
-      "category": "cs.LG"
-    },
-    {
-      "id": "2307.11434v1",
-      "title": "Batching for Green AI -- An Exploratory Study on Inference",
-      "abstract": "The batch size is an essential parameter to tune during the development of new neural networks. Amongst other quality indicators, it has a large degree of influence on the model's accuracy, generalisability, training times and parallelisability. This fact is generally known and commonly studied. However, during the application phase of a deep learning model, when the model is utilised by an end-user for inference, we find that there is a disregard for the potential benefits of introducing a batch size. In this study, we examine the effect of input batching on the energy consumption and respons",
-      "authors": [
-        "Tim Yarally",
-        "Luís Cruz",
-        "Daniel Feitosa",
-        "June Sallou",
-        "Arie van Deursen"
-      ],
-      "published": "2023-07-21",
-      "url": "http://arxiv.org/abs/2307.11434v1",
-      "source": "arXiv",
-      "category": "cs.LG"
-    },
-    {
-      "id": "2310.18348v3",
-      "title": "Meaning Representations from Trajectories in Autoregressive Models",
-      "abstract": "We propose to extract meaning representations from autoregressive language models by considering the distribution of all possible trajectories extending an input text. This strategy is prompt-free, does not require fine-tuning, and is applicable to any pre-trained autoregressive model. Moreover, unlike vector-based representations, distribution-based representations can also model asymmetric relations (e.g., direction of logical entailment, hypernym/hyponym relations) by using algebraic operations between likelihood functions. These ideas are grounded in distributional perspectives on semantic",
-      "authors": [
-        "Tian Yu Liu",
-        "Matthew Trager",
-        "Alessandro Achille",
-        "Pramuditha Perera",
-        "Luca Zancato"
-      ],
-      "published": "2023-10-23",
-      "url": "http://arxiv.org/abs/2310.18348v3",
+      "published": "2026-12-10",
+      "url": "http://arxiv.org/abs/2612.17287v1",
       "source": "arXiv",
       "category": "cs.CL"
     },
     {
-      "id": "2311.07766v1",
-      "title": "Vision-Language Integration in Multimodal Video Transformers (Partially) Aligns with the Brain",
-      "abstract": "Integrating information from multiple modalities is arguably one of the essential prerequisites for grounding artificial intelligence systems with an understanding of the real world. Recent advances in video transformers that jointly learn from vision, text, and sound over time have made some progress toward this goal, but the degree to which these models integrate information from modalities still remains unclear. In this work, we present a promising approach for probing a pre-trained multimodal video transformer model by leveraging neuroscientific evidence of multimodal information processin",
+      "id": "2612.17285v1",
+      "title": "Do Generators Think in Pixels? Locating Reasoning in Image and Video Generators",
+      "abstract": "Image and video generators are increasingly tested as visual reasoners: given a problem as an image, they must generate the answer. When they succeed, it is unclear whether the reasoning happened in pixels or in words, and when they fail, whether they lacked the answer or the ability to draw it. We separate these cases with PixelProbe, a diagnostic suite curated from existing benchmarks: 1,800 problems from ten benchmarks, from text-only math to visual math to mazes, ARC and Queens, posed in paired views: solve and draw the answer, draw an answer we give, and answer in the model's own words. W",
       "authors": [
-        "Dota Tianai Dong",
-        "Mariya Toneva"
+        "Qianqi Yan",
+        "Jinru Han",
+        "Kaizhi Zheng",
+        "Yuhang Gan",
+        "Xin Eric Wang"
       ],
-      "published": "2023-11-13",
-      "url": "http://arxiv.org/abs/2311.07766v1",
+      "published": "2026-12-10",
+      "url": "http://arxiv.org/abs/2612.17285v1",
       "source": "arXiv",
       "category": "cs.CV"
     },
     {
-      "id": "2311.03365v1",
-      "title": "Leveraging Generative AI: Improving Software Metadata Classification with Generated Code-Comment Pairs",
-      "abstract": "In software development, code comments play a crucial role in enhancing code comprehension and collaboration. This research paper addresses the challenge of objectively classifying code comments as \"Useful\" or \"Not Useful.\" We propose a novel solution that harnesses contextualized embeddings, particularly BERT, to automate this classification process. We address this task by incorporating generated code and comment pairs. The initial dataset comprised 9048 pairs of code and comments written in C, labeled as either Useful or Not Useful. To augment this dataset, we sourced an additional 739 line",
+      "id": "2612.17284v1",
+      "title": "Video and World Models Should Understand the Arrow of Time, but Can Secretly Cheat with Compression Artifacts Instead",
+      "abstract": "Telling whether a video plays forward or backward, the Arrow of Time (AoT), is a natural test of temporal understanding in video and world models. We revisit evaluations of AoT and reveal that asymmetric video codec artifacts persist in videos and their embeddings, providing shortcuts to solving the AoT. To investigate reliance on these cues, we introduce two complementary approaches: COCOCHAOS measures sensitivity to video codec information, and AoT Codec-Free evaluates performance when video codec cues are unavailable. Using two common evaluation paradigms, probing and violation of expectati",
       "authors": [
-        "Samah Syed",
-        "Angel Deborah S"
+        "Jessica Bader",
+        "Mateusz Pach",
+        "Serge Belongie",
+        "Bartosz Zieliński",
+        "Dawid Rymarczyk"
       ],
-      "published": "2023-10-14",
-      "url": "http://arxiv.org/abs/2311.03365v1",
+      "published": "2026-12-10",
+      "url": "http://arxiv.org/abs/2612.17284v1",
+      "source": "arXiv",
+      "category": "cs.CV"
+    },
+    {
+      "id": "2612.17282v1",
+      "title": "How AI Agents Refactor, and How We Perceive It",
+      "abstract": "Artificial intelligence (AI) coding agents are rapidly gaining traction and are increasingly employed across a wide range of software engineering tasks. As AI-assisted refactoring tools become more integrated into development workflows, there remains a limited understanding of how devel- opers articulate their refactoring needs when interacting with these agents in GitHub pull requests (PRs), as well as how AI agents process and respond to such refactoring-related PRs. Aims. To address this gap, our objective is to understand the practice of refactoring in human and AI agent PRs, from what (do",
+      "authors": [
+        "Eman Abdullah AlOmar",
+        "Vaansh Virral Sanghrajka",
+        "Xing Qian",
+        "Anthony Peruma",
+        "Mohamed Wiem Mkaouer"
+      ],
+      "published": "2026-12-10",
+      "url": "http://arxiv.org/abs/2612.17282v1",
       "source": "arXiv",
       "category": "cs.SE"
     },
     {
-      "id": "2310.13362v1",
-      "title": "Towards General Error Diagnosis via Behavioral Testing in Machine Translation",
-      "abstract": "Behavioral testing offers a crucial means of diagnosing linguistic errors and assessing capabilities of NLP models. However, applying behavioral testing to machine translation (MT) systems is challenging as it generally requires human efforts to craft references for evaluating the translation quality of such systems on newly generated test cases. Existing works in behavioral testing of MT systems circumvent this by evaluating translation quality without references, but this restricts diagnosis to specific types of errors, such as incorrect translation of single numeric or currency words. In or",
+      "id": "2612.17277v1",
+      "title": "DocTwin: A Paired, Factorized Dataset for Generative Document Forgery Detection",
+      "abstract": "Generative AI has turned document forgery from a craft into a commodity: an amount, a date or a name can be rewritten in the page's own font while every other pixel stays untouched. We argue that measuring forensics in the generative era requires twins: a forged page that differs from a genuine page only by the edits. We present DocTwin, a paired and factorized dataset and evaluation framework built on this principle with 32k/3.7k/7.6k train/val/test samples. DocTwin spans six public corpora of receipts, invoices, multilingual forms and technical documents and three attack scopes, from one spl",
       "authors": [
-        "Junjie Wu",
-        "Lemao Liu",
-        "Dit-Yan Yeung"
+        "Qianqi Yan",
+        "Richard Y. Chen",
+        "Chi Zhang",
+        "Daniel Cociorva",
+        "Xin Eric Wang"
       ],
-      "published": "2023-10-20",
-      "url": "http://arxiv.org/abs/2310.13362v1",
+      "published": "2026-12-10",
+      "url": "http://arxiv.org/abs/2612.17277v1",
+      "source": "arXiv",
+      "category": "cs.CV"
+    },
+    {
+      "id": "2612.17271v1",
+      "title": "Intervened partial replay for multi-turn agent trajectory repair",
+      "abstract": "The growing presence of AI agents in real-world applications is contrasted by their very limited reliability in task execution, resulting in agent failures that are intrinsically context-dependent and laborious to fix on a case-by-case basis. Failures in multi-turn interactions often occur at long horizons that are hard to foresee at task initiation. To understand and mitigate these failures, we consider measuring agent reliability in multi-turn interactions as life testing and construct local insertion fixes through agent-agent interactions. Inspired by repair mechanisms in conversations and ",
+      "authors": [
+        "Hanav Modasiya",
+        "R. Patrick Xian",
+        "Ahmed Alaa",
+        "Reza Abbasi-Asl"
+      ],
+      "published": "2026-12-10",
+      "url": "http://arxiv.org/abs/2612.17271v1",
+      "source": "arXiv",
+      "category": "cs.AI"
+    },
+    {
+      "id": "2612.17263v1",
+      "title": "Learning Acoustic Scene Decomposition",
+      "abstract": "We study the problem of decomposing a single audio recording into the latent factors that produced it: the dry audio of each source and the room impulse response (RIR) through which it reaches the listener. Existing methods tackle pieces of this problem in isolation, focusing on RIR estimation, audio source separation, or dereverberation, typically under single-source assumptions. We instead pose it as a single inverse problem and present ASCEND, a diffusion-based framework that recovers all components jointly. Our key idea is that a correct decomposition, when re-rendered through the known ac",
+      "authors": [
+        "Yiduo Hao",
+        "Zitong Lan",
+        "Mingmin Zhao"
+      ],
+      "published": "2026-12-10",
+      "url": "http://arxiv.org/abs/2612.17263v1",
+      "source": "arXiv",
+      "category": "cs.SD"
+    },
+    {
+      "id": "2612.17262v1",
+      "title": "Combinatorial grammar without lexical conservation in the Voynich codex",
+      "abstract": "The early-fifteenth-century Voynich manuscript (Yale University, Beinecke MS 408) contains roughly 38,000 words written in an undeciphered script across botanical, astronomical, anatomical and recipe folios. Although five scribal hands and two statistical dialects have been distinguished, computational analyses remain divided because word-frequency scaling and character entropies resemble natural language whereas decipherments fail. Here, an analysis of a locked single-codex partition leaving 125 of 226 indexed pages (55.3%) unopened shows that the script reduces to eleven functional sign clas",
+      "authors": [
+        "Per E. Kummervold"
+      ],
+      "published": "2026-12-10",
+      "url": "http://arxiv.org/abs/2612.17262v1",
       "source": "arXiv",
       "category": "cs.CL"
     },
     {
-      "id": "2310.16035v1",
-      "title": "What's Left? Concept Grounding with Logic-Enhanced Foundation Models",
-      "abstract": "Recent works such as VisProg and ViperGPT have smartly composed foundation models for visual reasoning-using large language models (LLMs) to produce programs that can be executed by pre-trained vision-language models. However, they operate in limited domains, such as 2D images, not fully exploiting the generalization of language: abstract concepts like \"left\" can also be grounded in 3D, temporal, and action data, as in moving to your left. This limited generalization stems from these inference-only methods' inability to learn or adapt pre-trained models to a new domain. We propose the Logic-En",
+      "id": "2612.17260v1",
+      "title": "PipeTempo: Stagewise Accumulation for Asynchronous Pipeline-Parallel Training",
+      "abstract": "In GPU-rich language-model pretraining, large concurrent batches can improve hardware utilization, but synchronous training combines them into large batches per optimizer update, leaving fewer optimizer updates within a fixed token budget. We show that asynchronous training can improve model quality with smaller update batches at the same concurrent batch size and token budget, despite stale gradients. We introduce PipeTempo, which sets each pipeline stage's accumulation interval from its local delay. Later stages use smaller batches and update more often, enabling more frequent updates than P",
       "authors": [
-        "Joy Hsu",
-        "Jiayuan Mao",
-        "Joshua B. Tenenbaum",
-        "Jiajun Wu"
+        "Artavazd Maranjyan",
+        "Philip Zmushko",
+        "Dan Alistarh",
+        "Volkan Cevher"
       ],
-      "published": "2023-10-24",
-      "url": "http://arxiv.org/abs/2310.16035v1",
+      "published": "2026-12-10",
+      "url": "http://arxiv.org/abs/2612.17260v1",
+      "source": "arXiv",
+      "category": "cs.LG"
+    },
+    {
+      "id": "2612.17256v1",
+      "title": "Anytime-Valid LLM Evaluation with Cost-Aware Adaptive Generation Depth",
+      "abstract": "Evaluating an LLM often involves sampling multiple responses to the same task. Because generations from the same task tend to be clustered, they should not be treated as independent experimental units. More generations reduce uncertainty within tasks, while more tasks provide information across tasks. We study this breadth--depth trade-off in sequential paired model comparison using a bounded task-level aGRAPA e-process with generation depth selected predictably from completed tasks. We relate the classical cost-optimal allocation rule to local e-value growth and derive an effect-aware depth u",
+      "authors": [
+        "Tatiana Bielakova"
+      ],
+      "published": "2026-12-10",
+      "url": "http://arxiv.org/abs/2612.17256v1",
+      "source": "arXiv",
+      "category": "cs.LG"
+    },
+    {
+      "id": "2612.17253v1",
+      "title": "Axiom@mReDDIT2026: A Cost-Sensitive Learning Approach to Multilingual Regret Detection and Domain Identification",
+      "abstract": "This paper describes the Axiom team's system submission for Task 3 - mReDDIT at the HASOC 2026 shared task. We model the problem as two decoupled sequence classification tasks utilizing language-specific foundational encoders: XLM-RoBERTa for English and MuRIL for Tulu. To address the severe class imbalance inherent in the dataset, where instances of ``No Regret'' heavily outnumber ``Action'' and ``Inaction'', we introduce a cost-sensitive learning approach via a dynamically weighted Cross-Entropy loss function. Furthermore, we concatenate post titles with body texts to maximize contextual sig",
+      "authors": [
+        "Md. Ajwad Hossain"
+      ],
+      "published": "2026-12-10",
+      "url": "http://arxiv.org/abs/2612.17253v1",
+      "source": "arXiv",
+      "category": "cs.AI"
+    },
+    {
+      "id": "2612.17252v1",
+      "title": "Which SDE Does Bridge Matching Learn from Time Series?",
+      "abstract": "Bridge-matching methods such as trajectory flow matching train neural stochastic differential equations (SDEs) on irregularly sampled time series without simulating the dynamics. They regress onto the drifts of Gaussian bridges between consecutive observations, whose noise level is a hyperparameter. We show that this hyperparameter determines which SDE is learned. For locally Gaussian dynamics, an ideally trained model reproduces the transition laws between observation times for every noise level, but its drift and diffusion are correct if and only if the bridge noise equals the true volatilit",
+      "authors": [
+        "Onno Pfohl",
+        "Hanna Großmann",
+        "Tim Jahn"
+      ],
+      "published": "2026-12-10",
+      "url": "http://arxiv.org/abs/2612.17252v1",
+      "source": "arXiv",
+      "category": "stat.ML"
+    },
+    {
+      "id": "2612.17247v1",
+      "title": "Hierarchically Gated Spiking Neural Networks for Interpretable Arrhythmia Detection",
+      "abstract": "While deep learning algorithms have achieved impressive performance for automatic arrhythmia detection, they typically require significant computational resources, making them infeasible for continuous on-device monitoring. In this work we introduce a neuromorphic architecture, a hierarchically-gated recurrent spiking neural network (HG-RSNN), whose learnable gates allow information to flow selectively between layers, enabling the extraction of multi-timescale features. Visualization of gate activity across time highlights important regions of ECG waveforms, providing a method for interpreting",
+      "authors": [
+        "Rahul Pemmaraju",
+        "Anshul Voleti",
+        "Aaron D Milstein"
+      ],
+      "published": "2026-12-10",
+      "url": "http://arxiv.org/abs/2612.17247v1",
+      "source": "arXiv",
+      "category": "cs.LG"
+    },
+    {
+      "id": "2612.17246v1",
+      "title": "Understanding and Harnessing Latent Knowledge in Large Foundation Models",
+      "abstract": "Large foundation models (LFMs) acquire knowledge that they do not always express or use reliably. For example, rephrasing a question can disrupt factual recall, while a model can answer a visual question correctly without using the image. To study this gap, we define latent knowledge as learned information and regularities whose expression or use is limited under specified task and access conditions. We trace its formation and organization, relate it to parametric and implicit knowledge and to dark knowledge in distillation, and compare studies by content, internal carrier, method, and support",
+      "authors": [
+        "Fei Shen",
+        "Linrui Xu",
+        "Chuancheng Shi",
+        "Chenhang Cui",
+        "Yixin Xiang"
+      ],
+      "published": "2026-12-10",
+      "url": "http://arxiv.org/abs/2612.17246v1",
       "source": "arXiv",
       "category": "cs.CV"
     },
     {
-      "id": "2310.14670v2",
-      "title": "Dataset Bias Mitigation in Multiple-Choice Visual Question Answering and Beyond",
-      "abstract": "Vision-language (VL) understanding tasks evaluate models' comprehension of complex visual scenes through multiple-choice questions. However, we have identified two dataset biases that models can exploit as shortcuts to resolve various VL tasks correctly without proper understanding. The first type of dataset bias is \\emph{Unbalanced Matching} bias, where the correct answer overlaps the question and image more than the incorrect answers. The second type of dataset bias is \\emph{Distractor Similarity} bias, where incorrect answers are overly dissimilar to the correct answer but significantly sim",
+      "id": "2612.17241v1",
+      "title": "FM-Pochi-32B: Beyond Open Weights With A Fully Open IMO-Medalist LLM to Study Emergent Math Reasoning",
+      "abstract": "We present FM-Pochi-32B, a fully open 32B-parameter model built on Olmo-3.1-32B-Think and, to our knowledge, the first fully open language model (releasing not only weights but also training data, code, and intermediate checkpoints) to achieve the equivalent of an IMO medal under expert human assessment. Our model exists first and foremost as a research artifact: It enables the community, for the first time in detail, to assess how mathematical competence emerges in a language model. The competition results serve primarily to show that it clears a meaningful bar of mathematical performance: In",
       "authors": [
-        "Zhecan Wang",
-        "Long Chen",
-        "Haoxuan You",
-        "Keyang Xu",
-        "Yicheng He"
+        "Yi-Chia Chen",
+        "Kha Vu Chan",
+        "Manh Nguyen",
+        "Geremie Yeo",
+        "Jacob Morrison"
       ],
-      "published": "2023-10-23",
-      "url": "http://arxiv.org/abs/2310.14670v2",
+      "published": "2026-12-10",
+      "url": "http://arxiv.org/abs/2612.17241v1",
+      "source": "arXiv",
+      "category": "cs.AI"
+    },
+    {
+      "id": "2612.17240v1",
+      "title": "PRIMA: Plausible Human-Object-Scene Reconstruction with Interaction-Guided Multi-modal Agents",
+      "abstract": "Reconstructing human activity from a single photograph requires understanding of both scene geometry and the interactions between people and their surroundings. Due to monocular ambiguity, a reconstruction can agree with the source image while leaving a person floating above a seat or reaching past an object in depth. We introduce PRIMA, a system that reconstructs editable holistic 3D scenes with separate objects and articulated people, organized around an interaction scene graph. A multi-modal agent infers person--object relations, each identifying a target entity and regions of the human bod",
+      "authors": [
+        "Yuxuan Xue",
+        "Pradyumna YM",
+        "Margaret Kostyrko",
+        "Shaofeng Yin",
+        "Kai Xu"
+      ],
+      "published": "2026-12-10",
+      "url": "http://arxiv.org/abs/2612.17240v1",
       "source": "arXiv",
       "category": "cs.CV"
     },
     {
-      "id": "2311.02236v1",
-      "title": "Robust Fine-Tuning of Vision-Language Models for Domain Generalization",
-      "abstract": "Transfer learning enables the sharing of common knowledge among models for a variety of downstream tasks, but traditional methods suffer in limited training data settings and produce narrow models incapable of effectively generalizing under distribution shifts. Foundation models have recently demonstrated impressive zero-shot inference capabilities and robustness under distribution shifts. However, zero-shot evaluation for these models has been predominantly confined to benchmarks with simple distribution shifts, limiting our understanding of their effectiveness under the more realistic shifts",
+      "id": "2612.17239v1",
+      "title": "UpMimic: Unified Physical Grounding of Heterogeneous Motion and Diverse Shapes in Human-Object Interaction",
+      "abstract": "Human-object interaction references from motion capture, video reconstruction, and generative models often contain inaccurate contacts and missing finger articulation. Reusing them on different body shapes introduces further mismatches in reach and contact. We present UpMimic, a unified physics-based framework that learns a single shape-conditioned policy to execute heterogeneous interaction references while repairing these errors during simulation. UpMimic adapts a pretrained body controller through interaction features and bounded reference corrections, while object-relative grasp targets gu",
       "authors": [
-        "Kevin Vogt-Lowell",
-        "Noah Lee",
-        "Theodoros Tsiligkaridis",
-        "Marc Vaillant"
+        "Junyu Zhang",
+        "Sirui Xu",
+        "Margaret Kostyrko",
+        "Xiaohan Zhang",
+        "Shichen Liu"
       ],
-      "published": "2023-11-03",
-      "url": "http://arxiv.org/abs/2311.02236v1",
+      "published": "2026-12-10",
+      "url": "http://arxiv.org/abs/2612.17239v1",
       "source": "arXiv",
       "category": "cs.CV"
-    },
-    {
-      "id": "2210.01191v1",
-      "title": "Extending Compositional Attention Networks for Social Reasoning in Videos",
-      "abstract": "We propose a novel deep architecture for the task of reasoning about social interactions in videos. We leverage the multi-step reasoning capabilities of Compositional Attention Networks (MAC), and propose a multimodal extension (MAC-X). MAC-X is based on a recurrent cell that performs iterative mid-level fusion of input modalities (visual, auditory, text) over multiple reasoning steps, by use of a temporal attention mechanism. We then combine MAC-X with LSTMs for temporal input processing in an end-to-end architecture. Our ablation studies show that the proposed MAC-X architecture can effectiv",
-      "authors": [
-        "Christina Sartzetaki",
-        "Georgios Paraskevopoulos",
-        "Alexandros Potamianos"
-      ],
-      "published": "2022-10-03",
-      "url": "http://arxiv.org/abs/2210.01191v1",
-      "source": "arXiv",
-      "category": "cs.CV"
-    },
-    {
-      "id": "2112.03857v2",
-      "title": "Grounded Language-Image Pre-training",
-      "abstract": "This paper presents a grounded language-image pre-training (GLIP) model for learning object-level, language-aware, and semantic-rich visual representations. GLIP unifies object detection and phrase grounding for pre-training. The unification brings two benefits: 1) it allows GLIP to learn from both detection and grounding data to improve both tasks and bootstrap a good grounding model; 2) GLIP can leverage massive image-text pairs by generating grounding boxes in a self-training fashion, making the learned representation semantic-rich. In our experiments, we pre-train GLIP on 27M grounding dat",
-      "authors": [
-        "Liunian Harold Li",
-        "Pengchuan Zhang",
-        "Haotian Zhang",
-        "Jianwei Yang",
-        "Chunyuan Li"
-      ],
-      "published": "2021-12-07",
-      "url": "http://arxiv.org/abs/2112.03857v2",
-      "source": "arXiv",
-      "category": "cs.CV"
-    },
-    {
-      "id": "2112.03227v4",
-      "title": "CALVIN: A Benchmark for Language-Conditioned Policy Learning for Long-Horizon Robot Manipulation Tasks",
-      "abstract": "General-purpose robots coexisting with humans in their environment must learn to relate human language to their perceptions and actions to be useful in a range of daily tasks. Moreover, they need to acquire a diverse repertoire of general-purpose skills that allow composing long-horizon tasks by following unconstrained language instructions. In this paper, we present CALVIN (Composing Actions from Language and Vision), an open-source simulated benchmark to learn long-horizon language-conditioned tasks. Our aim is to make it possible to develop agents that can solve many robotic manipulation ta",
-      "authors": [
-        "Oier Mees",
-        "Lukas Hermann",
-        "Erick Rosete-Beas",
-        "Wolfram Burgard"
-      ],
-      "published": "2021-12-06",
-      "url": "http://arxiv.org/abs/2112.03227v4",
-      "source": "arXiv",
-      "category": "cs.RO"
-    },
-    {
-      "id": "2210.04802v2",
-      "title": "SimSCOOD: Systematic Analysis of Out-of-Distribution Generalization in Fine-tuned Source Code Models",
-      "abstract": "Large code datasets have become increasingly accessible for pre-training source code models. However, for the fine-tuning phase, obtaining representative training data that fully covers the code distribution for specific downstream tasks remains challenging due to the task-specific nature and limited labeling resources. Moreover, fine-tuning pretrained models can result in forgetting previously acquired pre-training knowledge. These lead to out-of-distribution (OOD) generalization issues with unexpected model inference behaviors that have not been systematically studied yet. In this paper, we ",
-      "authors": [
-        "Hossein Hajipour",
-        "Ning Yu",
-        "Cristian-Alexandru Staicu",
-        "Mario Fritz"
-      ],
-      "published": "2022-10-10",
-      "url": "http://arxiv.org/abs/2210.04802v2",
-      "source": "arXiv",
-      "category": "cs.SE"
-    },
-    {
-      "id": "2303.16133v2",
-      "title": "Exposing and Addressing Cross-Task Inconsistency in Unified Vision-Language Models",
-      "abstract": "As general purpose vision models get increasingly effective at a wide set of tasks, it is imperative that they be consistent across the tasks they support. Inconsistent AI models are considered brittle and untrustworthy by human users and are more challenging to incorporate into larger systems that take dependencies on their outputs. Measuring consistency between very heterogeneous tasks that might include outputs in different modalities is challenging since it is difficult to determine if the predictions are consistent with one another. As a solution, we introduce a benchmark dataset, CocoCon",
-      "authors": [
-        "Adyasha Maharana",
-        "Amita Kamath",
-        "Christopher Clark",
-        "Mohit Bansal",
-        "Aniruddha Kembhavi"
-      ],
-      "published": "2023-03-28",
-      "url": "http://arxiv.org/abs/2303.16133v2",
-      "source": "arXiv",
-      "category": "cs.CV"
-    },
-    {
-      "id": "2303.16406v1",
-      "title": "Hierarchical Video-Moment Retrieval and Step-Captioning",
-      "abstract": "There is growing interest in searching for information from large video corpora. Prior works have studied relevant tasks, such as text-based video retrieval, moment retrieval, video summarization, and video captioning in isolation, without an end-to-end setup that can jointly search from video corpora and generate summaries. Such an end-to-end setup would allow for many interesting applications, e.g., a text-based search that finds a relevant video from a video corpus, extracts the most relevant moment from that video, and segments the moment into important steps with captions. To address this",
-      "authors": [
-        "Abhay Zala",
-        "Jaemin Cho",
-        "Satwik Kottur",
-        "Xilun Chen",
-        "Barlas Oğuz"
-      ],
-      "published": "2023-03-29",
-      "url": "http://arxiv.org/abs/2303.16406v1",
-      "source": "arXiv",
-      "category": "cs.CV"
-    },
-    {
-      "id": "2212.06817v2",
-      "title": "RT-1: Robotics Transformer for Real-World Control at Scale",
-      "abstract": "By transferring knowledge from large, diverse, task-agnostic datasets, modern machine learning models can solve specific downstream tasks either zero-shot or with small task-specific datasets to a high level of performance. While this capability has been demonstrated in other fields such as computer vision, natural language processing or speech recognition, it remains to be shown in robotics, where the generalization capabilities of the models are particularly critical due to the difficulty of collecting real-world robotic data. We argue that one of the keys to the success of such general robo",
-      "authors": [
-        "Anthony Brohan",
-        "Noah Brown",
-        "Justice Carbajal",
-        "Yevgen Chebotar",
-        "Joseph Dabis"
-      ],
-      "published": "2022-12-13",
-      "url": "http://arxiv.org/abs/2212.06817v2",
-      "source": "arXiv",
-      "category": "cs.RO"
-    },
-    {
-      "id": "2303.07522v2",
-      "title": "Audio Visual Language Maps for Robot Navigation",
-      "abstract": "While interacting in the world is a multi-sensory experience, many robots continue to predominantly rely on visual perception to map and navigate in their environments. In this work, we propose Audio-Visual-Language Maps (AVLMaps), a unified 3D spatial map representation for storing cross-modal information from audio, visual, and language cues. AVLMaps integrate the open-vocabulary capabilities of multimodal foundation models pre-trained on Internet-scale data by fusing their features into a centralized 3D voxel grid. In the context of navigation, we show that AVLMaps enable robot systems to i",
-      "authors": [
-        "Chenguang Huang",
-        "Oier Mees",
-        "Andy Zeng",
-        "Wolfram Burgard"
-      ],
-      "published": "2023-03-13",
-      "url": "http://arxiv.org/abs/2303.07522v2",
-      "source": "arXiv",
-      "category": "cs.RO"
-    },
-    {
-      "id": "2309.00615v1",
-      "title": "Point-Bind & Point-LLM: Aligning Point Cloud with Multi-modality for 3D Understanding, Generation, and Instruction Following",
-      "abstract": "We introduce Point-Bind, a 3D multi-modality model aligning point clouds with 2D image, language, audio, and video. Guided by ImageBind, we construct a joint embedding space between 3D and multi-modalities, enabling many promising applications, e.g., any-to-3D generation, 3D embedding arithmetic, and 3D open-world understanding. On top of this, we further present Point-LLM, the first 3D large language model (LLM) following 3D multi-modal instructions. By parameter-efficient fine-tuning techniques, Point-LLM injects the semantics of Point-Bind into pre-trained LLMs, e.g., LLaMA, which requires ",
-      "authors": [
-        "Ziyu Guo",
-        "Renrui Zhang",
-        "Xiangyang Zhu",
-        "Yiwen Tang",
-        "Xianzheng Ma"
-      ],
-      "published": "2023-09-01",
-      "url": "http://arxiv.org/abs/2309.00615v1",
-      "source": "arXiv",
-      "category": "cs.CV"
-    },
-    {
-      "id": "W4390529182",
-      "title": "Beyond Efficiency: A Systematic Survey of Resource-Efficient Large Language Models",
-      "abstract": "",
-      "authors": [
-        "Guangji Bai",
-        "Zheng Chai",
-        "Ling Chen",
-        "Shiyu Wang",
-        "Jiaying Lu"
-      ],
-      "published": "2026-09-15",
-      "url": "https://doi.org/10.1145/3845797",
-      "source": "OpenAlex",
-      "cited_by": 38
-    },
-    {
-      "id": "W2906409796",
-      "title": "Flatline constructs : Gothic materialism and cybernetic theory-fiction",
-      "abstract": "",
-      "authors": [
-        "Mark Fisher"
-      ],
-      "published": "2026-09-14",
-      "url": "https://doi.org/10.82444/warw.33768781",
-      "source": "OpenAlex",
-      "cited_by": 33
-    },
-    {
-      "id": "W4231219438",
-      "title": "Transactions on Machine Learning and Artificial Intelligence",
-      "abstract": "",
-      "authors": [],
-      "published": "2026-10-04",
-      "url": "https://doi.org/10.14738/tmlai",
-      "source": "OpenAlex",
-      "cited_by": 29
-    },
-    {
-      "id": "W7221037795",
-      "title": "Tangermeme: a toolkit for understanding cis-regulatory logic using deep learning models",
-      "abstract": "",
-      "authors": [
-        "Jacob Matthew Schreiber"
-      ],
-      "published": "2026-10-08",
-      "url": "https://doi.org/10.1038/s41592-026-03254-z",
-      "source": "OpenAlex",
-      "cited_by": 15
-    },
-    {
-      "id": "W7213552506",
-      "title": "Immune signatures of common exposures through co-occurrence of T-cell receptors in tens of thousands of donors",
-      "abstract": "",
-      "authors": [
-        "Damon May",
-        "Steven Woodhouse",
-        "Matthew T. Noakes",
-        "KATHRYN DOROSCHAK",
-        "Rebecca Elyanow"
-      ],
-      "published": "2026-09-18",
-      "url": "https://doi.org/10.3389/fimmu.2026.1944643",
-      "source": "OpenAlex",
-      "cited_by": 15
-    },
-    {
-      "id": "W4239701864",
-      "title": "Interaction Studies. Social Behaviour and Communication in Biological and Artificial Systems",
-      "abstract": "",
-      "authors": [],
-      "published": "2026-09-15",
-      "url": "https://doi.org/10.1075/is",
-      "source": "OpenAlex",
-      "cited_by": 15
-    },
-    {
-      "id": "W2896065471",
-      "title": "Faster Hamiltonian Monte Carlo by learning leapfrog scale: an offline randomized solution",
-      "abstract": "",
-      "authors": [
-        "Changye Wu",
-        "Pierre Pudlo",
-        "Christian P. Robert",
-        "Julien Stoehr"
-      ],
-      "published": "2026-09-23",
-      "url": "https://doi.org/10.1007/s11222-026-10972-z",
-      "source": "OpenAlex",
-      "cited_by": 13
-    },
-    {
-      "id": "W3012223884",
-      "title": "Picturing the West India regiments: race, empire, and photography c.1850-1914",
-      "abstract": "",
-      "authors": [
-        "Melissa Bennett"
-      ],
-      "published": "2026-09-15",
-      "url": "https://doi.org/10.82444/warw.33802132",
-      "source": "OpenAlex",
-      "cited_by": 12
-    },
-    {
-      "id": "W4412042650",
-      "title": "Inferring the Landscapes of Mutation and Recombination in the Common Marmoset ( Callithrix jacchus ) in the Presence of Twinning and Hematopoietic Chimerism",
-      "abstract": "",
-      "authors": [
-        "Vivak Soni",
-        "Cyril J. Versoza",
-        "Jeffrey D. Jensen",
-        "Susanne P. Pfeifer"
-      ],
-      "published": "2026-10-01",
-      "url": "https://doi.org/10.1002/ajp.70208",
-      "source": "OpenAlex",
-      "cited_by": 11
-    },
-    {
-      "id": "W7221000185",
-      "title": "Validation and analysis of 12,000 AI-driven CAR-T designs in the Bits to Binders competition",
-      "abstract": "",
-      "authors": [
-        "Clayton W. Kosonocky",
-        "Alex M. Abel",
-        "Aaron L. Feller",
-        "Amanda Cifuentes Rieffer",
-        "Phillip R. Woolley"
-      ],
-      "published": "2026-10-08",
-      "url": "https://doi.org/10.1038/s44320-026-00246-1",
-      "source": "OpenAlex",
-      "cited_by": 10
-    },
-    {
-      "id": "W2157546348",
-      "title": "Style analysis for source code plagiarism detection",
-      "abstract": "",
-      "authors": [
-        "Olfat M. Mirza"
-      ],
-      "published": "2026-09-15",
-      "url": "https://doi.org/10.82444/warw.33800911",
-      "source": "OpenAlex",
-      "cited_by": 10
-    },
-    {
-      "id": "W160784936",
-      "title": "Seer: Maximum Likelihood Regression for Learning-Speed Curves",
-      "abstract": "",
-      "authors": [
-        "Carl Myers Kadie"
-      ],
-      "published": "2026-10-02",
-      "url": "https://doi.org/10.48550/arxiv.2610.02610",
-      "source": "OpenAlex",
-      "cited_by": 9
-    },
-    {
-      "id": "W4386114105",
-      "title": "Quantum-inspired machine learning: a survey",
-      "abstract": "",
-      "authors": [
-        "Larry Huynh",
-        "Jin B. Hong",
-        "Ajmal Saeed Mian",
-        "Hajime Suzuki",
-        "Harish J. Vallury"
-      ],
-      "published": "2026-09-23",
-      "url": "https://doi.org/10.1016/j.cosrev.2026.101072",
-      "source": "OpenAlex",
-      "cited_by": 9
-    },
-    {
-      "id": "W4403048355",
-      "title": "What is the Role of Small Models in the LLM Era: A Survey",
-      "abstract": "",
-      "authors": [
-        "Lihu Chen",
-        "Gaël Varoquaux"
-      ],
-      "published": "2026-09-18",
-      "url": "https://doi.org/10.1162/coli.a.652",
-      "source": "OpenAlex",
-      "cited_by": 9
-    },
-    {
-      "id": "W4392539763",
-      "title": "Training Machine Learning Models at the Edge: A Survey",
-      "abstract": "",
-      "authors": [
-        "Aymen Rayane Khouas",
-        "Mohamed Reda Bouadjenek",
-        "Hakim Hacid",
-        "Sunil Aryal"
-      ],
-      "published": "2026-09-17",
-      "url": "https://doi.org/10.1145/3848509",
-      "source": "OpenAlex",
-      "cited_by": 9
     }
   ]
 }

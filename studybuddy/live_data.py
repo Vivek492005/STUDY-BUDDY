@@ -60,15 +60,33 @@ def atomic_write(path, data):
         raise
 
 
+LOCK_STALE_SECONDS = 3600  # a refresh never legitimately runs an hour
+
+
 def acquire_lock(path):
-    """File-based refresh lock. Returns True if we got it."""
+    """File-based refresh lock. Returns True if we got it.
+
+    A lock older than LOCK_STALE_SECONDS is stolen: a crashed refresh
+    (or a lock file accidentally committed to the repo, as happened
+    with data/.trending_papers.json.refresh.lock) must not block
+    refreshes forever.
+    """
     try:
         fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
-        os.write(fd, str(os.getpid()).encode())
-        os.close(fd)
-        return True
     except FileExistsError:
-        return False
+        try:
+            import time
+            if time.time() - os.path.getmtime(path) < LOCK_STALE_SECONDS:
+                return False
+            os.unlink(path)
+            fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        except OSError:
+            return False
+    try:
+        os.write(fd, str(os.getpid()).encode())
+    finally:
+        os.close(fd)
+    return True
 
 
 def release_lock(path):

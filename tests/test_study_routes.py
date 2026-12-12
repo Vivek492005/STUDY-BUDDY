@@ -302,9 +302,11 @@ def test_cite_format_unknown_style_400(client):
 
 
 def test_cite_format_empty_meta_no_none(client):
+    # 12 Dec 2026 review: empty meta used to return 200 "(n.d.)." —
+    # a citation-shaped nothing. Now a clear 400 asking for a title.
     resp = client.post("/api/cite/format", json={"meta": {}, "style": "apa"})
-    assert resp.status_code == 200
-    assert "None" not in resp.get_json()["citation"]
+    assert resp.status_code == 400
+    assert "None" not in resp.get_json()["error"]
 
 
 def test_bibtex_roundtrip(client):
