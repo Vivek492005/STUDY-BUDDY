@@ -123,7 +123,10 @@ def test_learn_hub_renders(client):
     # The hub was converted to the kinetic editorial design (issue #41):
     # site shell (b-nav) + kinetic.css + sb-tool track cards, no bento cards.
     assert 'b-nav' in html and 'kinetic.css' in html and 'sb-tool' in html
-    assert '/learn/roadmaps' in html and '/learn/quizzes' in html and '/learn/certs' in html
+    assert '/learn/roadmaps' in html and '/learn/quizzes' in html
+    # CUT list (2026-12-12): certifications hidden from the hub;
+    # direct URL still works (freeze, see test_certs_home_renders).
+    assert '/learn/certs' not in html
 
 
 def test_certs_home_renders(client):

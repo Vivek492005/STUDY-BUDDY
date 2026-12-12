@@ -900,12 +900,15 @@ def test_hook_interview_submit_mints_xp(authed_client, app):
 # Dashboard widget
 # ---------------------------------------------------------------------------
 
-def test_dashboard_widget_renders(authed_client, app):
+def test_dashboard_widget_hidden_but_hub_live(authed_client, app):
+    # CUT list (2026-12-12): momentum widget removed from dashboard;
+    # the hub itself still works via direct URL (freeze).
     uid = _uid(app)
     with app.app_context():
         momentum.record_event(uid, "quiz_completed", now=_dt(2026, 10, 14))
     r = authed_client.get("/dashboard")
     assert r.status_code == 200
     html = r.get_data(as_text=True)
-    assert "momentum" in html.lower()
-    assert "Open hub" in html
+    assert "Your momentum" not in html
+    assert "Rejoin Momentum" not in html
+    assert authed_client.get("/momentum").status_code == 200

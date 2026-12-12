@@ -158,10 +158,13 @@ def test_per_user_isolation(client, monkeypatch, app):
         assert CareerAssessment.query.count() == 1
 
 
-def test_dashboard_lists_assessments(authed_client, monkeypatch):
-    _submit(authed_client, _all_answers(), monkeypatch)
+def test_dashboard_no_longer_lists_assessments(authed_client, monkeypatch):
+    # CUT list (2026-12-12): dashboard section hidden; the saved
+    # result itself still works via its direct URL (freeze).
+    body = _submit(authed_client, _all_answers(), monkeypatch).get_json()
     html = authed_client.get("/dashboard").get_data(as_text=True)
-    assert "Career Assessments" in html
+    assert "Career Assessments" not in html
+    assert authed_client.get(body["saved_url"]).status_code == 200
 
 
 def test_gemini_failure_falls_back(authed_client, monkeypatch):

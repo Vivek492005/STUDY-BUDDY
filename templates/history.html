@@ -43,34 +43,6 @@
     </div>
 </div>
 
-{% if momentum_widget %}
-{# Wave 5 #27: humane momentum widget — streak, XP, quest preview. #}
-<div class="b-card b-reveal" style="margin-top:var(--b-gap);">
-    <div class="b-sec-head" style="margin:0 0 .8rem;">
-        <h2 style="font-size:1.15rem;">Your <span class="b-grad">momentum</span></h2>
-        <p>Progress toward evidence, not screen time.</p>
-    </div>
-    {% if momentum_widget.opted_out %}
-    <p style="color:var(--b-muted);font-size:.92rem;margin:0 0 .8rem;">Momentum is paused for you — no XP, no streaks, no pressure.</p>
-    <div class="b-cta-row"><a class="b-btn b-btn--primary b-btn--sm" href="{{ url_for('momentum_hub') }}" style="text-decoration:none;">Rejoin Momentum</a></div>
-    {% else %}
-    <div style="display:flex;gap:1.4rem;flex-wrap:wrap;align-items:center;">
-        <div class="b-score-ring" style="--b-score:{{ (momentum_widget.streak.current / (momentum_widget.streak.longest if momentum_widget.streak.longest > 0 else 1) * 100) | round(0) }};" role="img" aria-label="{{ momentum_widget.streak.current }} day streak"><span>{{ momentum_widget.streak.current }}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.1em;"><path d="M12 2c1 4-4 6-4 11a4 4 0 0 0 8 0c0-2-1-3-1-3s3 1 3 5a6 6 0 0 1-12 0C6 8 12 6 12 2z"/></svg></span></div>
-        <div style="flex:1;min-width:200px;">
-            <div style="font-weight:700;font-size:1.05rem;">Level {{ momentum_widget.level }} <span style="color:var(--b-muted);font-weight:400;">· {{ momentum_widget.total_xp }} XP</span></div>
-            <div class="b-bar" style="margin:.5rem 0;" role="progressbar" aria-valuenow="{{ momentum_widget.level_pct }}" aria-valuemin="0" aria-valuemax="100" aria-label="Progress to next level"><i style="width:{{ momentum_widget.level_pct }}%;"></i></div>
-            <div style="color:var(--b-muted);font-size:.85rem;">
-                {% set _q = momentum_widget.quests | selectattr('completed') | list | length %}
-                {{ _q }} of {{ momentum_widget.quests | length }} weekly quests done
-                · {{ momentum_widget.streak.shields_left }} streak shield{{ '' if momentum_widget.streak.shields_left == 1 else 's' }} left
-            </div>
-        </div>
-        <div class="b-cta-row"><a class="b-btn b-btn--primary b-btn--sm" href="{{ url_for('momentum_hub') }}" style="text-decoration:none;">Open hub</a></div>
-    </div>
-    {% endif %}
-</div>
-{% endif %}
-
 <div class="b-card b-reveal" style="margin-top:var(--b-gap);">
     <div class="b-sec-head" style="margin:0 0 1rem;">
         <h2 style="font-size:1.3rem;">Connected Accounts</h2>
@@ -129,24 +101,6 @@
 {% endif %}
 
 <div class="b-sec-head b-reveal" style="margin-top:2.5rem;">
-    <h2>LinkedIn Grading Reports</h2>
-    <p>Profile scores and prioritized fixes.</p>
-</div>
-{% if linkedin_reports %}
-<div class="b-bento">
-    {% for r in linkedin_reports %}
-    <a class="b-card b-card--lite b-reveal" href="{{ url_for('view_linkedin_report', report_id=r.id) }}" style="text-decoration:none;">
-        <div style="font-weight:600;margin-bottom:.3rem;">LinkedIn profile grade</div>
-        <div style="color:var(--b-muted);font-size:.82rem;margin-bottom:.6rem;">{{ r.created_at.strftime('%d %b %Y, %I:%M %p') }}</div>
-        <span class="b-tag">Grade {{ r.score if r.score is not none else '—' }}</span>
-    </a>
-    {% endfor %}
-</div>
-{% else %}
-<div class="b-card b-reveal"><p style="color:var(--b-muted);">No LinkedIn grading reports yet. <a href="{{ url_for('resume_home') }}#linkedin-grader" style="color:var(--b-a3);">Grade your LinkedIn profile</a> and it will appear here.</p></div>
-{% endif %}
-
-<div class="b-sec-head b-reveal" style="margin-top:2.5rem;">
     <h2>Application Tracker</h2>
     <p>Your pipeline at a glance.</p>
 </div>
@@ -160,24 +114,6 @@
 </div>
 {% else %}
 <div class="b-card b-reveal"><p style="color:var(--b-muted);">No applications tracked yet. <a href="{{ url_for('career.tracker_board') }}" style="color:var(--b-a3);">Open the Kanban board</a> and add your first application.</p></div>
-{% endif %}
-
-<div class="b-sec-head b-reveal" style="margin-top:2.5rem;">
-    <h2>Career Assessments</h2>
-    <p>Your discovery quiz results.</p>
-</div>
-{% if assessments %}
-<div class="b-bento">
-    {% for a in assessments %}
-    <a class="b-card b-card--lite b-reveal" href="{{ url_for('career.view_assessment', assessment_id=a.id) }}" style="text-decoration:none;">
-        <div style="font-weight:600;margin-bottom:.3rem;">Career discovery result</div>
-        <div style="color:var(--b-muted);font-size:.82rem;margin-bottom:.6rem;">{{ a.created_at.strftime('%d %b %Y, %I:%M %p') }}</div>
-        <span class="b-tag">View matches</span>
-    </a>
-    {% endfor %}
-</div>
-{% else %}
-<div class="b-card b-reveal"><p style="color:var(--b-muted);">No assessments yet. <a href="{{ url_for('career.assessment_quiz') }}" style="color:var(--b-a3);">Take the career-discovery quiz</a> and your results will appear here.</p></div>
 {% endif %}
 
 <div class="b-sec-head b-reveal" style="margin-top:2.5rem;">
@@ -199,24 +135,6 @@
 {% endif %}
 
 <div class="b-sec-head b-reveal" style="margin-top:2.5rem;">
-    <h2>Cover Letters &amp; Outreach</h2>
-    <p>Generated documents, ready to copy.</p>
-</div>
-{% if cover_docs %}
-<div class="b-bento">
-    {% for d in cover_docs %}
-    <div class="b-card b-card--lite b-reveal">
-        <div style="font-weight:600;margin-bottom:.3rem;">{{ d.title or d.doc_type|replace('_', ' ')|title }}</div>
-        <div style="color:var(--b-muted);font-size:.82rem;margin-bottom:.6rem;">{{ d.created_at.strftime('%d %b %Y, %I:%M %p') }} · {{ d.tone|title }}{% if d.ai_powered %} · AI{% endif %}</div>
-        <span class="b-tag">{{ 'Cover letter' if d.doc_type == 'cover_letter' else 'Outreach' }}</span>
-    </div>
-    {% endfor %}
-</div>
-{% else %}
-<div class="b-card b-reveal"><p style="color:var(--b-muted);">No generated documents yet. <a href="{{ url_for('resume_home') }}#cover-generator" style="color:var(--b-a3);">Generate a cover letter</a> and it will appear here.</p></div>
-{% endif %}
-
-<div class="b-sec-head b-reveal" style="margin-top:2.5rem;">
     <h2>Mock Interviews</h2>
     <p>Scored practice sessions.</p>
 </div>
@@ -232,24 +150,6 @@
 </div>
 {% else %}
 <div class="b-card b-reveal"><p style="color:var(--b-muted);">No mock interviews yet. <a href="{{ url_for('interview_home') }}" style="color:var(--b-a3);">Start a mock interview</a> and your scored sessions will appear here.</p></div>
-{% endif %}
-
-<div class="b-sec-head b-reveal" style="margin-top:2.5rem;">
-    <h2>Communication Coach</h2>
-    <p>Clarity, pacing, and filler-word analyses.</p>
-</div>
-{% if coach_reports %}
-<div class="b-bento">
-    {% for r in coach_reports %}
-    <a class="b-card b-card--lite b-reveal" href="{{ url_for('view_coach_report', analysis_id=r.id) }}" style="text-decoration:none;">
-        <div style="font-weight:600;margin-bottom:.3rem;">Clarity {{ '%.0f' % r.clarity_score if r.clarity_score is not none else '—' }}/100</div>
-        <div style="color:var(--b-muted);font-size:.82rem;margin-bottom:.6rem;">{{ r.created_at.strftime('%d %b %Y, %I:%M %p') }}</div>
-        <span class="b-tag">{{ (r.analysis_json.metrics.word_count if r.analysis_json and r.analysis_json.metrics else '—') }} words</span>
-    </a>
-    {% endfor %}
-</div>
-{% else %}
-<div class="b-card b-reveal"><p style="color:var(--b-muted);">No coach analyses yet. <a href="{{ url_for('coach_home') }}" style="color:var(--b-a3);">Analyze an answer</a> for filler words, pacing, and clarity.</p></div>
 {% endif %}
 
 <div class="b-sec-head b-reveal" style="margin-top:2.5rem;">
@@ -290,9 +190,9 @@
 
 <div class="b-sec-head b-reveal" style="margin-top:2.5rem;">
     <h2>Learning</h2>
-    <p>Roadmap progress, quiz scores, and certification plans.</p>
+    <p>Roadmap progress and quiz scores.</p>
 </div>
-{% if learn_roadmap or quiz_attempts or cert_plans %}
+{% if learn_roadmap or quiz_attempts %}
 <div class="b-bento">
     {% for item in learn_roadmap[:4] %}
     <a class="b-card b-card--lite b-reveal" href="{{ url_for('learn.roadmaps_dashboard') }}" style="text-decoration:none;">
@@ -308,17 +208,10 @@
         <div style="color:var(--b-muted);font-size:.82rem;">{{ a.submitted_at.strftime('%d %b %Y, %I:%M %p') if a.submitted_at else '' }}</div>
     </a>
     {% endfor %}
-    {% for p in cert_plans[:4] %}
-    <a class="b-card b-card--lite b-reveal" href="{{ url_for('learn.certs_plans') }}" style="text-decoration:none;">
-        <div style="font-weight:600;margin-bottom:.3rem;">{{ cert_names.get(p.cert_id, p.cert_id) }}</div>
-        <div style="color:var(--b-muted);font-size:.82rem;">{{ p.weeks }}-week study plan</div>
-        <div style="color:var(--b-muted);font-size:.82rem;">{{ p.created_at.strftime('%d %b %Y') }}</div>
-    </a>
-    {% endfor %}
 </div>
 <div style="margin-top:1rem;"><a class="b-btn b-btn--ghost b-btn--sm" href="{{ url_for('learn.learn_hub') }}">Open the Learn hub</a></div>
 {% else %}
-<div class="b-card b-reveal"><p style="color:var(--b-muted);">Nothing here yet. <a href="{{ url_for('learn.learn_hub') }}" style="color:var(--b-a3);">Start learning</a> — roadmaps, quizzes, and certifications will show up here.</p></div>
+<div class="b-card b-reveal"><p style="color:var(--b-muted);">Nothing here yet. <a href="{{ url_for('learn.learn_hub') }}" style="color:var(--b-a3);">Start learning</a> — roadmaps and quizzes will show up here.</p></div>
 {% endif %}
 
 <div class="b-sec-head b-reveal" style="margin-top:2.5rem;">

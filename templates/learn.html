@@ -8,13 +8,13 @@
 <section class="sb-learn" style="padding-top:2.5rem;" aria-label="Learning hub">
     <div class="sb-learn-hero">
         <div class="sb-learn-hero-text">
-            <p class="sb-kicker">Learn — roadmaps · quizzes · certifications</p>
+            <p class="sb-kicker">Learn — roadmaps · quizzes</p>
             <h1 class="sb-display" style="font-size:clamp(3rem,7.5vw,6rem);margin:0 0 1.2rem;" aria-label="Learn with a plan. Not by accident.">
                 <span class="sb-mask"><span>Learn with a</span></span>
                 <span class="sb-mask"><span style="--sb-delay:90ms"><span class="sb-accent">plan.</span></span></span>
                 <span class="sb-mask"><span style="--sb-delay:180ms">Not by accident.</span></span>
             </h1>
-            <p class="sb-lede">Structured roadmaps for every skill, quizzes that diagnose your weak spots, and certification guidance with honest ROI — all mapped to the roles you're targeting.</p>
+            <p class="sb-lede">Structured roadmaps for every skill, quizzes that diagnose your weak spots — all mapped to the roles you're targeting.</p>
         </div>
         <figure class="sb-learn-desk" aria-hidden="true">
             <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -31,7 +31,6 @@
     <div class="sb-learn-stats" aria-label="Library counts">
         <div class="sb-learn-stat"><b data-count="{{ num_skills }}">{{ num_skills }}</b><span>Skills with full roadmaps</span></div>
         <div class="sb-learn-stat"><b data-count="{{ num_quiz_questions }}">{{ num_quiz_questions }}</b><span>Quiz questions</span></div>
-        <div class="sb-learn-stat"><b data-count="{{ num_certs }}">{{ num_certs }}</b><span>Certifications tracked</span></div>
         <div class="sb-learn-stat"><b data-count="{{ num_roles }}">{{ num_roles }}</b><span>Target roles mapped</span></div>
     </div>
 </section>
@@ -51,12 +50,6 @@
             <span class="sb-tool-title">{% if cont.best_skill %}Best: {{ cont.best_pct }}%{% else %}No quizzes yet{% endif %}</span>
             <p>{{ cont.quizzes_taken }} quiz{{ 'zes' if cont.quizzes_taken != 1 }} submitted{% if cont.best_skill %}, strongest in {{ cont.best_skill|replace('-',' ')|title }}{% endif %}.{% if cont.open_mistakes %} {{ cont.open_mistakes }} open mistake{{ 's' if cont.open_mistakes != 1 }} waiting in your Mistake Book.{% endif %}</p>
             <span class="sb-tool-link">{% if cont.open_mistakes %}Review mistakes →{% else %}Quiz history →{% endif %}</span>
-        </a>
-        <a class="sb-tool sb-reveal" href="{{ url_for('learn.certs_plans') }}">
-            <span class="sb-tool-num">Certifications</span>
-            <span class="sb-tool-title">{{ cont.cert_plans }} study plan{{ 's' if cont.cert_plans != 1 }} saved</span>
-            <p>{% if cont.cert_plans %}Pick up your week-by-week plan where you left it.{% else %}No plan yet — get a ranked cert recommendation for your role and budget.{% endif %}</p>
-            <span class="sb-tool-link">My cert plans →</span>
         </a>
     </div>
 </section>
@@ -78,24 +71,18 @@
             <p>Timed or untimed quizzes across {{ num_quiz_skills }} skills with instant explanations, topic-wise breakdowns, and weak-topic diagnosis that points back to your roadmap.</p>
             <span class="sb-tool-link">Start a quiz →</span>
         </a>
-        <a class="sb-tool sb-reveal" href="{{ url_for('learn.certs_home') }}">
-            <span class="sb-tool-num">03 / Certifications</span>
-            <span class="sb-tool-title">Certification<br>Guidance</span>
-            <p>Which cert is actually worth your money? Get ranked recommendations by role, skills, and budget — with approximate INR costs and week-by-week study plans.</p>
-            <span class="sb-tool-link">Find your cert →</span>
-        </a>
         {% if is_authed %}
         <a class="sb-tool sb-reveal" href="{{ url_for('learn.roadmaps_dashboard') }}">
-            <span class="sb-tool-num">04 / Progress</span>
+            <span class="sb-tool-num">03 / Progress</span>
             <span class="sb-tool-title">My Learning<br>Dashboard</span>
-            <p>Your roadmap stages, quiz best scores, and saved certification study plans — all in one place.</p>
+            <p>Your roadmap stages and quiz best scores — all in one place.</p>
             <span class="sb-tool-link">View dashboard →</span>
         </a>
         {% else %}
         <div class="sb-tool sb-reveal">
-            <span class="sb-tool-num">04 / Progress</span>
+            <span class="sb-tool-num">03 / Progress</span>
             <span class="sb-tool-title">Track Your<br>Progress</span>
-            <p>Sign in to save roadmap progress, quiz history, and certification study plans across sessions.</p>
+            <p>Sign in to save roadmap progress and quiz history across sessions.</p>
             <a class="sb-btn sb-btn--primary" style="margin-top:18px;" href="{{ url_for('auth.login') }}">Sign in</a>
         </div>
         {% endif %}
@@ -104,7 +91,7 @@
 
 <section class="sb-learn" style="padding-top:3.5rem;" aria-label="Find a skill fast">
     <h2 class="sb-learn-h2">Find a skill fast</h2>
-    <p class="sb-learn-sub">Search across {{ num_skills }} roadmaps, {{ num_quiz_skills }} quiz skills and {{ num_certs }} certifications.</p>
+    <p class="sb-learn-sub">Search across {{ num_skills }} roadmaps and {{ num_quiz_skills }} quiz skills.</p>
     <input type="search" id="learn-search" aria-label="Search skills" placeholder="Try 'python', 'aws' or 'react'…" autocomplete="off"
            style="width:100%;max-width:560px;padding:.85rem 1rem;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);color:inherit;font-size:1rem;">
     <div id="learn-search-results" style="display:grid;gap:.5rem;margin-top:1rem;max-width:720px;"></div>
@@ -116,7 +103,6 @@
         <div class="sb-learn-step"><p><b><i>01</i>Diagnose</b> — run the skill-gap analyzer for your target role</p><a href="{{ url_for('learn.roadmaps_home') }}">Roadmaps →</a></div>
         <div class="sb-learn-step"><p><b><i>02</i>Learn</b> — follow the staged plan with free resources and checkpoints</p><a href="{{ url_for('learn.roadmaps_home') }}">Roadmaps →</a></div>
         <div class="sb-learn-step"><p><b><i>03</i>Test</b> — quiz yourself; weak topics link straight back to roadmap stages</p><a href="{{ url_for('learn.quizzes_home') }}">Quizzes →</a></div>
-        <div class="sb-learn-step"><p><b><i>04</i>Certify</b> — when you're ready, pick the certification with the best ROI</p><a href="{{ url_for('learn.certs_home') }}">Certs →</a></div>
     </div>
 </section>
 {% endblock %}

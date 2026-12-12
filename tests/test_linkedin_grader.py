@@ -152,11 +152,15 @@ def test_per_user_isolation(client, monkeypatch):
     assert client.get(url).status_code == 404
 
 
-def test_dashboard_lists_reports(authed_client, monkeypatch):
-    _grade(authed_client, monkeypatch)
+def test_dashboard_no_longer_lists_reports(authed_client, monkeypatch):
+    # CUT list (2026-12-12): dashboard section hidden; grader section
+    # on the Resume page stays (founder exception) and saved reports
+    # still work via direct URL (freeze).
+    body = _grade(authed_client, monkeypatch).get_json()
     r = authed_client.get("/dashboard")
     assert r.status_code == 200
-    assert b"LinkedIn Grading Reports" in r.data
+    assert b"LinkedIn Grading Reports" not in r.data
+    assert authed_client.get(body["saved_url"]).status_code == 200
 
 
 def test_gemini_failure_falls_back(authed_client, monkeypatch):

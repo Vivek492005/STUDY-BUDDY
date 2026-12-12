@@ -54,6 +54,7 @@ from studybuddy.skill_quizzes import (
     public_question,
     quiz_mistakes,
     quiz_skills,
+    skill_label,
     skill_topics,
     validate_start_payload,
     weakness_drill,
@@ -75,22 +76,19 @@ def _models():
 @learn_bp.route('/learn')
 def learn_hub():
     from unified_app import CertPlan, QuizAttempt, RoadmapProgress
-    """Learning hub: roadmaps, skill quizzes, certification guidance.
+    """Learning hub: roadmaps and skill quizzes.
 
     For signed-in users the hub also carries a personal "continue
     learning" strip (roadmap stages, quiz bests, open mistakes,
-    saved cert plans) and a combined skill/cert search index.
+    saved progress) and a combined skill search index.
     """
     search_index = (
         [{"label": s["name"], "kind": "Roadmap",
           "url": url_for('learn.roadmap_detail', skill_id=s["id"])}
          for s in roadmap_skills()]
-        + [{"label": sid.replace('-', ' ').title(), "kind": "Quiz",
+        + [{"label": skill_label(sid), "kind": "Quiz",
             "url": url_for('learn.quizzes_home')}
-           for sid, _ in quiz_skills()]
-        + [{"label": c["name"], "kind": "Certification",
-            "url": url_for('learn.cert_detail', cert_id=c["id"])}
-           for c in all_certs()])
+           for sid, _ in quiz_skills()])
     cont = None
     if current_user.is_authenticated:
         rows = RoadmapProgress.query.filter_by(

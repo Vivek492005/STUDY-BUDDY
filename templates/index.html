@@ -40,23 +40,21 @@
           "url": "{{ request.url_root }}",
           "description": "Free resume, interview and DSA prep for students: resume analysis, mock interviews, aptitude and DSA practice, and research tools.",
           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-          "featureList": "Resume analysis, JD matching, mock interviews, DSA practice, aptitude practice, skill quizzes, learning roadmaps, certification guides"
+          "featureList": "Resume analysis, JD matching, mock interviews, DSA practice, aptitude practice, skill quizzes, learning roadmaps"
         },
         {
           "@type": "FAQPage",
           "mainEntity": [
             {"@type": "Question", "name": "Is STUDY-BUDDY really free?",
-             "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every feature is free — resume analysis, mock interviews, DSA and aptitude practice, quizzes, roadmaps and the Lab's 91 tools. There is no paid tier and no sign-up is needed for the demo."}},
+             "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every feature is free — resume analysis, mock interviews, DSA and aptitude practice, quizzes and roadmaps. There is no paid tier and no sign-up is needed for the demo."}},
             {"@type": "Question", "name": "Do I need an account to try STUDY-BUDDY?",
-             "acceptedAnswer": {"@type": "Answer", "text": "No. The free demo works without an account and stores nothing. You only need an account to save your progress, track job applications or use the Lab."}},
+             "acceptedAnswer": {"@type": "Answer", "text": "No. The free demo works without an account and stores nothing. You only need an account to save your progress and track job applications."}},
             {"@type": "Question", "name": "What does the resume analyser check?",
              "acceptedAnswer": {"@type": "Answer", "text": "It scores your resume with transparent, rule-based feedback — skills, keywords, measurable achievements and ATS readability — and explains every point it awards or deducts, so you can see exactly why you got your score."}},
             {"@type": "Question", "name": "How many DSA problems can I practise?",
              "acceptedAnswer": {"@type": "Answer", "text": "495 problems from the Striver A2Z sheet with progress tracking, plus 132 curated problems with progressive hints. Progress is self-reported — you solve on the original platform; there is no built-in code judge. All free."}},
             {"@type": "Question", "name": "Does STUDY-BUDDY work in Hindi?",
-             "acceptedAnswer": {"@type": "Answer", "text": "Partly — Hindi currently covers the landing page and the shared navigation; other pages stay in English for now."}},
-            {"@type": "Question", "name": "What is the Ultimate Lab?",
-             "acceptedAnswer": {"@type": "Answer", "text": "A workshop of 91 free tools across 30 career skills — resume bullets, interview drills, LinkedIn fixes and more — with guided paths that award XP as you complete them."}}
+             "acceptedAnswer": {"@type": "Answer", "text": "Partly — Hindi currently covers the landing page and the shared navigation; other pages stay in English for now."}}
           ]
         },
         {
@@ -145,7 +143,7 @@
                 <a class="sb-tool sb-reveal" href="{{ url_for('resume_home') }}">
                     <span class="sb-tool-num">01 / Resume</span>
                     <span class="sb-tool-title">Resume<br>Studio</span>
-                    <p>Upload a resume, check it against a job description, rewrite bullets, and save versions per role.</p>
+                    <p>Upload a resume, check it against a job description, and rewrite bullets.</p>
                     <span class="sb-tool-link">Open Resume Studio →</span>
                 </a>
                 <a class="sb-tool sb-reveal" href="{{ url_for('interview_home') }}">
@@ -175,7 +173,7 @@
                 <a class="sb-tool sb-reveal" href="{{ url_for('practice') }}">
                     <span class="sb-tool-num">06 / Practice</span>
                     <span class="sb-tool-title">Practice<br>Hub</span>
-                    <p>Aptitude drills, STAR answers, and communication coaching — all drills in one place.</p>
+                    <p>Aptitude drills and STAR answers — all drills in one place.</p>
                     <span class="sb-tool-link">Open Practice Hub →</span>
                 </a>
             </div>
