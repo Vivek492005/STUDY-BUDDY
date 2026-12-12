@@ -1,0 +1,25 @@
+name: Keep warm (free-tier ping)
+
+# Render free tier sleeps after ~15 min idle; first visitor then waits ~50s.
+# Ping the public service every 10 minutes to keep it awake.
+# Only ONE service is pinged: 24x7 awake = ~730h/month, inside Render's
+# 750 free instance-hours. Pinging both services would exhaust them.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ping public service
+        run: |
+          code=$(curl -s -o /dev/null -m 90 -w "%{http_code}" https://studdybuddy.online/readyz || echo 000)
+          echo "readyz HTTP $code"
+          # Never fail the workflow on a slow cold start; the ping itself
+          # is what wakes the service.
+          exit 0

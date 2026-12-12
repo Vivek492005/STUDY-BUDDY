@@ -65,6 +65,7 @@ from studybuddy.flashcards import (
     srs_update as fc_srs_update,
 )
 from studybuddy.gap_finder import generate_gap_report as gf_generate_report
+from studybuddy.library_limits import library_limit_error
 from studybuddy.lit_review import generate_review as lr_generate_review
 from studybuddy.lit_review import review_to_html as lr_to_html
 from studybuddy.lit_review import review_to_markdown as lr_to_markdown
@@ -242,12 +243,16 @@ def _fetch_pdf_into_library(pdf_url, title, arxiv_id, doi):
     Shared by the two-step PDF route and one-click full import so both
     build the identical StudyDoc shape. Returns (doc_dict, err_type)
     where err_type is None on success else "download" | "no-text" |
-    "failed". The downloaded file is removed on every failure path;
-    on success it stays as the doc's stored_filename.
+    "failed" | ("limit", message). The downloaded file is removed on
+    every path: the original PDF is never read back (chunks live in
+    the DB), so it is deleted after a successful parse too.
     """
     from unified_app import StudyDoc
     if not (pdf_url or '').lower().startswith(('http://', 'https://')):
         return None, "download"
+    limit_err = library_limit_error(StudyDoc, current_user.id)
+    if limit_err:
+        return None, ("limit", limit_err)
     filename = f"{uuid.uuid4().hex}.pdf"
     filepath = os.path.join(current_app.config['UPLOAD_FOLDER'], filename)
     try:
@@ -260,6 +265,12 @@ def _fetch_pdf_into_library(pdf_url, title, arxiv_id, doi):
             _remove_quietly(filepath)
             return None, "no-text"
         chunks = pdfqa_chunk_pages(pages)
+        char_count = sum(len(c.get('text', '')) for c in chunks)
+        limit_err = library_limit_error(
+            StudyDoc, current_user.id, incoming_chars=char_count)
+        if limit_err:
+            _remove_quietly(filepath)
+            return None, ("limit", limit_err)
         doc = StudyDoc(
             user_id=current_user.id,
             title=(title or 'Imported paper').strip()[:255],
@@ -267,11 +278,12 @@ def _fetch_pdf_into_library(pdf_url, title, arxiv_id, doi):
             source='arxiv' if arxiv_id else 'doi',
             source_ref=arxiv_id or doi,
             num_pages=len(pages), num_chunks=len(chunks),
-            char_count=sum(len(c.get('text', '')) for c in chunks),
+            char_count=char_count,
             data={'chunks': [dict(c) for c in chunks],
                   'truncated': bool(getattr(chunks, 'truncated', False))})
         db.session.add(doc)
         db.session.commit()
+        _remove_quietly(filepath)
     except Exception:
         log.exception("Study import-PDF failed")
         db.session.rollback()
@@ -285,6 +297,13 @@ _PDF_ERRORS = {
     "no-text": (400, 'No extractable text found in this PDF.'),
     "failed": (500, 'Could not import this PDF into your library.'),
 }
+
+
+def _pdf_error(err):
+    """Map a _fetch_pdf_into_library err to (status, message)."""
+    if isinstance(err, tuple) and err and err[0] == "limit":
+        return 413, err[1]
+    return _PDF_ERRORS[err]
 
 @research_bp.route('/api/study/import/pdf', methods=['POST'])
 @limiter.limit("20 per hour")
@@ -304,7 +323,7 @@ def study_import_pdf():
     doc, err = _fetch_pdf_into_library(
         pdf_url, payload.get('title'), arxiv_id, doi)
     if err:
-        status, message = _PDF_ERRORS[err]
+        status, message = _pdf_error(err)
         return jsonify({'error': message}), status
     return jsonify({'success': True, 'doc': doc})
 
@@ -384,7 +403,7 @@ def study_import_full():
             pdf_url, meta.get('title'), meta.get('arxiv_id'),
             meta.get('doi'))
         if err:
-            response['doc_error'] = _PDF_ERRORS[err][1]
+            response['doc_error'] = _pdf_error(err)[1]
         else:
             response['doc'] = doc
     return jsonify(json_safe(response))

@@ -25,6 +25,7 @@ from app.extensions import db, limiter
 from studybuddy.exam_gen import build_exam_from_doc as exam_from_doc
 from studybuddy.exam_gen import build_exam_from_docs as exam_from_docs
 from studybuddy.exam_gen import grade_exam as exam_grade
+from studybuddy.library_limits import library_limit_error
 from studybuddy.paper_dna import extract_dna as paper_dna_extract
 from studybuddy.pdf_qa import answer_across_docs as pdfqa_across
 from studybuddy.pdf_qa import answer_question as pdfqa_answer
@@ -86,6 +87,9 @@ def study_upload():
     ok, err = pdfqa_validate_upload(file)
     if not ok:
         return jsonify({'error': err}), 400
+    limit_err = library_limit_error(StudyDoc, current_user.id)
+    if limit_err:
+        return jsonify({'error': limit_err}), 413
     filename = f"{uuid.uuid4().hex[:8]}_{secure_filename(file.filename)}"
     filepath = os.path.join(current_app.config['UPLOAD_FOLDER'], filename)
     try:
@@ -98,16 +102,31 @@ def study_upload():
         if not any((p or '').strip() for p in pages):
             raise ValueError("no-text")
         chunks = pdfqa_chunk_pages(pages)
+        char_count = sum(len(c.get('text', '')) for c in chunks)
+        limit_err = library_limit_error(
+            StudyDoc, current_user.id, incoming_chars=char_count)
+        if limit_err:
+            try:
+                os.remove(filepath)
+            except OSError:
+                pass
+            return jsonify({'error': limit_err}), 413
         title = (request.form.get('title') or '').strip() or file.filename
         doc = StudyDoc(
             user_id=current_user.id, title=title[:255],
             stored_filename=filename, source='upload',
             num_pages=len(pages), num_chunks=len(chunks),
-            char_count=sum(len(c.get('text', '')) for c in chunks),
+            char_count=char_count,
             data={'chunks': [dict(c) for c in chunks],
                   'truncated': bool(getattr(chunks, 'truncated', False))})
         db.session.add(doc)
         db.session.commit()
+        # Original PDF is never read back (chunks live in the DB);
+        # remove it so temp disk does not accumulate uploads.
+        try:
+            os.remove(filepath)
+        except OSError:
+            pass
     except ValueError as e:
         if str(e) == "no-text":
             try:
