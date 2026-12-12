@@ -1,91 +1,12 @@
 {
   "meta": {
-    "last_refresh": "2026-11-16",
-    "last_updated": "2026-11-16",
+    "last_refresh": "2026-12-12",
+    "last_updated": "2026-12-12",
     "notice": "Curated starter set for student guidance. Deadlines are indicative — always verify dates and eligibility on the official website before applying.",
-    "schema_doc": "See opportunities.py OPPS_SCHEMA for the documented JSON schema used to extend this dataset."
+    "schema_doc": "See opportunities.py OPPS_SCHEMA for the documented JSON schema used to extend this dataset.",
+    "last_verified": "2026-12-12"
   },
   "opportunities": [
-    {
-      "curated": true,
-      "deadline": "2026-11-18",
-      "eligibility": "Graduates aged 20–30; probationary officer posts in public-sector banks.",
-      "id": "ibps-po-2027",
-      "india_relevance": "unknown",
-      "link": "https://www.ibps.in",
-      "organization": "IBPS",
-      "source": "curated",
-      "status": "open",
-      "tags": [
-        "exam"
-      ],
-      "title": "IBPS PO 2027",
-      "type": "exam"
-    },
-    {
-      "curated": true,
-      "deadline": "2026-11-20",
-      "eligibility": "Pre-final-year undergraduates; stipend-supported research with IITR faculty.",
-      "id": "iitr-spark-2027",
-      "india_relevance": "unknown",
-      "link": "https://www.iitr.ac.in",
-      "organization": "IIT Roorkee",
-      "source": "curated",
-      "status": "open",
-      "tags": [
-        "internship"
-      ],
-      "title": "SPARK Summer Research Internship 2027",
-      "type": "internship"
-    },
-    {
-      "curated": true,
-      "deadline": "2026-11-25",
-      "eligibility": "Class 12 appearing or passed with Physics, Chemistry and Mathematics.",
-      "id": "jee-main-2027-s1",
-      "india_relevance": "unknown",
-      "link": "https://jeemain.nta.ac.in",
-      "organization": "NTA",
-      "source": "curated",
-      "status": "open",
-      "tags": [
-        "exam"
-      ],
-      "title": "JEE Main 2027 (Session 1)",
-      "type": "exam"
-    },
-    {
-      "curated": true,
-      "deadline": "2026-11-30",
-      "eligibility": "Pre-final and final-year CS students; 6-month internship with PPO potential.",
-      "id": "amazon-sde-intern-2027",
-      "india_relevance": "unknown",
-      "link": "https://www.amazon.jobs",
-      "organization": "Amazon",
-      "source": "curated",
-      "status": "open",
-      "tags": [
-        "internship"
-      ],
-      "title": "Amazon SDE Intern 2027",
-      "type": "internship"
-    },
-    {
-      "curated": true,
-      "deadline": "2026-11-30",
-      "eligibility": "Students from economically weaker sections in professional courses.",
-      "id": "ongc-scholarship-2026",
-      "india_relevance": "unknown",
-      "link": "https://www.ongc.org",
-      "organization": "ONGC Foundation",
-      "source": "curated",
-      "status": "open",
-      "tags": [
-        "scholarship"
-      ],
-      "title": "ONGC Scholarship 2026",
-      "type": "scholarship"
-    },
     {
       "curated": true,
       "deadline": "2027-01-15",
@@ -101,7 +22,8 @@
         "internship"
       ],
       "title": "IASc–INSA–NASI Summer Research Fellowship 2027",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": true,
@@ -117,7 +39,8 @@
         "exam"
       ],
       "title": "SSC CGL 2027",
-      "type": "exam"
+      "type": "exam",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": true,
@@ -133,7 +56,8 @@
         "exam"
       ],
       "title": "CUET PG 2027",
-      "type": "exam"
+      "type": "exam",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": true,
@@ -149,7 +73,8 @@
         "exam"
       ],
       "title": "UPSC Civil Services 2027",
-      "type": "exam"
+      "type": "exam",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": true,
@@ -165,23 +90,8 @@
         "exam"
       ],
       "title": "NEET UG 2027",
-      "type": "exam"
-    },
-    {
-      "curated": false,
-      "deadline": "2026-11-18",
-      "eligibility": "Online; Prize pool $1,000,000; Open to student builders; see official page for eligibility and team rules.",
-      "id": "devpost-31024-meta-vr-start-developer-competition-2026",
-      "india_relevance": "unknown",
-      "link": "https://start-developer-competition-26.devpost.com/",
-      "organization": "Meta",
-      "source": "devpost",
-      "status": "open",
-      "tags": [
-        "hackathon"
-      ],
-      "title": "Meta VR Start Developer Competition 2026",
-      "type": "hackathon"
+      "type": "exam",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": false,
@@ -198,7 +108,8 @@
         "internship"
       ],
       "title": "Software Engineer Intern @ Electronic Arts",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": false,
@@ -215,7 +126,8 @@
         "internship"
       ],
       "title": "Digital, Data, AI & Engineering Intern @ BP",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": false,
@@ -232,7 +144,8 @@
         "internship"
       ],
       "title": "Frontend Engineer Intern - Member of Technical Staff @ Armadin",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": false,
@@ -249,7 +162,8 @@
         "internship"
       ],
       "title": "Forward Deployed AI Engineer Intern 🎓 @ Boston Consulting Group",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": false,
@@ -266,7 +180,8 @@
         "internship"
       ],
       "title": "Engineering Intern - Hardware & Software @ Carbon Robotics",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": false,
@@ -283,7 +198,8 @@
         "internship"
       ],
       "title": "PhD Intern - Software Engineer - Graphics 🎓 @ Figma",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": false,
@@ -300,7 +216,8 @@
         "internship"
       ],
       "title": "Technical Artist Co-op @ Electronic Arts",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": false,
@@ -317,7 +234,8 @@
         "internship"
       ],
       "title": "Software Engineer Intern @ Netflix",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": false,
@@ -334,7 +252,8 @@
         "internship"
       ],
       "title": "Python Developer Intern @ Medpace",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": false,
@@ -351,7 +270,8 @@
         "internship"
       ],
       "title": "Software Engineer Intern @ Rhombus",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": false,
@@ -368,7 +288,8 @@
         "internship"
       ],
       "title": "AI Engineering Associate Software Engineer Intern @ ServiceNow",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": false,
@@ -385,7 +306,8 @@
         "internship"
       ],
       "title": "Software Engineer Intern 🎓 @ ",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": false,
@@ -402,7 +324,8 @@
         "internship"
       ],
       "title": "Sparse Linear Algebra Libraries Intern 🎓 @ NVIDIA",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": false,
@@ -419,7 +342,8 @@
         "internship"
       ],
       "title": "Programmer Intern @ CAI",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": false,
@@ -436,7 +360,8 @@
         "internship"
       ],
       "title": "Software Engineer Intern @ Databricks",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": false,
@@ -453,7 +378,8 @@
         "internship"
       ],
       "title": "Data and AI Engineer Intern 🎓 @ Electronic Arts",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": false,
@@ -470,7 +396,8 @@
         "internship"
       ],
       "title": "Forward Deployed Engineer Intern @ Google",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": false,
@@ -487,7 +414,8 @@
         "internship"
       ],
       "title": "Technology Intern @ Capula",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": false,
@@ -504,7 +432,8 @@
         "internship"
       ],
       "title": "AI Business Solutions Intern @ Bosch Home Comfort",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": false,
@@ -521,7 +450,8 @@
         "internship"
       ],
       "title": "Consulting Software Engineer Intern @ CapTech Consulting",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": false,
@@ -538,7 +468,8 @@
         "internship"
       ],
       "title": "Software Engineer Intern @ RTX",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": false,
@@ -555,7 +486,8 @@
         "internship"
       ],
       "title": "Financial AI Engineer Intern @ Nissan Global",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": false,
@@ -572,7 +504,8 @@
         "internship"
       ],
       "title": "Engineering Intern @ LSEG",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": false,
@@ -589,7 +522,8 @@
         "internship"
       ],
       "title": "Android Software Engineer Intern @ Life Fitness",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": false,
@@ -606,7 +540,8 @@
         "internship"
       ],
       "title": "Placement Technologist Intern @ Kainos",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": false,
@@ -623,7 +558,8 @@
         "internship"
       ],
       "title": "Technologist Intern @ ",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": false,
@@ -640,7 +576,8 @@
         "internship"
       ],
       "title": "Software Development Intern @ General Dynamics Information Technology",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": false,
@@ -657,7 +594,8 @@
         "internship"
       ],
       "title": "Software Development Intern @ ",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": false,
@@ -674,7 +612,8 @@
         "internship"
       ],
       "title": "Mobile Engineer Intern @ Expedia Group",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": false,
@@ -691,7 +630,8 @@
         "internship"
       ],
       "title": "Software Development Engineer Intern @ ",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": false,
@@ -708,7 +648,8 @@
         "internship"
       ],
       "title": "Digital Services Web and Mobile Developer Intern @ Corewell Health",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": false,
@@ -725,7 +666,8 @@
         "internship"
       ],
       "title": "Digital Services Development Support and Operations Internship @ ",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": false,
@@ -742,7 +684,8 @@
         "internship"
       ],
       "title": "Software Developer Intern @ CAI",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": false,
@@ -759,7 +702,8 @@
         "internship"
       ],
       "title": "Software Developer Intern @ AtkinsRéalis",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": false,
@@ -776,7 +720,8 @@
         "internship"
       ],
       "title": "Software Engineer Co-op @ ",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": false,
@@ -793,7 +738,8 @@
         "internship"
       ],
       "title": "Gameplay Software Engineer Co-op @ ",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": false,
@@ -810,7 +756,8 @@
         "internship"
       ],
       "title": "Software Engineer Intern @ GCM Grosvenor",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": false,
@@ -827,7 +774,8 @@
         "internship"
       ],
       "title": "IT Engineer Intern - Early Careers @ Affirm",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": false,
@@ -844,7 +792,8 @@
         "internship"
       ],
       "title": "Tech Execution Intern @ Capstone Investment Advisors",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": false,
@@ -861,7 +810,8 @@
         "internship"
       ],
       "title": "Software Developer Intern @ WTW",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": false,
@@ -878,7 +828,8 @@
         "internship"
       ],
       "title": "Software Engineer Intern @ Workday",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": false,
@@ -895,7 +846,8 @@
         "internship"
       ],
       "title": "Software Application Development Engineer Intern @ ",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": false,
@@ -912,7 +864,8 @@
         "internship"
       ],
       "title": "Digital Development Intern @ Papa John's",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": false,
@@ -929,7 +882,8 @@
         "internship"
       ],
       "title": "EA & Cloud Intern @ Nissan Global",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": false,
@@ -946,7 +900,8 @@
         "internship"
       ],
       "title": "Software Engineer Intern @ GlobalFoundries",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": false,
@@ -963,7 +918,8 @@
         "internship"
       ],
       "title": "Pet Health Sales Excellence Intern - AI Innovation & Enablement @ Elanco",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": false,
@@ -980,7 +936,8 @@
         "internship"
       ],
       "title": "Software Development Intern @ Peraton",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": false,
@@ -997,87 +954,8 @@
         "internship"
       ],
       "title": "Software/Systems Engineering Intern @ General Dynamics Mission Systems",
-      "type": "internship"
-    },
-    {
-      "curated": true,
-      "deadline": "2026-11-16",
-      "eligibility": "Students graduating in 2027 (B.E./B.Tech, M.E./M.Tech, BCA/MCA, B.Sc./M.Sc. and related courses) with a valid TCS NextStep CT/DT reference ID; individual participation.",
-      "id": "tcs-hackquest-11",
-      "india_relevance": "unknown",
-      "link": "https://hackquest.tcsapps.com/",
-      "organization": "TCS",
-      "source": "curated",
-      "status": "open",
-      "tags": [
-        "hackathon"
-      ],
-      "title": "TCS HackQuest Season 11",
-      "type": "hackathon"
-    },
-    {
-      "curated": true,
-      "deadline": "2026-12-06",
-      "eligibility": "Graduation degree holders or final-year students applying for MBA/PGDM admissions; scores accepted by XLRI, XIMB, MICA, IMT and others.",
-      "id": "xat-2027",
-      "india_relevance": "unknown",
-      "link": "https://xatonline.in",
-      "organization": "XLRI Jamshedpur",
-      "source": "curated",
-      "status": "open",
-      "tags": [
-        "exam"
-      ],
-      "title": "XAT 2027",
-      "type": "exam"
-    },
-    {
-      "curated": true,
-      "deadline": "2026-11-25",
-      "eligibility": "Graduates (50% marks; 45% for reserved categories) applying for MBA programmes at Symbiosis institutes; up to three attempts.",
-      "id": "snap-2026",
-      "india_relevance": "unknown",
-      "link": "https://www.snaptest.org",
-      "organization": "Symbiosis International",
-      "source": "curated",
-      "status": "open",
-      "tags": [
-        "exam"
-      ],
-      "title": "SNAP 2026",
-      "type": "exam"
-    },
-    {
-      "curated": true,
-      "deadline": "2026-11-30",
-      "eligibility": "Students applying for B.Des./M.Des. programmes at the National Institute of Design; check stream-specific eligibility on the official site.",
-      "id": "nid-dat-2027",
-      "india_relevance": "unknown",
-      "link": "https://admissions.nid.edu",
-      "organization": "National Institute of Design",
-      "source": "curated",
-      "status": "open",
-      "tags": [
-        "exam"
-      ],
-      "title": "NID DAT 2027",
-      "type": "exam"
-    },
-    {
-      "curated": true,
-      "deadline": "2026-11-16",
-      "eligibility": "Students applying for B.Des., M.Des., MFM, MFTech or BFTech programmes at NIFT campuses.",
-      "id": "nift-2027",
-      "india_relevance": "unknown",
-      "link": "https://www.nift.ac.in",
-      "organization": "National Institute of Fashion Technology",
-      "source": "curated",
-      "status": "open",
-      "tags": [
-        "exam"
-      ],
-      "title": "NIFT 2027",
-      "type": "exam"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": true,
@@ -1093,7 +971,8 @@
         "exam"
       ],
       "title": "MAT December 2026",
-      "type": "exam"
+      "type": "exam",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": true,
@@ -1109,24 +988,8 @@
         "scholarship"
       ],
       "title": "HDFC Bank Parivartan ECSS Scholarship 2026-27",
-      "type": "scholarship"
-    },
-    {
-      "curated": true,
-      "deadline": "2026-12-08",
-      "description": "Full-cost scholarship for postgraduate study at the University of Cambridge. Deadlines vary by course; 8 December 2026 covers the international round for most courses.",
-      "eligibility": "Non-UK applicant to a full-time postgraduate course at Cambridge; applying by the course funding deadline",
-      "id": "gates-cambridge-2027",
-      "india_relevance": "unknown",
-      "link": "https://www.gatescambridge.org",
-      "organization": "Gates Cambridge Trust, University of Cambridge",
-      "source": "curated",
-      "status": "open",
-      "tags": [
-        "scholarship"
-      ],
-      "title": "Gates Cambridge Scholarship 2027",
-      "type": "scholarship"
+      "type": "scholarship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": true,
@@ -1144,7 +1007,8 @@
         "scholarship"
       ],
       "title": "Young India Fellowship (Class of 2028)",
-      "type": "scholarship"
+      "type": "scholarship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": true,
@@ -1161,7 +1025,8 @@
         "fellowship"
       ],
       "title": "Prime Minister's Research Fellowship (PMRF) - December 2026 cycle",
-      "type": "scholarship"
+      "type": "scholarship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": true,
@@ -1178,7 +1043,8 @@
         "scholarship"
       ],
       "title": "Erasmus Mundus Joint Masters 2027",
-      "type": "scholarship"
+      "type": "scholarship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": true,
@@ -1195,7 +1061,8 @@
         "scholarship"
       ],
       "title": "DAAD WISE Scholarship",
-      "type": "scholarship"
+      "type": "scholarship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": true,
@@ -1212,7 +1079,8 @@
         "scholarship"
       ],
       "title": "LIC Golden Jubilee Scholarship 2026-27",
-      "type": "scholarship"
+      "type": "scholarship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": true,
@@ -1229,7 +1097,8 @@
         "exam"
       ],
       "title": "CLAT 2027",
-      "type": "exam"
+      "type": "exam",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": true,
@@ -1246,7 +1115,8 @@
         "exam"
       ],
       "title": "CA Foundation",
-      "type": "exam"
+      "type": "exam",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": true,
@@ -1263,7 +1133,8 @@
         "exam"
       ],
       "title": "GMAT",
-      "type": "exam"
+      "type": "exam",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": true,
@@ -1280,7 +1151,8 @@
         "exam"
       ],
       "title": "GRE General Test",
-      "type": "exam"
+      "type": "exam",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": true,
@@ -1297,7 +1169,8 @@
         "exam"
       ],
       "title": "IELTS",
-      "type": "exam"
+      "type": "exam",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": true,
@@ -1314,7 +1187,8 @@
         "exam"
       ],
       "title": "SBI Probationary Officer (PO)",
-      "type": "exam"
+      "type": "exam",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": true,
@@ -1331,7 +1205,8 @@
         "exam"
       ],
       "title": "RBI Grade B Officer",
-      "type": "exam"
+      "type": "exam",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": true,
@@ -1348,7 +1223,8 @@
         "exam"
       ],
       "title": "CDS (Combined Defence Services)",
-      "type": "exam"
+      "type": "exam",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": true,
@@ -1365,7 +1241,8 @@
         "exam"
       ],
       "title": "AFCAT",
-      "type": "exam"
+      "type": "exam",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": true,
@@ -1382,7 +1259,8 @@
         "exam"
       ],
       "title": "UGC NET December 2026",
-      "type": "exam"
+      "type": "exam",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": true,
@@ -1399,7 +1277,8 @@
         "exam"
       ],
       "title": "ICMR Junior Research Fellowship",
-      "type": "exam"
+      "type": "exam",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": true,
@@ -1416,7 +1295,8 @@
         "hackathon"
       ],
       "title": "Microsoft Imagine Cup",
-      "type": "hackathon"
+      "type": "hackathon",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": true,
@@ -1433,7 +1313,8 @@
         "unknown"
       ],
       "title": "L'Oréal Brandstorm 2026",
-      "type": "competition"
+      "type": "competition",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": true,
@@ -1450,7 +1331,8 @@
         "unknown"
       ],
       "title": "Hult Prize 2026",
-      "type": "competition"
+      "type": "competition",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": true,
@@ -1467,7 +1349,8 @@
         "unknown"
       ],
       "title": "Tata Crucible",
-      "type": "competition"
+      "type": "competition",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": true,
@@ -1484,7 +1367,8 @@
         "unknown"
       ],
       "title": "e-Yantra Robotics Competition",
-      "type": "competition"
+      "type": "competition",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": true,
@@ -1501,7 +1385,8 @@
         "unknown"
       ],
       "title": "ICPC (International Collegiate Programming Contest)",
-      "type": "competition"
+      "type": "competition",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": true,
@@ -1518,7 +1403,8 @@
         "unknown"
       ],
       "title": "Techfest Competitions",
-      "type": "competition"
+      "type": "competition",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": true,
@@ -1535,7 +1421,8 @@
         "internship"
       ],
       "title": "NITI Aayog Internship Scheme",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": true,
@@ -1552,7 +1439,8 @@
         "internship"
       ],
       "title": "ISRO Internship",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": true,
@@ -1569,7 +1457,8 @@
         "internship"
       ],
       "title": "Google Software Engineering Internship",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": true,
@@ -1586,7 +1475,8 @@
         "internship"
       ],
       "title": "Microsoft Software Engineering Internship",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": true,
@@ -1603,7 +1493,8 @@
         "internship"
       ],
       "title": "Adobe Internship",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": true,
@@ -1620,7 +1511,8 @@
         "internship"
       ],
       "title": "Goldman Sachs Summer Internship",
-      "type": "internship"
+      "type": "internship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": true,
@@ -1637,7 +1529,8 @@
         "scholarship"
       ],
       "title": "PMSSS (Prime Minister's Special Scholarship Scheme)",
-      "type": "scholarship"
+      "type": "scholarship",
+      "last_verified": "2026-12-12"
     },
     {
       "curated": true,
@@ -1654,7 +1547,8 @@
         "fellowship"
       ],
       "title": "Teach For India Fellowship",
-      "type": "scholarship"
+      "type": "scholarship",
+      "last_verified": "2026-12-12"
     }
   ]
 }

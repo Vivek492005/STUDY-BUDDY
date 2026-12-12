@@ -93,6 +93,7 @@ USER_ID_MODELS = [
     ("BenchmarkContribution", "benchmark_contributions"),
     ("StreakState", "streak_states"),
     ("TractionEvent", "traction_events"),
+    ("FunnelEvent", "funnel_events"),  # Batch D funnel instrumentation
     ("LeagueMember", "league_members"),
     ("LeagueResult", "league_results"),
     ("QuestProgress", "quest_progress"),

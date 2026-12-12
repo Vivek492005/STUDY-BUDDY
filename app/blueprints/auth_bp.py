@@ -79,6 +79,17 @@ def register():
                     db.session.add(user)
                     db.session.commit()
                     _send_verification_email(user)
+                    # Batch D funnel: genuinely new account only
+                    # (never on the existing-email path — that would
+                    # also leak account existence via timing/counts).
+                    try:
+                        from studybuddy.funnel import (record_funnel_event,
+                                                      ref_from_request)
+                        record_funnel_event(
+                            "signup", user_id=user.id,
+                            ref=ref_from_request(request))
+                    except Exception:
+                        pass
                 else:
                     user = existing
                 log_security_event("register_attempt", user_id=user.id,
@@ -110,6 +121,14 @@ def login():
                 from studybuddy.traction import record_session_event
 
                 record_session_event(user.id)
+            except Exception:
+                pass
+            # Batch D funnel: existing account signed back in.
+            try:
+                from studybuddy.funnel import (record_funnel_event,
+                                              ref_from_request)
+                record_funnel_event("login_return", user_id=user.id,
+                                    ref=ref_from_request(request))
             except Exception:
                 pass
             flash(f'Welcome back, {user.name}!', 'success')

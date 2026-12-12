@@ -53,14 +53,14 @@ def test_freshness_statuses():
     unknown = freshness_status("nope")
     assert unknown["last_updated"] is None
     all_f = all_freshness()
-    assert set(all_f.keys()) == {"salary", "opportunities", "jobs"}
+    assert set(all_f.keys()) == {"salary", "opportunities"}  # jobs.csv deleted Batch D
 
 
 def test_freshness_api_public(app):
     resp = app.test_client().get("/api/career/freshness")
     assert resp.status_code == 200
     assert set(resp.get_json()["datasets"].keys()) == {
-        "salary", "opportunities", "jobs"}
+        "salary", "opportunities"}
 
 
 # ---------- snapshot ----------

@@ -42,6 +42,8 @@ OPPORTUNITY JSON SCHEMA (for extending data/opportunities.json):
             "status": "open|closed",    # optional; stamped by
                                           # scripts/refresh_opportunities.py
             "description": "string"       # optional; 1-2 factual sentences
+            "last_verified": "YYYY-MM-DD" # optional; date the entry was
+                                          # last checked (Batch D stamp)
         }
     ]
 }

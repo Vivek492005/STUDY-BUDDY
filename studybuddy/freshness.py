@@ -1,7 +1,7 @@
 """Dataset freshness (Phase 0 foundations).
 
 Answers "how old is this curated data, and should the student trust it?"
-for the three curated datasets the Career section serves. Pure reads, never
+for the curated datasets the Career section serves. Pure reads, never
 raises: unreadable data yields last_updated=None and stale=False with an
 explanatory note, never an exception.
 """
@@ -17,8 +17,8 @@ _DATA_DIR = os.path.join(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
 
 # Days after which each dataset counts as stale.
-_STALE_AFTER_DAYS = {"salary": 120, "opportunities": 30, "jobs": 90}
-_LABELS = {"salary": "Salary", "opportunities": "Opportunity", "jobs": "Jobs"}
+_STALE_AFTER_DAYS = {"salary": 120, "opportunities": 30}
+_LABELS = {"salary": "Salary", "opportunities": "Opportunity"}
 
 
 def _read_json_meta(path: str) -> dict[str, Any]:
@@ -43,7 +43,7 @@ def _parse_date(value: Any) -> date | None:
 
 
 def freshness_status(dataset: str, today: date | None = None) -> dict[str, Any]:
-    """Freshness for one dataset: salary | opportunities | jobs."""
+    """Freshness for one dataset: salary | opportunities."""
     today = today or date.today()
     label = _LABELS.get(dataset, dataset)
     last_updated: date | None = None
@@ -57,13 +57,6 @@ def freshness_status(dataset: str, today: date | None = None) -> dict[str, Any]:
         last_updated = _parse_date(
             _read_json_meta(os.path.join(_DATA_DIR, "opportunities.json"))
             .get("last_updated"))
-    elif dataset == "jobs":
-        csv_path = os.path.join(_DATA_DIR, "jobs.csv")
-        try:
-            mtime = os.path.getmtime(csv_path)
-            last_updated = date.fromtimestamp(mtime)
-        except OSError:
-            note = "No date available for jobs data"
     else:
         note = f"Unknown dataset: {dataset}"
 
@@ -88,6 +81,10 @@ def freshness_status(dataset: str, today: date | None = None) -> dict[str, Any]:
 
 
 def all_freshness(today: date | None = None) -> dict[str, dict[str, Any]]:
-    """Freshness for all three datasets, keyed by dataset name."""
+    """Freshness for all datasets, keyed by dataset name.
+
+    (Batch D: the fictional jobs.csv dataset was deleted, so "jobs"
+    is no longer reported.)
+    """
     return {name: freshness_status(name, today=today)
-            for name in ("salary", "opportunities", "jobs")}
+            for name in ("salary", "opportunities")}

@@ -494,6 +494,32 @@ class TractionEvent(db.Model):
                                                       cascade="all, delete-orphan"))
 
 
+class FunnelEvent(db.Model):
+    """One privacy-safe funnel event (Phase 2 Batch D).
+
+    Append-only. Event name + timestamp + nullable user id + optional
+    short ref tag (utm_source/ref, sanitised, <=64 chars) ONLY — no
+    resume content, no email/name, no IP, no user agent. Recorded by
+    studybuddy/funnel.py; read by the admin-only /api/admin/funnel.
+    """
+    __tablename__ = "funnel_event"
+    id = db.Column(db.Integer, primary_key=True)
+    event_type = db.Column(db.String(30), nullable=False, index=True)
+    user_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=True,
+                        index=True)
+    ref = db.Column(db.String(64), nullable=True)
+    created_at = db.Column(db.DateTime, default=lambda: datetime.now(UTC),
+                           nullable=False, index=True)
+
+    __table_args__ = (
+        db.Index("ix_funnel_event_type_created", "event_type", "created_at"),
+    )
+
+    user = db.relationship("User", backref=db.backref("funnel_events",
+                                                      lazy="dynamic",
+                                                      cascade="all, delete-orphan"))
+
+
 class PasswordResetToken(db.Model):
     """Single-use password reset token (SEC-09). Stores hash, not the token."""
     id = db.Column(db.Integer, primary_key=True)
@@ -3882,6 +3908,25 @@ def register_routes(app):
         """PROD-03: Zero-friction demo — no signup, no LLM, stores nothing."""
         return render_template('try_demo.html')
 
+    @app.route('/api/admin/funnel')
+    @login_required
+    @limiter.limit("30 per hour")
+    def api_admin_funnel():
+        """Founder/admin-only funnel counts (Batch D).
+
+        Aggregate counts only (last 7/30 days per event). Admin =
+        User.is_admin role or STUDYBUDDY_ADMINS env email — the same
+        pattern as the mentor admin routes.
+        """
+        from studybuddy import community as community_mod
+
+        if not (getattr(current_user, "is_admin", False)
+                or community_mod.mentor_is_admin(current_user.email)):
+            return jsonify({"error": "Admin access required."}), 403
+        from studybuddy.funnel import funnel_counts
+
+        return jsonify(funnel_counts())
+
     @app.route('/privacy')
     def privacy():
         """Privacy Policy page."""
@@ -4203,6 +4248,15 @@ def register_routes(app):
             _rotate_session_on_login()
             login_user(user, remember=True)
             _traction_session_hook(user.id)
+            # Batch D funnel: new Google account = signup, else return.
+            try:
+                from studybuddy.funnel import (record_funnel_event,
+                                              ref_from_request)
+                record_funnel_event("signup" if is_new else "login_return",
+                                    user_id=user.id,
+                                    ref=ref_from_request(request))
+            except Exception:
+                pass
             flash('Welcome{}!'.format(
                 f', {user.name}' if is_new else f' back, {user.name}'),
                 'success')
@@ -4684,6 +4738,14 @@ def register_routes(app):
                 )
                 db.session.add(row)
                 db.session.commit()
+                # Batch D funnel: signed-in analysis completed.
+                try:
+                    from studybuddy.funnel import (record_funnel_event,
+                                                  ref_from_request)
+                    record_funnel_event("analyse", user_id=current_user.id,
+                                        ref=ref_from_request(request))
+                except Exception:
+                    pass
                 _purge_expired_anonymous()
                 # Wave 5 #27: a completed resume analysis earns XP (logged-in only).
                 _momentum_hook(current_user.id, 'resume_analyzed')
@@ -4699,6 +4761,19 @@ def register_routes(app):
             )
             db.session.add(anon)
             db.session.commit()
+            # Batch D funnel: anonymous analysis counts as try_analyse
+            # only when it came from the /try demo (Referer path), so
+            # the wedge step is measured honestly. No /try UI change.
+            try:
+                from urllib.parse import urlsplit
+
+                if urlsplit(request.referrer or "").path.rstrip("/") == "/try":
+                    from studybuddy.funnel import (record_funnel_event,
+                                                  ref_from_request)
+                    record_funnel_event("try_analyse",
+                                        ref=ref_from_request(request))
+            except Exception:
+                pass
             _purge_expired_anonymous()
             return jsonify({'success': True,
                             'redirect': url_for('view_result', analysis_id=analysis_id)})

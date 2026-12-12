@@ -7,6 +7,7 @@
 "/account/delete": auth
 "/account/export": auth
 "/analyze": public
+"/api/admin/funnel": auth
 "/api/opportunities/<opp_id>": auth
 "/api/opportunities/<opp_id>/apply-to-tracker": auth
 "/api/opportunities/<opp_id>/ics": auth

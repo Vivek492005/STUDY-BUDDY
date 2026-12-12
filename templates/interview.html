@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <script nonce="{{ csp_nonce() }}">document.documentElement.classList.replace('no-js', 'js');</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Practise mock interviews with 1,455 real questions from 46 companies — TCS, Infosys, Amazon and more — with AI feedback on every answer. Free.">
+    <meta name="description" content="Practise mock interviews with 1,455 curated practice questions tagged by company (46 companies — TCS, Infosys, Amazon and more) with feedback on every answer. Free.">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>AI Mock Interviews | Study-Buddy</title>
     <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='img/favicon-32.png') }}">
@@ -32,7 +32,7 @@
     <div class="sb-iv-wrap">
         <div class="iv-head">
             <p class="sb-kicker">Practice — 02 / Interviews</p><h1>Mock<br><span class="sb-accent">Interviews</span></h1>
-            <p>Two ways to rehearse. Face real questions asked at top companies — or upload your
+            <p>Two ways to rehearse. Practise curated questions tagged by company — or upload your
                resume and get interviewed on your own projects, skills and experience.
                Every answer is timed and rubric-scored.</p>
             <div class="iv-stats">
@@ -53,7 +53,7 @@
             <div class="iv-modes" id="mode-row" role="tablist" aria-label="Interview mode">
                 <button type="button" class="iv-mode is-active" id="mode-company" role="tab" aria-selected="true">
                     <h3>Company Mock</h3>
-                    <p>Real questions asked at {{ options.companies|length }} companies — pick a company, role and category.</p>
+                    <p>Curated practice questions tagged by {{ options.companies|length }} companies — pick a company, role and category.</p>
                 </button>
                 <button type="button" class="iv-mode" id="mode-resume" role="tab" aria-selected="false">
                     <h3>Resume Mock <span class="iv-new">New</span></h3>

@@ -16,6 +16,24 @@ def analyze_skill_gaps(resume_skills, job_recommendations):
     """
     resume_skills_lower = {s.lower() for s in resume_skills}
 
+    if not job_recommendations:
+        # Batch D: no verified listings to compare against (the old
+        # fictional jobs corpus was deleted). Say so instead of
+        # claiming the resume "aligns well with target roles".
+        return {
+            'critical': [],
+            'important': [],
+            'nice_to_have': [],
+            'total_gaps': 0,
+            'summary': (
+                "Skill-gap comparison needs real job listings, and "
+                "STUDY-BUDDY does not have a verified openings feed "
+                "yet — so no gap verdict is shown rather than an "
+                "invented one. Paste a job description in JD Match "
+                "for a comparison against a real role."
+            ),
+        }
+
     # Aggregate missing skills across top recommendations
     missing_skill_freq = {}
     for job in job_recommendations[:5]:  # Analyze top 5 matches

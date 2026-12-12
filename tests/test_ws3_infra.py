@@ -380,7 +380,9 @@ def test_alembic_single_linear_head():
     cfg = Config()
     cfg.set_main_option("script_location", str(REPO / "migrations"))
     script = ScriptDirectory.from_config(cfg)
-    assert list(script.get_heads()) == ["a39d2fb566f8"]
+    assert list(script.get_heads()) == ["b7c8d9e0f1a2"]
+    funnel_ver = script.get_revision("b7c8d9e0f1a2")
+    assert funnel_ver.down_revision == "a39d2fb566f8"  # funnel events
     drop_ver = script.get_revision("a39d2fb566f8")
     assert drop_ver.down_revision == "a7b8c9d0e1f2"  # drop plan tables
     plan_ver = script.get_revision("a7b8c9d0e1f2")
