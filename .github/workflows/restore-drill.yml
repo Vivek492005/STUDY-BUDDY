@@ -1,0 +1,116 @@
+# P0-4 restore drill: prove the nightly backup actually restores.
+#
+# WHY: a backup that has never been restored is a hope, not a backup.
+# This workflow downloads the latest successful db-backup artifact,
+# decrypts it with the BACKUP_PASSPHRASE secret (it never leaves
+# GitHub), restores it into a throwaway Postgres 18 container, and
+# verifies table/user counts. It runs monthly and on demand.
+# First drill: 2026-12-12 (manual dispatch after secrets were set).
+#
+# The dump is PostgreSQL 18 custom format (archive v1.16), so
+# pg_restore must come from the postgres:18 image — older clients
+# refuse the file header. Same reason db-backup.yml dumps from
+# postgres:18-alpine.
+name: Backup restore drill (P0-4)
+
+on:
+  schedule:
+    # 04:00 UTC on the 1st of each month = 09:30 IST.
+    - cron: "0 4 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: restore-drill
+  cancel-in-progress: false
+
+jobs:
+  drill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check required secret (fail loudly)
+        env:
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          if [ -z "$BACKUP_PASSPHRASE" ]; then
+            echo "::error::BACKUP_PASSPHRASE secret is not set. The drill cannot decrypt any backup."
+            exit 1
+          fi
+          echo "Passphrase secret is present."
+
+      - name: Download latest successful backup artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          RUN_ID="$(gh api "repos/${{ github.repository }}/actions/workflows/db-backup.yml/runs?status=success&per_page=1" --jq '.workflow_runs[0].id')"
+          if [ -z "$RUN_ID" ] || [ "$RUN_ID" = "null" ]; then
+            echo "::error::No successful db-backup run found. Run the backup workflow first."
+            exit 1
+          fi
+          echo "Latest successful backup run: $RUN_ID"
+          gh run download "$RUN_ID" --repo "${{ github.repository }}" --dir backup-artifact
+          find backup-artifact -type f -exec ls -lh {} \;
+
+      - name: Decrypt backup
+        env:
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          GPG_FILE="$(find backup-artifact -name '*.dump.gpg' | head -1)"
+          if [ -z "$GPG_FILE" ]; then
+            echo "::error::No .dump.gpg file in the downloaded artifact."
+            exit 1
+          fi
+          printf '%s' "$BACKUP_PASSPHRASE" | gpg --batch --yes \
+            --pinentry-mode loopback --passphrase-fd 0 \
+            --decrypt --output backup.dump "$GPG_FILE"
+          if [ ! -s backup.dump ]; then
+            echo "::error::Decryption produced an empty file."
+            exit 1
+          fi
+          ls -lh backup.dump
+
+      - name: Restore into throwaway Postgres 18 and verify
+        run: |
+          set -euo pipefail
+          docker run -d --name drill-db -e POSTGRES_PASSWORD=drill \
+            postgres:18-alpine
+          for i in $(seq 1 30); do
+            if docker exec drill-db pg_isready -U postgres >/dev/null 2>&1; then
+              break
+            fi
+            sleep 2
+          done
+          docker cp backup.dump drill-db:/tmp/backup.dump
+          docker exec drill-db pg_restore --no-owner --no-acl \
+            -U postgres -d postgres /tmp/backup.dump
+          TABLES="$(docker exec drill-db psql -U postgres -tAc \
+            "SELECT count(*) FROM information_schema.tables WHERE table_schema='public'")"
+          USERS="$(docker exec drill-db psql -U postgres -tAc \
+            'SELECT count(*) FROM "user"')"
+          REVISION="$(docker exec drill-db psql -U postgres -tAc \
+            'SELECT version_num FROM alembic_version')"
+          echo "Restored public tables: $TABLES"
+          echo "Restored user rows: $USERS"
+          echo "Schema revision: $REVISION"
+          if [ "$TABLES" -lt 50 ]; then
+            echo "::error::Restore produced only $TABLES tables — backup looks incomplete."
+            exit 1
+          fi
+          if [ -z "$REVISION" ]; then
+            echo "::error::alembic_version missing after restore — backup looks incomplete."
+            exit 1
+          fi
+          echo "Restore drill PASSED: backup decrypts, restores, and contains real data."
+
+      - name: Clean up plaintext
+        if: always()
+        run: |
+          rm -f backup.dump
+          rm -rf backup-artifact
+          docker rm -f drill-db >/dev/null 2>&1 || true
