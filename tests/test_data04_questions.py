@@ -97,4 +97,4 @@ class TestRealBanks:
         sq = json.load(open(os.path.join(data_dir, "skill_quizzes.json")))
         assert len(apt) == 815  # bank grew past the old 332 pin; 815 unique ids verified
         assert len(iv) == 1455  # bank grew past the old 354 pin; 1455 unique questions verified
-        assert len(sq) == 660  # bank grew past the old 320 pin; 660 verified
+        assert len(sq) == 1130  # CS-core expansion 2026-12-12; 1130 verified

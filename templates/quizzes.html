@@ -2,7 +2,7 @@
 {% set nav_active = 'learn' %}
 {% block theme %}resume{% endblock %}
 {% block title %}Skill Quizzes | Study-Buddy{% endblock %}
-{% block meta_description %}660 quiz questions across 22 skills — test yourself, track your score, and find your weak topics. Free.{% endblock %}
+{% block meta_description %}1,130 quiz questions across 26 skills — including Operating Systems, DBMS, Computer Networks, OOP and SQL for placement drives. Test yourself, track your score, and find your weak topics. Free.{% endblock %}
 {% block nav_learn %}b-active{% endblock %}
 {% block head %}<meta name="csrf-token" content="{{ csrf_token() }}">{% endblock %}
 
@@ -32,9 +32,11 @@
     'reinforcement-learning': 'Reinforcement Learning',
     'html-css': 'HTML & CSS', 'git-github': 'Git & GitHub', 'dsa': 'DSA',
     'sql': 'SQL', 'machine-learning': 'Machine Learning', 'system-design': 'System Design',
-    'data-analysis': 'Data Analysis', 'javascript': 'JavaScript', 'typescript': 'TypeScript'
+    'data-analysis': 'Data Analysis', 'javascript': 'JavaScript', 'typescript': 'TypeScript',
+    'operating-systems': 'Operating Systems', 'dbms': 'DBMS',
+    'computer-networks': 'Computer Networks', 'oop': 'OOP'
 } %}
-{% set new_skills = ['nlp', 'generative-ai', 'agentic-ai', 'computer-vision', 'mlops', 'reinforcement-learning'] %}
+{% set new_skills = ['operating-systems', 'dbms', 'computer-networks', 'oop'] %}
 <section class="b-section" id="quiz-setup" style="padding-top:0;" aria-label="Quiz setup">
     <div class="b-card b-reveal">
         <h2 style="margin-top:0;">Set up your quiz</h2>

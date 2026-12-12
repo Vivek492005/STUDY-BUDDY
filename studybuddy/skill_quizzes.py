@@ -1,7 +1,8 @@
 """Skill quiz engine (Wave 3 feature #19).
 
-Backed by the committed bank data/skill_quizzes.json: 320 questions
-across 16 skills. Each question: id, skill, topic, difficulty
+Backed by the committed bank data/skill_quizzes.json: 1,130 questions
+across 26 skills (incl. CS-core: operating-systems, dbms,
+computer-networks, oop and sql at 100 each). Each question: id, skill, topic, difficulty
 (easy/medium/hard), question, 4 options, answer index, explanation.
 
 Answers/explanations never leave the server except through the graded
@@ -20,6 +21,20 @@ BANK_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file_
 
 DIFFICULTIES = ("easy", "medium", "hard")
 MAX_QUESTIONS = 25
+
+# Display labels where title-casing the slug would be wrong (DBMS, OOP...).
+SKILL_NAMES = {
+    "operating-systems": "Operating Systems",
+    "dbms": "DBMS",
+    "computer-networks": "Computer Networks",
+    "oop": "OOP",
+    "sql": "SQL",
+}
+
+
+def skill_label(skill_id: str) -> str:
+    """Human-readable skill name for quiz UI/search."""
+    return SKILL_NAMES.get(skill_id, skill_id.replace("-", " ").title())
 
 _bank = None
 _by_id = None

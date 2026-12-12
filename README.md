@@ -46,7 +46,7 @@ Built as a Flask monolith, it pairs **Google Gemini** (with automatic fallback t
 
 - **v1.0.0 released** (19 October 2026) — the platform is publicly launched; the sections below describe what is live today.
 - **Resume scorer rebuilt** (25 October 2026) — the old bucketed score saturated, so different strong resumes landed on identical totals. Scoring is now evidence-based and continuous: section completeness, skill coverage, distinct action verbs, quantified achievements (percentages, money, scale — actually detected now), bullet strength, contact completeness, experience years with **education dates excluded**, and formatting consistency. Every component names its evidence in the breakdown. It remains a **heuristic estimate, not a real ATS prediction** — real applicant-tracking systems do not publish 0–100 scores.
-- **Content banks grown** — interviews **1,455 questions / 46 companies**, quizzes **660 / 22 skills**, aptitude **815**, Striver A2Z **495 problems**, certifications **110**, roadmaps **30 skills / 20 roles / 439 resources**.
+- **Content banks grown** — interviews **1,455 questions / 46 companies**, quizzes **1,130 / 26 skills**, aptitude **815**, Striver A2Z **495 problems**, certifications **110**, roadmaps **30 skills / 20 roles / 439 resources**.
 - **Landing numbers can't go stale** — homepage stats are now computed live from the content banks instead of hard-coded.
 - **Security hardened** — Content-Security-Policy is enforced (nonce-based scripts, no third-party script CDNs), and all 91 Ultimate Lab tools ship guided forms instead of raw-JSON-only input.
 - **Research SRS** — flashcards use SM-2-lite spaced repetition with a due queue; the PDF Study Library listing bug is fixed.
@@ -127,7 +127,7 @@ Core features work with no API keys. Full configuration (env vars, production, d
 | Feature | What it does |
 |---|---|
 | Skill Roadmaps | **30 skills and 20 roles** with **439 free resources** — courses, docs, and practice — plus a skill-gap form and a stage-jump rail |
-| Skill Quizzes | **660 quiz questions** across **22 skills** to test and certify your knowledge |
+| Skill Quizzes | **1,130 quiz questions** across **26 skills** to test and certify your knowledge |
 | Certification Guides | **110 certifications** with guidance on what to take, when, and how to prepare (including free options, marked Free) |
 
 ### 🔬 Research Intelligence

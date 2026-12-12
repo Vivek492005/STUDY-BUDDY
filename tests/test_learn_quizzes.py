@@ -36,9 +36,15 @@ def test_bank_id_uniqueness():
 
 
 def test_per_skill_counts():
-    # Bank expanded 20 -> 30 per skill on 2026-10-24 (160 validated rows).
+    # Bank expanded 20 -> 30 per skill on 2026-10-24; CS-core subjects
+    # (operating-systems, dbms, computer-networks, oop, sql) raised to
+    # 100 each on 2026-12-12 for placement-drive coverage.
+    cs_core = {"operating-systems", "dbms", "computer-networks", "oop", "sql"}
     for skill, n in quiz_skills():
-        assert 25 <= n <= 35, f"{skill}: {n} questions"
+        if skill in cs_core:
+            assert n == 100, f"{skill}: {n} questions"
+        else:
+            assert 25 <= n <= 35, f"{skill}: {n} questions"
 
 
 def test_build_quiz_stratified():
