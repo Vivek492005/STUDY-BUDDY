@@ -1,31 +1,20 @@
-<!DOCTYPE html>
-<html lang="{{ current_locale }}" class="no-js" data-theme="resume">
-<head>
-    <meta charset="UTF-8">
-    <script nonce="{{ csp_nonce() }}">document.documentElement.classList.replace('no-js', 'js');</script>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% extends "base.html" %}
+{# Standalone page moved onto base.html (UI foundation, Dec 2026). The page's own
+   markup is unchanged; base.html now owns the document shell. #}
+{% block theme %}resume{% endblock %}
+{% block title %}DSA Progress Tracker | Study-Buddy{% endblock %}
+{% block body_class %}sb-dsa{% endblock %}
+{% block head_early %}
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>DSA Progress Tracker | Study-Buddy</title>
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='img/favicon-32.png') }}">
-    <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='img/favicon-16.png') }}">
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='img/apple-touch-icon.png') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/bento.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/kinetic.css') }}">
-    <style>
-    /* a11y: skip link (same rules as base.html) */
-    .skip-link{position:absolute;left:-9999px;top:0;background:#fff;color:#000;padding:.75rem 1.25rem;z-index:9999;font-weight:700;border-radius:0 0 8px 0}
-    .skip-link:focus{left:0}
-    </style>
-    <!-- UX-01 global mobile-overflow guard (audit fix, 2026-10-28):
-         same shared guard as templates/base.html -- this template does
-         not extend base, so it carries its own copy. -->
-    <style>img, table, video, iframe, embed, object{max-width:100%}pre{max-width:100%;overflow-x:auto}html, body{overflow-x:clip}</style>
-</head>
-<body class="sb-dsa">
-    <a class="skip-link" href="#main-content">Skip to main content</a>
+{% endblock %}
+{% block scroll_progress %}{% endblock %}
+{% block ambient %}{% endblock %}
+{% block nav %}
     {% set nav_active = 'practice' %}
     {% include "_site_nav.html" %}
     {% with sb_active="dsa", sb_title="Progress Tracker" %}{% include "_app_sidebar.html" %}{% endwith %}
+{% endblock %}
+{% block main %}
     <main id="main-content" tabindex="-1">
 
     <div class="sb-dsa-wrap">
@@ -85,21 +74,10 @@
     </div>
 
     </main>
-    <footer class="b-footer">
-        <div class="b-wrap b-foot-in">
-            <span>&copy; 2026 Study-Buddy</span>
-            <span>
-                <a href="{{ url_for('privacy') }}">Privacy</a>
-                <a href="{{ url_for('terms') }}">Terms</a>
-                <a href="{{ url_for('index') }}">Home</a>
-            </span>
-        </div>
-    </footer>
+{% endblock %}
+{% block core_scripts %}
 
     <script src="{{ url_for('static', filename='js/liquid_gauge.js') }}"></script>
     <script src="{{ url_for('static', filename='js/kinetic.js') }}"></script>
     <script src="{{ url_for('static', filename='js/bento.js') }}" defer></script>
-    {% include "_csp_beacon.html" %}
-    <script src="{{ url_for('static', filename='js/cursor.js') }}" defer></script>
-</body>
-</html>
+{% endblock %}

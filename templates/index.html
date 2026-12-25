@@ -1,30 +1,10 @@
-<!DOCTYPE html>
-<html lang="{{ current_locale }}" class="no-js" data-theme="hub">
-<head>
-    <meta charset="UTF-8">
-    <script nonce="{{ csp_nonce() }}">document.documentElement.classList.replace('no-js', 'js');</script>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ _("STUDY-BUDDY — Free Resume, Interview & DSA Prep for Students") }}</title>
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='img/favicon-32.png') }}">
-    <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='img/favicon-16.png') }}">
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='img/apple-touch-icon.png') }}">
-    <meta name="description" content="Free resume, interview and DSA prep for students: analyse your resume, practise 1,455 interview questions and 495 DSA problems, and plan your career — free — try the demo with no sign-up.">
-    <link rel="canonical" href="{{ request.base_url }}">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="STUDY-BUDDY">
-    <meta property="og:title" content="STUDY-BUDDY — Free resume, interview &amp; DSA prep for students">
-    <meta property="og:description" content="Analyse your resume, practise 1,455 interview questions and 495 DSA problems, and plan your career — free — try the demo with no sign-up.">
-    <meta property="og:image" content="{{ url_for('static', filename='img/social-preview.png', _external=True) }}">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="STUDY-BUDDY — Free resume, interview &amp; DSA prep for students">
-    <meta name="twitter:description" content="Analyse your resume, practise 1,455 interview questions and 495 DSA problems, and plan your career — free — try the demo with no sign-up.">
-    <meta name="twitter:image" content="{{ url_for('static', filename='img/social-preview.png', _external=True) }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/bento.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/kinetic.css') }}">
-    <!-- UX-01 global mobile-overflow guard (audit fix, 2026-10-28):
-         same shared guard as templates/base.html — this template does
-         not extend base, so it carries its own copy. -->
-    <style>img, table, video, iframe, embed, object{max-width:100%}pre{max-width:100%;overflow-x:auto}html, body{overflow-x:clip}</style>
+{% extends "base.html" %}
+{# Standalone page moved onto base.html (UI foundation, Dec 2026). The page's own
+   markup is unchanged; base.html now owns the document shell. #}
+{% block title %}{{ _("STUDY-BUDDY — Free Resume, Interview & DSA Prep for Students") }}{% endblock %}
+{% block meta_description %}Free resume, interview and DSA prep for students: analyse your resume, practise 1,455 interview questions and 495 DSA problems, and plan your career — free — try the demo with no sign-up.{% endblock %}
+{% block body_class %}sb-editorial{% endblock %}
+{% block head %}
     {# Structured data (Week 0 SEO): SoftwareApplication + FAQPage +
        Organization + WebSite. All numbers are the site's real,
        verified counts — see the FAQ answers and the hero trust line. #}
@@ -72,14 +52,16 @@
       ]
     }
     </script>
-</head>
-<body class="sb-editorial">
-    <a class="skip-link" href="#main-content" style="position:absolute;left:-9999px;top:0;background:#fff;color:#000;padding:.75rem 1.25rem;z-index:9999;font-weight:700;">{{ _("Skip to main content") }}</a>
+{% endblock %}
+{% block scroll_progress %}{% endblock %}
+{% block ambient %}{% endblock %}
+{% block nav %}
     <style>.skip-link:focus{left:0}:focus-visible{outline:3px solid #c8ff2e;outline-offset:2px}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}</style>
 
     {% set nav_active = 'hub' %}
     {% include "_site_nav.html" %}
-
+{% endblock %}
+{% block main %}
     <main class="b-wrap" id="main-content" tabindex="-1">
         <!-- HERO — Mode A editorial. No fake scores, no floating badges. -->
         <section class="sb-hero" aria-label="Introduction">
@@ -210,7 +192,8 @@
             </div>
         </section>
     </main>
-
+{% endblock %}
+{% block footer %}
     <footer class="b-footer">
         <div class="b-wrap b-foot-in">
             <span>&copy; 2026 Study-Buddy</span>
@@ -228,9 +211,8 @@
             </span>
         </div>
     </footer>
+{% endblock %}
+{% block core_scripts %}
     <script src="{{ url_for('static', filename='js/bento.js') }}" defer></script>
     <script src="{{ url_for('static', filename='js/kinetic.js') }}" defer></script>
-    {% include "_csp_beacon.html" %}
-    <script src="{{ url_for('static', filename='js/cursor.js') }}" defer></script>
-</body>
-</html>
+{% endblock %}

@@ -1,4 +1,11 @@
 <!DOCTYPE html>
+{#- Every page extends this file. Override blocks, in page order:
+    theme, meta_description, title, head_early (before bento.css),
+    css_before_kinetic, head (after kinetic.css), body_class,
+    scroll_progress, ambient, nav, main (or just content), footer,
+    core_scripts (bento.js + kinetic.js), scripts.
+    The skip link, a11y/overflow guard, beacon, cursor and service
+    worker are not overridable on purpose: every page gets them. #}
 <html lang="{{ current_locale }}" class="no-js" data-theme="{% block theme %}hub{% endblock %}">
 <head>
     <meta charset="UTF-8">
@@ -19,7 +26,9 @@
     <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='img/favicon-32.png') }}">
     <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='img/favicon-16.png') }}">
     <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='img/apple-touch-icon.png') }}">
+    {% block head_early %}{% endblock %}
     <link rel="stylesheet" href="{{ url_for('static', filename='css/bento.css') }}">
+    {% block css_before_kinetic %}{% endblock %}
     <link rel="stylesheet" href="{{ url_for('static', filename='css/kinetic.css') }}">
     {% block head %}{% endblock %}
     <style>
@@ -51,19 +60,19 @@
     <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
     <meta name="theme-color" content="#2563eb">
 </head>
-<body class="sb-base">
-    <a class="skip-link" href="#main-content">Skip to main content</a>
-    <div class="b-scroll-progress" data-scroll-progress aria-hidden="true"></div>
-    <div class="b-ambient" aria-hidden="true">
+<body class="{% block body_class %}sb-base{% endblock %}">
+    <a class="skip-link" href="#main-content">{{ _("Skip to main content") }}</a>
+    {% block scroll_progress %}<div class="b-scroll-progress" data-scroll-progress aria-hidden="true"></div>{% endblock %}
+    {% block ambient %}<div class="b-ambient" aria-hidden="true">
         <div class="b-blob b-b1"></div>
         <div class="b-blob b-b2"></div>
         <div class="b-blob b-b3"></div>
         <div class="b-gridlines"></div>
-    </div>
+    </div>{% endblock %}
 
-    {% include "_site_nav.html" %}
+    {% block nav %}{% include "_site_nav.html" %}{% endblock %}
 
-    <main class="b-wrap" id="main-content" tabindex="-1">
+    {% block main %}<main class="b-wrap" id="main-content" tabindex="-1">
         {% with messages = get_flashed_messages(with_categories=true) %}
             {% if messages %}
                 {% for category, message in messages %}
@@ -72,9 +81,9 @@
             {% endif %}
         {% endwith %}
         {% block content %}{% endblock %}
-    </main>
+    </main>{% endblock %}
 
-    <footer class="b-footer">
+    {% block footer %}<footer class="b-footer">
         <div class="b-wrap b-foot-in">
             <span>&copy; 2026 Study-Buddy</span>
             <span>
@@ -83,9 +92,9 @@
                 <a href="{{ url_for('index') }}">Home</a>
             </span>
         </div>
-    </footer>
-    <script src="{{ url_for('static', filename='js/bento.js') }}" defer></script>
-    <script src="{{ url_for('static', filename='js/kinetic.js') }}" defer></script>
+    </footer>{% endblock %}
+    {% block core_scripts %}<script src="{{ url_for('static', filename='js/bento.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/kinetic.js') }}" defer></script>{% endblock %}
     {% block scripts %}{% endblock %}
     {% include "_csp_beacon.html" %}
     <script src="{{ url_for('static', filename='js/cursor.js') }}" defer></script>

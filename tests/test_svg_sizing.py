@@ -34,6 +34,7 @@ SIZED_WRAPPERS = {
     "b-ring",         # .b-ring { width:210px; height:210px }
     "research-wave",  # .research-wave { width:100%; height:200px }
     "b-dropbtn",      # .b-dropbtn svg { width:12px; height:12px } (nav chevrons)
+    "sb-brush",       # .sb-hero-visual .sb-brush { width:78% } (landing hero art)
 }
 
 
