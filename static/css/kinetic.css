@@ -24,24 +24,7 @@
 @font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/ibm-plex-mono-500.woff2") format("woff2"); }
 @font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/ibm-plex-mono-600.woff2") format("woff2"); }
 
-:root {
-  --sb-ink: #0a0a0a;
-  --sb-paper: #ffffff;
-  --sb-paper-2: #f2f1ea;
-  --sb-line: #0a0a0a;
-  --sb-line-soft: #d8d6cc;
-  --sb-muted-dark: #6b6b66;
-  --sb-muted-light: #a3a3a0;
-  --sb-blue: #2447ff;
-  --sb-blue-dark: #1a33c2;
-  --sb-lime: #c8ff2e;
-  --sb-lime-ink: #0a0a0a;
-  --sb-display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;
-  --sb-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --sb-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Consolas, monospace;
-  --sb-max: 1240px;
-  --sb-work-max: 1080px;
-}
+/* Palette, fonts and widths (--sb-*) live in tokens.css, loaded before this file. */
 
 /* ---------- shared navigation (keeps bento.js hooks: .b-nav-toggle,
    #b-nav-menu, .b-dropdown / .b-dropbtn) ---------- */
@@ -542,32 +525,6 @@ body:has(.sb-dash) { background: #0a0a0a !important; }
    variables are re-mapped to the kinetic palette at body scope; display
    headings, buttons and form atoms follow the same rules as Modes A–C. */
 body.sb-app {
-  --bg-primary: #0a0a0a;
-  --bg-secondary: #111111;
-  --bg-tertiary: #1c1c1c;
-  --bg-card: #111111;
-  --bg-card-hover: #161616;
-  --bg-glass: rgba(255, 255, 255, 0.04);
-  --bg-glass-hover: rgba(255, 255, 255, 0.07);
-  --accent-primary: #6e86ff;
-  --accent-secondary: #c8ff2e;
-  --accent-tertiary: #f59e0b;
-  --accent-warning: #f59e0b;
-  --accent-danger: #ff6b6b;
-  --accent-info: #6e86ff;
-  --gradient-primary: linear-gradient(135deg, #2447ff 0%, #2447ff 100%);
-  --gradient-secondary: linear-gradient(135deg, #1c1c1c 0%, #1c1c1c 100%);
-  --gradient-dark: linear-gradient(135deg, #0a0a0a 0%, #111111 100%);
-  --gradient-card: linear-gradient(145deg, rgba(36, 71, 255, 0.08), rgba(255, 255, 255, 0.02));
-  --gradient-hero: radial-gradient(ellipse at 50% 0%, rgba(36, 71, 255, 0.12) 0%, transparent 60%);
-  --text-primary: #ffffff;
-  --text-secondary: #d4d4cf;
-  --text-muted: #a3a3a0;
-  --text-main: #ffffff;
-  --text-accent: #6e86ff;
-  --border-subtle: rgba(255, 255, 255, 0.12);
-  --border-accent: rgba(36, 71, 255, 0.45);
-  --border-glow: rgba(36, 71, 255, 0.55);
   background: #0a0a0a !important;
   background-image: none !important;
   color: #fff;
@@ -622,29 +579,6 @@ body.sb-app .tk-btn:hover { background: var(--sb-blue-dark) !important; }
    glows, no gradient text. Page-scoped V2 rules (sb-editorial,
    sb-workspace, sb-dash, sb-results) keep their higher specificity. */
 body.sb-base {
-  --b-bg: #0a0a0a;
-  --b-surface: #0a0a0a;
-  --b-card: #111111;
-  --b-card-solid: #111111;
-  --b-border: #2a2a2a;
-  --b-text: #ffffff;
-  --b-muted: #a3a3a0;
-  --b-radius: 0px;
-  --b-radius-sm: 0px;
-  --b-a1: #2447ff;
-  --b-a2: #c8ff2e;
-  --b-a3: #2ee6a8;
-  --b-glow-1: transparent;
-  --b-glow-2: transparent;
-  --b-glow-3: transparent;
-  --b-grad: linear-gradient(92deg, #c8ff2e, #c8ff2e);
-  --b-btn-grad: linear-gradient(135deg, #2447ff, #2447ff);
-  --b-accent-soft: rgba(36, 71, 255, 0.12);
-  --b-accent-border: rgba(36, 71, 255, 0.45);
-  --b-danger: #ff6b6b;
-  --b-danger-border: rgba(255, 107, 107, 0.45);
-  --b-ok: #2ee6a8;
-  --b-warn: #f59e0b;
   background: #0a0a0a;
   color: #fff;
   font-family: var(--sb-body);
@@ -741,14 +675,7 @@ body.sb-editorial .sb-outline-word { -webkit-text-stroke-color: #c4c1b4; }
 .sb-research .b-brand { white-space: nowrap; }
 .sb-research .b-grad { background: none !important; -webkit-background-clip: initial !important; background-clip: initial !important; color: var(--sb-blue) !important; }
 .sb-research #btn-cta { background: var(--sb-blue) !important; color: #fff !important; border: 2px solid var(--sb-blue) !important; border-radius: 0 !important; box-shadow: none !important; padding: 10px 18px; font-weight: 600; white-space: nowrap; margin-left: 1rem; }
-body.sb-app {
-  --b-bg: #0a0a0a; --b-surface: #0a0a0a; --b-card: #111111; --b-card-solid: #111111;
-  --b-border: #2a2a2a; --b-text: #ffffff; --b-muted: #a3a3a0;
-  --b-radius: 0px; --b-radius-sm: 0px;
-  --b-a1: #2447ff; --b-a2: #c8ff2e; --b-a3: #2ee6a8;
-  --b-grad: linear-gradient(92deg, #c8ff2e, #c8ff2e);
-  --b-btn-grad: linear-gradient(135deg, #2447ff, #2447ff);
-}
+/* body.sb-app bento re-map (--b-*) moved to tokens.css. */
 body.sb-app .b-btn { border-radius: 0 !important; }
 body.sb-app .b-card { border-radius: 0 !important; }
 .sb-research .b-brand { flex: 0 0 auto; }
@@ -808,8 +735,7 @@ body.sb-base .b-dropdown-menu a { color: #f2f2ee !important; transition: color 0
 }
 
 /* 2) Full-width: containers span the page instead of a narrow centre column. */
-:root { --sb-max: 1600px; --sb-work-max: 1480px; }
-body.sb-base, body.sb-app { --b-maxw: 1600px; }
+/* Full-width values (--sb-max, --sb-work-max, --b-maxw) are set in tokens.css. */
 .sb-dsa-wrap, .sb-iv-wrap { max-width: 1480px; }
 body.sb-app .ap-wrap, body.sb-app .ch-wrap, body.sb-app .cr-wrap { max-width: 1120px; }
 body.sb-app .as-wrap { max-width: 1040px; }

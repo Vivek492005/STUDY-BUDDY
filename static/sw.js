@@ -5,7 +5,10 @@
  * see the offline_banner() macro in templates/partials/states.html).
  * Versioned cache name so deploys invalidate cleanly.
  */
-const CACHE = "studybuddy-static-v1";
+// v2 (Dec 2026): tokens.css changed meaning (it is now loaded on every page)
+// and v1 had cached the old file; bumping the name makes activate() delete
+// every v1 copy so clients refetch current CSS/JS once.
+const CACHE = "studybuddy-static-v2";
 const STATIC_ASSETS = [
   "/static/manifest.json",
   "/static/css/tokens.css",

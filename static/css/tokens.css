@@ -1,269 +1,203 @@
-/* STUDY-BUDDY design tokens (UX-01).
- * Single source of truth for color, spacing, type, radius, elevation.
- * Light is default; dark overrides via prefers-color-scheme. A JS toggle
- * can force a theme by setting [data-theme="dark"|"light"] on <html>.
- * New templates should use these variables instead of hard-coded colors.
- */
+/* ==========================================================================
+   tokens.css — STUDY-BUDDY design tokens: the one place colours, fonts and
+   widths are defined. Every page loads it first (base.html, and
+   portfolio_public.html), before bento.css and kinetic.css.
 
+   Layer 1  primitives   the raw palette, fonts and widths (--sb-*).
+   Layer 2  skin tokens  the variables the CSS actually reads:
+                         --b-*   bento components (all pages)
+                         --bg-* / --accent-* / --text-* / --border-*
+                                 resume_style.css components on body.sb-app
+                         Each one points at a Layer 1 primitive.
+
+   Moved here unchanged from bento.css and kinetic.css (Dec 2026): every
+   page renders exactly as before. To change the look, change values here,
+   not in component CSS. resume_style.css and research_style.css still
+   declare their own page-level :root variables; those are next.
+
+   The previous experimental token set (light/dark --sb-color-*, .sb-btn,
+   .sb-card) was never loaded by any page; it is kept as tokens-legacy.css
+   for templates/styleguide.html only.
+   ========================================================================== */
+
+/* ---------- Layer 1: primitives ---------- */
 :root {
-  /* ---- Color ---- */
-  --sb-color-bg: #f8fafc;
-  --sb-color-surface: #ffffff;
-  --sb-color-surface-2: #f1f5f9;
-  --sb-color-border: #e2e8f0;
-  --sb-color-border-strong: #cbd5e1;
-  --sb-color-text: #0f172a;
-  --sb-color-text-muted: #475569;
-  --sb-color-text-faint: #64748b;
+  /* editorial palette */
+  --sb-ink: #0a0a0a;          /* page background, text on light */
+  --sb-paper: #ffffff;        /* text on dark, light surfaces */
+  --sb-paper-2: #f2f1ea;      /* warm off-white (landing bands) */
+  --sb-line: #0a0a0a;
+  --sb-line-soft: #d8d6cc;
+  --sb-muted-dark: #6b6b66;   /* muted text on light */
+  --sb-muted-light: #a3a3a0;  /* muted text on dark */
+  --sb-blue: #2447ff;         /* primary */
+  --sb-blue-dark: #1a33c2;    /* primary hover */
+  --sb-lime: #c8ff2e;         /* highlight */
+  --sb-lime-ink: #0a0a0a;     /* text on lime */
 
-  --sb-color-primary: #2563eb;
-  --sb-color-primary-hover: #1d4ed8;
-  --sb-color-primary-ink: #ffffff;
-  --sb-color-primary-soft: #dbeafe;
+  /* dark app surfaces and states */
+  --sb-ink-2: #111111;        /* cards */
+  --sb-ink-3: #161616;        /* card hover */
+  --sb-ink-4: #1c1c1c;        /* raised surface */
+  --sb-line-dark: #2a2a2a;    /* borders on dark */
+  --sb-text-soft: #d4d4cf;    /* secondary text on dark */
+  --sb-blue-light: #6e86ff;   /* blue for text/links on dark */
+  --sb-mint: #2ee6a8;         /* success */
+  --sb-amber: #f59e0b;        /* warning */
+  --sb-coral: #ff6b6b;        /* danger */
 
-  --sb-color-success: #16a34a;
-  --sb-color-success-soft: #dcfce7;
-  --sb-color-warning: #d97706;
-  --sb-color-warning-soft: #fef3c7;
-  --sb-color-danger: #dc2626;
-  --sb-color-danger-soft: #fee2e2;
-  --sb-color-info: #0284c7;
-  --sb-color-info-soft: #e0f2fe;
+  /* type */
+  --sb-display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;
+  --sb-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sb-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Consolas, monospace;
 
-  --sb-color-focus: #2563eb;
-
-  /* ---- Spacing (4px base) ---- */
-  --sb-space-1: 0.25rem;
-  --sb-space-2: 0.5rem;
-  --sb-space-3: 0.75rem;
-  --sb-space-4: 1rem;
-  --sb-space-5: 1.25rem;
-  --sb-space-6: 1.5rem;
-  --sb-space-8: 2rem;
-  --sb-space-10: 2.5rem;
-  --sb-space-12: 3rem;
-  --sb-space-16: 4rem;
-
-  /* ---- Type ---- */
-  --sb-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans",
-    "Nirmala UI", "Mangal", sans-serif; /* Devanagari-safe stack */
-  --sb-font-mono: ui-monospace, "SF Mono", Consolas, "Roboto Mono", monospace;
-  --sb-text-xs: 0.75rem;
-  --sb-text-sm: 0.875rem;
-  --sb-text-base: 1rem;
-  --sb-text-lg: 1.125rem;
-  --sb-text-xl: 1.25rem;
-  --sb-text-2xl: 1.5rem;
-  --sb-text-3xl: 1.875rem;
-  --sb-line-height: 1.6;
-
-  /* ---- Radius ---- */
-  --sb-radius-sm: 0.375rem;
-  --sb-radius-md: 0.5rem;
-  --sb-radius-lg: 0.75rem;
-  --sb-radius-xl: 1rem;
-  --sb-radius-full: 9999px;
-
-  /* ---- Elevation ---- */
-  --sb-shadow-sm: 0 1px 2px rgb(15 23 42 / 0.06);
-  --sb-shadow-md: 0 4px 12px rgb(15 23 42 / 0.08);
-  --sb-shadow-lg: 0 12px 32px rgb(15 23 42 / 0.12);
-
-  /* ---- Motion ---- */
-  --sb-transition: 150ms ease;
+  /* layout (kinetic.css declared 1240/1080 and later overrode them with
+     these values, so these are what pages have actually used) */
+  --sb-max: 1600px;
+  --sb-work-max: 1480px;
 }
 
-/* Forced light theme (JS toggle). */
-[data-theme="light"] {
-  color-scheme: light;
+/* ---------- Layer 2a: legacy bento palettes ----------
+   Still in effect on <html>, and on pages whose <body> skin does not re-map
+   them (sb-editorial, sb-workspace, sb-iv, sb-dsa, sb-research, sb-results):
+   that is where the old indigo / teal / violet accents still show. Phase 3
+   (one theme) should retire these. */
+:root,
+[data-theme="hub"] {
+  --b-bg: #05060f;
+  --b-surface: #0a0c1a;
+  --b-card: rgba(255, 255, 255, 0.032);
+  --b-card-solid: #0b0e1f;
+  --b-border: rgba(255, 255, 255, 0.09);
+  --b-text: #f8fafc;
+  --b-muted: #94a3b8;
+  --b-radius: 22px;
+  --b-radius-sm: 14px;
+  --b-gap: 18px;
+  --b-maxw: 1200px;
+  /* accents */
+  --b-a1: #6366f1;
+  --b-a2: #ec4899;
+  --b-a3: #22d3ee;
+  --b-glow-1: #4338ca;
+  --b-glow-2: #0e7490;
+  --b-glow-3: #9d2463;
+  --b-grad: linear-gradient(92deg, #6366f1, #22d3ee 48%, #ec4899);
+  --b-btn-grad: linear-gradient(135deg, #6366f1, #8b5cf6 55%, #ec4899);
+  --b-accent-soft: rgba(99, 102, 241, 0.10);
+  --b-accent-border: rgba(99, 102, 241, 0.35);
+  --b-danger: #fda4af;
+  --b-danger-border: rgba(253, 164, 175, 0.4);
+  --b-ok: #34d399;
+  --b-warn: #fbbf24;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --sb-color-bg: #0b1220;
-    --sb-color-surface: #111a2e;
-    --sb-color-surface-2: #1a2540;
-    --sb-color-border: #26345a;
-    --sb-color-border-strong: #3b4f7f;
-    --sb-color-text: #e8eefb;
-    --sb-color-text-muted: #b3c2dd;
-    --sb-color-text-faint: #8ea1c4;
-
-    --sb-color-primary: #6ea8fe;
-    --sb-color-primary-hover: #8fbdff;
-    --sb-color-primary-ink: #0b1220;
-    --sb-color-primary-soft: #1c2d52;
-
-    --sb-color-success: #4ade80;
-    --sb-color-success-soft: #123c26;
-    --sb-color-warning: #fbbf24;
-    --sb-color-warning-soft: #4a3410;
-    --sb-color-danger: #f87171;
-    --sb-color-danger-soft: #4c1d1d;
-    --sb-color-info: #38bdf8;
-    --sb-color-info-soft: #12395b;
-
-    --sb-color-focus: #6ea8fe;
-
-    --sb-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.35);
-    --sb-shadow-md: 0 4px 12px rgb(0 0 0 / 0.4);
-    --sb-shadow-lg: 0 12px 32px rgb(0 0 0 / 0.5);
-  }
+[data-theme="resume"] {
+  --b-bg: #04121a;
+  --b-surface: #06202b;
+  --b-card-solid: #06222e;
+  --b-a1: #14b8a6;
+  --b-a2: #34d399;
+  --b-a3: #fbbf24;
+  --b-glow-1: #0f766e;
+  --b-glow-2: #065f46;
+  --b-glow-3: #92400e;
+  --b-grad: linear-gradient(92deg, #14b8a6, #34d399 48%, #fbbf24);
+  --b-btn-grad: linear-gradient(135deg, #0d9488, #34d399 60%, #a3e635);
+  --b-accent-soft: rgba(20, 184, 166, 0.10);
+  --b-accent-border: rgba(20, 184, 166, 0.38);
 }
 
-/* Forced dark theme (JS toggle). */
-[data-theme="dark"] {
-  color-scheme: dark;
-  --sb-color-bg: #0b1220;
-  --sb-color-surface: #111a2e;
-  --sb-color-surface-2: #1a2540;
-  --sb-color-border: #26345a;
-  --sb-color-border-strong: #3b4f7f;
-  --sb-color-text: #e8eefb;
-  --sb-color-text-muted: #b3c2dd;
-  --sb-color-text-faint: #8ea1c4;
-  --sb-color-primary: #6ea8fe;
-  --sb-color-primary-hover: #8fbdff;
-  --sb-color-primary-ink: #0b1220;
-  --sb-color-primary-soft: #1c2d52;
-  --sb-color-success: #4ade80;
-  --sb-color-success-soft: #123c26;
-  --sb-color-warning: #fbbf24;
-  --sb-color-warning-soft: #4a3410;
-  --sb-color-danger: #f87171;
-  --sb-color-danger-soft: #4c1d1d;
-  --sb-color-info: #38bdf8;
-  --sb-color-info-soft: #12395b;
-  --sb-color-focus: #6ea8fe;
-  --sb-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.35);
-  --sb-shadow-md: 0 4px 12px rgb(0 0 0 / 0.4);
-  --sb-shadow-lg: 0 12px 32px rgb(0 0 0 / 0.5);
+[data-theme="research"] {
+  --b-bg: #0d0716;
+  --b-surface: #150b26;
+  --b-card-solid: #170d2b;
+  --b-a1: #8b5cf6;
+  --b-a2: #a78bfa;
+  --b-a3: #22d3ee;
+  --b-glow-1: #5b21b6;
+  --b-glow-2: #7c3aed;
+  --b-glow-3: #0e7490;
+  --b-grad: linear-gradient(92deg, #8b5cf6, #a78bfa 48%, #22d3ee);
+  --b-btn-grad: linear-gradient(135deg, #7c3aed, #a78bfa 55%, #22d3ee);
+  --b-accent-soft: rgba(139, 92, 246, 0.12);
+  --b-accent-border: rgba(139, 92, 246, 0.38);
 }
 
-/* ---- Component classes (UX-01) ---- */
-
-.sb-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sb-space-2);
-  min-height: 44px; /* touch target (UX-04) */
-  padding: var(--sb-space-2) var(--sb-space-4);
-  border-radius: var(--sb-radius-md);
-  border: 1px solid transparent;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background var(--sb-transition), border-color var(--sb-transition);
-  text-decoration: none;
-}
-.sb-btn:focus-visible {
-  outline: 3px solid var(--sb-color-focus);
-  outline-offset: 2px;
-}
-.sb-btn--primary {
-  background: var(--sb-color-primary);
-  color: var(--sb-color-primary-ink);
-}
-.sb-btn--primary:hover {
-  background: var(--sb-color-primary-hover);
-}
-.sb-btn--secondary {
-  background: var(--sb-color-surface);
-  color: var(--sb-color-text);
-  border-color: var(--sb-color-border-strong);
-}
-.sb-btn--danger {
-  background: var(--sb-color-danger-soft);
-  color: var(--sb-color-danger);
-}
-.sb-btn[disabled] {
-  opacity: 0.55;
-  cursor: not-allowed;
+/* ---------- Layer 2b: base pages (body.sb-base) ---------- */
+body.sb-base {
+  --b-bg: var(--sb-ink);
+  --b-surface: var(--sb-ink);
+  --b-card: var(--sb-ink-2);
+  --b-card-solid: var(--sb-ink-2);
+  --b-border: var(--sb-line-dark);
+  --b-text: var(--sb-paper);
+  --b-muted: var(--sb-muted-light);
+  --b-radius: 0px;
+  --b-radius-sm: 0px;
+  --b-a1: var(--sb-blue);
+  --b-a2: var(--sb-lime);
+  --b-a3: var(--sb-mint);
+  --b-glow-1: transparent;
+  --b-glow-2: transparent;
+  --b-glow-3: transparent;
+  --b-grad: linear-gradient(92deg, var(--sb-lime), var(--sb-lime));
+  --b-btn-grad: linear-gradient(135deg, var(--sb-blue), var(--sb-blue));
+  --b-accent-soft: rgba(36, 71, 255, 0.12);
+  --b-accent-border: rgba(36, 71, 255, 0.45);
+  --b-danger: var(--sb-coral);
+  --b-danger-border: rgba(255, 107, 107, 0.45);
+  --b-ok: var(--sb-mint);
+  --b-warn: var(--sb-amber);
 }
 
-.sb-card {
-  background: var(--sb-color-surface);
-  border: 1px solid var(--sb-color-border);
-  border-radius: var(--sb-radius-lg);
-  box-shadow: var(--sb-shadow-sm);
-  padding: var(--sb-space-6);
+/* ---------- Layer 2c: app tool pages (body.sb-app) ----------
+   resume_style.css variables re-mapped to the palette, then the bento
+   variables. Note: sb-app does not set --b-glow-*, --b-accent-soft,
+   --b-accent-border, --b-danger*, --b-ok or --b-warn, so those still come
+   from the legacy [data-theme] palette above (teal on resume pages). */
+body.sb-app {
+  --bg-primary: var(--sb-ink);
+  --bg-secondary: var(--sb-ink-2);
+  --bg-tertiary: var(--sb-ink-4);
+  --bg-card: var(--sb-ink-2);
+  --bg-card-hover: var(--sb-ink-3);
+  --bg-glass: rgba(255, 255, 255, 0.04);
+  --bg-glass-hover: rgba(255, 255, 255, 0.07);
+  --accent-primary: var(--sb-blue-light);
+  --accent-secondary: var(--sb-lime);
+  --accent-tertiary: var(--sb-amber);
+  --accent-warning: var(--sb-amber);
+  --accent-danger: var(--sb-coral);
+  --accent-info: var(--sb-blue-light);
+  --gradient-primary: linear-gradient(135deg, var(--sb-blue) 0%, var(--sb-blue) 100%);
+  --gradient-secondary: linear-gradient(135deg, var(--sb-ink-4) 0%, var(--sb-ink-4) 100%);
+  --gradient-dark: linear-gradient(135deg, var(--sb-ink) 0%, var(--sb-ink-2) 100%);
+  --gradient-card: linear-gradient(145deg, rgba(36, 71, 255, 0.08), rgba(255, 255, 255, 0.02));
+  --gradient-hero: radial-gradient(ellipse at 50% 0%, rgba(36, 71, 255, 0.12) 0%, transparent 60%);
+  --text-primary: var(--sb-paper);
+  --text-secondary: var(--sb-text-soft);
+  --text-muted: var(--sb-muted-light);
+  --text-main: var(--sb-paper);
+  --text-accent: var(--sb-blue-light);
+  --border-subtle: rgba(255, 255, 255, 0.12);
+  --border-accent: rgba(36, 71, 255, 0.45);
+  --border-glow: rgba(36, 71, 255, 0.55);
 }
-.sb-card__title {
-  font-size: var(--sb-text-xl);
-  font-weight: 700;
-  margin: 0 0 var(--sb-space-2);
+body.sb-app {
+  --b-bg: var(--sb-ink);
+  --b-surface: var(--sb-ink);
+  --b-card: var(--sb-ink-2);
+  --b-card-solid: var(--sb-ink-2);
+  --b-border: var(--sb-line-dark);
+  --b-text: var(--sb-paper);
+  --b-muted: var(--sb-muted-light);
+  --b-radius: 0px;
+  --b-radius-sm: 0px;
+  --b-a1: var(--sb-blue);
+  --b-a2: var(--sb-lime);
+  --b-a3: var(--sb-mint);
+  --b-grad: linear-gradient(92deg, var(--sb-lime), var(--sb-lime));
+  --b-btn-grad: linear-gradient(135deg, var(--sb-blue), var(--sb-blue));
 }
-.sb-card__meta {
-  color: var(--sb-color-text-muted);
-  font-size: var(--sb-text-sm);
-}
-
-.sb-form label {
-  display: block;
-  font-weight: 600;
-  margin-bottom: var(--sb-space-1);
-}
-.sb-form input,
-.sb-form select,
-.sb-form textarea {
-  width: 100%;
-  min-height: 44px;
-  padding: var(--sb-space-2) var(--sb-space-3);
-  border: 1px solid var(--sb-color-border-strong);
-  border-radius: var(--sb-radius-md);
-  background: var(--sb-color-surface);
-  color: var(--sb-color-text);
-  font: inherit;
-}
-.sb-form input:focus-visible,
-.sb-form select:focus-visible,
-.sb-form textarea:focus-visible {
-  outline: 3px solid var(--sb-color-focus);
-  outline-offset: 2px;
-  border-color: var(--sb-color-primary);
-}
-.sb-form__hint {
-  font-size: var(--sb-text-sm);
-  color: var(--sb-color-text-muted);
-}
-.sb-form__error {
-  font-size: var(--sb-text-sm);
-  color: var(--sb-color-danger);
-  font-weight: 600;
-}
-
-/* Honest-label badges (UX-08). */
-.sb-badge {
-  display: inline-block;
-  font-size: var(--sb-text-xs);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  padding: 0.125rem var(--sb-space-2);
-  border-radius: var(--sb-radius-full);
-  border: 1px solid var(--sb-color-border-strong);
-  color: var(--sb-color-text-muted);
-}
-.sb-badge--rule {
-  background: var(--sb-color-surface-2);
-}
-.sb-badge--ai {
-  background: var(--sb-color-primary-soft);
-  color: var(--sb-color-primary);
-}
-.sb-badge--curated {
-  background: var(--sb-color-success-soft);
-  color: var(--sb-color-success);
-}
-.sb-badge--beta {
-  background: var(--sb-color-warning-soft);
-  color: var(--sb-color-warning);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  * {
-    transition: none !important;
-    animation: none !important;
-  }
-}
+body.sb-base, body.sb-app { --b-maxw: 1600px; }

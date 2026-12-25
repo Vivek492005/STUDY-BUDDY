@@ -27,6 +27,7 @@
     <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='img/favicon-16.png') }}">
     <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='img/apple-touch-icon.png') }}">
     {% block head_early %}{% endblock %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/bento.css') }}">
     {% block css_before_kinetic %}{% endblock %}
     <link rel="stylesheet" href="{{ url_for('static', filename='css/kinetic.css') }}">
