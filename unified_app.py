@@ -3194,7 +3194,10 @@ def register_security_headers(app):
         # counted via user_id session events, never double-counted).
         if current_user.is_authenticated:
             return None
-        if request.endpoint == "static":
+        # /sw.js is fetched by the browser itself right after the first
+        # page load (and on later update checks), so counting it would
+        # turn every single-page bounce into a "visitor".
+        if request.endpoint in ("static", "service_worker"):
             return None
         try:
             session_id = request.cookies.get(traction_mod.ANON_COOKIE_NAME)
@@ -4061,6 +4064,57 @@ def register_routes(app):
         if scores is not None:
             payload["benchmarks"] = scores
         return jsonify(payload)
+
+    # ---------- Static asset versioning + service worker (Dec 2026) ----------
+    # Every url_for('static', filename=...) gets ?v=<content hash>, so a
+    # changed file always gets a new URL. That is what lets the service
+    # worker serve /static/ cache-first without ever showing a stale file.
+    # The hash is of the file's bytes, not its mtime: deploys rewrite every
+    # file's mtime, and an unchanged file must keep its URL (and its cached
+    # copy). mtime is only the memo key, so a file is re-hashed when it is
+    # edited locally and otherwise hashed once per process.
+    _static_versions = {}
+
+    def _static_version(filename):
+        from werkzeug.security import safe_join
+        path = safe_join(app.static_folder, filename) if filename else None
+        if not path:
+            return None
+        try:
+            mtime = os.stat(path).st_mtime_ns
+        except OSError:
+            return None
+        memo = _static_versions.get(path)
+        if memo and memo[0] == mtime:
+            return memo[1]
+        try:
+            with open(path, "rb") as fh:
+                digest = hashlib.md5(fh.read(),
+                                     usedforsecurity=False).hexdigest()[:10]
+        except OSError:
+            return None
+        _static_versions[path] = (mtime, digest)
+        return digest
+
+    @app.url_defaults
+    def _version_static_urls(endpoint, values):
+        if endpoint == "static" and "v" not in values:
+            version = _static_version(values.get("filename"))
+            if version:
+                values["v"] = version
+
+    @app.route('/sw.js')
+    def service_worker():
+        # Served from the site root, not /static/sw.js: a service worker's
+        # scope is capped at its script's directory, so the old
+        # /static/sw.js registration could only ever control /static/ and
+        # never a page. no-cache: browsers must revalidate the script on
+        # every update check so a new worker ships with the next deploy.
+        from flask import send_from_directory
+        resp = send_from_directory(app.static_folder, "sw.js",
+                                   mimetype="text/javascript")
+        resp.headers["Cache-Control"] = "no-cache"
+        return resp
 
     # ---------- SEO: robots.txt + sitemap.xml (P1, Eval 4) ----------
     @app.route('/robots.txt')

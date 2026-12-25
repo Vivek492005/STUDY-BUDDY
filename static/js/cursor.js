@@ -11,7 +11,10 @@
   if (script && script.src) {
     var link = document.createElement('link');
     link.rel = 'stylesheet';
-    link.href = script.src.replace(/\/js\/cursor\.js(\?.*)?$/, '/css/cursor.css');
+    // data-css carries the versioned URL (?v=<hash>) from url_for; the
+    // fallback derives an unversioned one from this script's own URL.
+    link.href = script.getAttribute('data-css') ||
+      script.src.replace(/\/js\/cursor\.js(\?.*)?$/, '/css/cursor.css');
     document.head.appendChild(link);
   }
 

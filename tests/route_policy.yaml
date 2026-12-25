@@ -266,6 +266,7 @@
 "/study/api/exam/grade": auth
 "/study/api/documents/<int:doc_id>/dna": auth
 "/study/api/upload": auth
+"/sw.js": public
 "/terms": public
 "/tracker": auth
 "/tracker/<int:app_id>/delete": auth

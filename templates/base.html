@@ -98,12 +98,19 @@
     <script src="{{ url_for('static', filename='js/kinetic.js') }}" defer></script>{% endblock %}
     {% block scripts %}{% endblock %}
     {% include "_csp_beacon.html" %}
-    <script src="{{ url_for('static', filename='js/cursor.js') }}" defer></script>
-    <!-- UX-04 PWA: service worker registration -->
+    <script src="{{ url_for('static', filename='js/cursor.js') }}" data-css="{{ url_for('static', filename='css/cursor.css') }}" defer></script>
+    {#- UX-04 PWA: service worker registration. Served from /sw.js so its
+        scope is the whole site; the old /static/sw.js registration could
+        only control /static/ (never a page) and is removed here. #}
     <script nonce="{{ csp_nonce() }}">
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () =>
-        navigator.serviceWorker.register("{{ url_for('static', filename='sw.js') }}"));
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.getRegistrations().then((regs) => regs.forEach((reg) => {
+          if (new URL(reg.scope).pathname === '/static/') reg.unregister();
+        })).catch(() => {});
+        navigator.serviceWorker.register("{{ url_for('service_worker') }}", { scope: '/' })
+          .catch(() => {});
+      });
     }
     </script>
 </body>

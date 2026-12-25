@@ -10,7 +10,7 @@
     <!-- CSS Link -->
 {% endblock %}
 {% block css_before_kinetic %}
-    <link rel="stylesheet" href="/static/css/research_style.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/research_style.css') }}">
 {% endblock %}
 {% block head %}
     <!-- jsPDF for client-side PDF generation -->
@@ -278,7 +278,7 @@
 
     <!-- App Script -->
     <script nonce="{{ csp_nonce() }}">window.ACRA_AUTH = {{ 'true' if current_user.is_authenticated else 'false' }};</script>
-    <script src="/static/js/research_app.js"></script>
+    <script src="{{ url_for('static', filename='js/research_app.js') }}"></script>
     <script src="{{ url_for('static', filename='js/kinetic.js') }}"></script>
     <script src="{{ url_for('static', filename='js/bento.js') }}" defer></script>
 {% endblock %}
