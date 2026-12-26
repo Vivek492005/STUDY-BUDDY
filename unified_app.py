@@ -3813,14 +3813,17 @@ def _is_login_required_view(view_func):
     copies __module__/__name__ from the view but keeps the wrapper's own
     code object, so the __wrapped__ chain exposes it. (flask-limiter's
     wrappers live under flask_limiter/, so they never match.)
+
+    co_filename uses the OS separator: flask_login\\utils.py on Windows.
+    Normalise it first, or every gated page looks public there.
     """
     seen = set()
     func = view_func
     while func is not None and id(func) not in seen:
         seen.add(id(func))
         code = getattr(func, "__code__", None)
-        if code is not None and code.co_filename.endswith(
-                "flask_login/utils.py"):
+        if code is not None and code.co_filename.replace(
+                "\\", "/").endswith("flask_login/utils.py"):
             return True
         func = getattr(func, "__wrapped__", None)
     return False

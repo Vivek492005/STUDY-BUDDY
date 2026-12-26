@@ -111,6 +111,32 @@ def test_sitemap_urls_all_render_anonymous(client):
         assert r.status_code == 200, f"{path} -> {r.status_code}"
 
 
+def test_login_required_detector_handles_both_path_styles():
+    # co_filename uses the OS separator. The detector once matched only
+    # "flask_login/utils.py", so on Windows every gated page looked public
+    # and landed in the sitemap. Linux CI never saw it, so pin both styles
+    # here by rewriting the code object's filename.
+    from unified_app import _is_login_required_view
+
+    def view():
+        return "ok"
+
+    def with_file(path):
+        def wrapper():
+            return view()
+        wrapper.__code__ = wrapper.__code__.replace(co_filename=path)
+        wrapper.__wrapped__ = view
+        return wrapper
+
+    assert _is_login_required_view(with_file(
+        "/srv/venv/lib/python3.12/site-packages/flask_login/utils.py"))
+    assert _is_login_required_view(with_file(
+        r"C:\venv\Lib\site-packages\flask_login\utils.py"))
+    assert not _is_login_required_view(with_file(
+        r"C:\venv\Lib\site-packages\flask_limiter\extension.py"))
+    assert not _is_login_required_view(view)
+
+
 # ---------- Canonical, JSON-LD, OG, hero (Week 0 SEO) ----------
 
 def _canonical(body):
