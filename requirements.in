@@ -16,7 +16,7 @@ oauthlib==4.0.1
 # 1.45.1: pin 1.45.2 directly (transitive via google-api-core) so
 # pip-audit stays clean.
 opentelemetry-api==1.45.2
-pypdf==6.21.4
+pypdf==7.2.0
 python-docx==1.2.0
 gunicorn==26.2.0
 werkzeug==3.1.9
