@@ -65,6 +65,46 @@ def test_list_versions(app, authed_client):
     assert "resume_text" not in data["versions"][0]  # preview only
 
 
+def _same_timestamp(app, *ids):
+    """Give versions one created_at, as when two saves land in the same clock
+    tick. Order must then fall back to id, never to whatever the DB returns."""
+    from datetime import datetime
+    tick = datetime(2026, 1, 1, 12, 0, 0)
+    with app.app_context():
+        for vid in ids:
+            db.session.get(ResumeVersion, vid).created_at = tick
+        db.session.commit()
+
+
+def test_list_versions_same_timestamp_newest_first(app, authed_client):
+    ids = [_create(authed_client, name=n).get_json()["version"]["id"]
+           for n in ("v1", "v2", "v3")]
+    _same_timestamp(app, *ids)
+    names = [v["name"] for v in authed_client.get("/resume-versions").get_json()["versions"]]
+    assert names == ["v3", "v2", "v1"]
+
+
+def test_diff_same_timestamp_never_compares_with_newer(app, authed_client):
+    v1 = _create(authed_client, name="v1", text=LONG_TEXT).get_json()["version"]["id"]
+    v2 = _create(authed_client, name="v2", text=LONG_TEXT_V2).get_json()["version"]["id"]
+    _same_timestamp(app, v1, v2)
+    # v1 is the oldest, so there is nothing earlier to diff against.
+    assert authed_client.get(f"/resume-versions/{v1}/diff").status_code == 400
+    # v2's next-older version is v1: the new lines show up as additions.
+    data = authed_client.get(f"/resume-versions/{v2}/diff").get_json()
+    assert data["summary"]["added"] >= 1
+
+
+def test_delete_default_same_timestamp_promotes_newest(app, authed_client):
+    ids = [_create(authed_client, name=n).get_json()["version"]["id"]
+           for n in ("v1", "v2", "v3")]
+    _same_timestamp(app, *ids)
+    assert authed_client.post(f"/resume-versions/{ids[0]}/delete").status_code == 200
+    with app.app_context():
+        assert db.session.get(ResumeVersion, ids[2]).is_default is True
+        assert db.session.get(ResumeVersion, ids[1]).is_default is False
+
+
 def test_get_single_version(app, authed_client):
     vid = _create(authed_client).get_json()["version"]["id"]
     r = authed_client.get(f"/resume-versions/{vid}")

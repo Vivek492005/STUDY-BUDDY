@@ -5056,6 +5056,11 @@ def register_routes(app):
         })
 
     # ---------- RESUME VERSIONS (Wave 1 #3) ----------
+    def _version_newest_first():
+        """Newest first. Two saves in one clock tick share created_at, and SQL
+        leaves the order of ties undefined, so the id breaks them."""
+        return (ResumeVersion.created_at.desc(), ResumeVersion.id.desc())
+
     @app.route('/resume-versions', methods=['GET'])
     def list_resume_versions():
         """List the user's saved resume versions (newest first)."""
@@ -5063,7 +5068,7 @@ def register_routes(app):
             return jsonify({'error': 'Please log in to manage resume versions.'}), 401
         versions = (ResumeVersion.query
                     .filter_by(user_id=current_user.id)
-                    .order_by(ResumeVersion.created_at.desc()).all())
+                    .order_by(*_version_newest_first()).all())
         return jsonify({
             'success': True,
             'versions': [{
@@ -5180,7 +5185,7 @@ def register_routes(app):
             if was_default:
                 # Promote the newest remaining version to default.
                 nxt = (ResumeVersion.query.filter_by(user_id=current_user.id)
-                       .order_by(ResumeVersion.created_at.desc()).first())
+                       .order_by(*_version_newest_first()).first())
                 if nxt:
                     nxt.is_default = True
                     db.session.commit()
@@ -5209,9 +5214,10 @@ def register_routes(app):
         else:
             other = (ResumeVersion.query
                      .filter(ResumeVersion.user_id == current_user.id,
-                             ResumeVersion.id != version.id,
-                             ResumeVersion.created_at <= version.created_at)
-                     .order_by(ResumeVersion.created_at.desc()).first())
+                             db.or_(ResumeVersion.created_at < version.created_at,
+                                    db.and_(ResumeVersion.created_at == version.created_at,
+                                            ResumeVersion.id < version.id)))
+                     .order_by(*_version_newest_first()).first())
             if not other:
                 return jsonify({'error': 'No earlier version to compare against.'}), 400
         import difflib
