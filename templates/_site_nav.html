@@ -4,7 +4,7 @@
    nav only — routes stay live (reversible freeze). Research stays. #}
 {# Shared site navigation (Wave 4 nav redesign).
    Include in place of any hardcoded <header class="b-nav"> block.
-   Reads optional `nav_active`: 'hub' | 'resume' | 'practice' | 'learn' | 'research' | 'career'.
+   Reads optional `nav_active`: 'hub' | 'resume' | 'practice' | 'learn' | 'research' | 'career' | 'dashboard'.
    Set it before including: {% set nav_active = 'practice' %} #}
 {% set _nav = nav_active|default('') %}
 <header class="b-nav" id="navbar">

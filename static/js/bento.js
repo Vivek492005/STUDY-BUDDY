@@ -37,11 +37,13 @@
     }, { passive: true });
   }
 
-  /* 2. Scroll reveals: .b-reveal -> .in via IntersectionObserver.
-     Fallback (no IO or reduced motion): reveal immediately so content is
-     never stuck invisible. */
-  var revealEls = document.querySelectorAll('.b-reveal:not(.in)');
+  /* 2. Scroll reveals: .b-reveal is visible by default (audit A7). Only
+     sections that start below the fold get .sb-pending (hidden) and gain
+     .in as they scroll in. No IO or reduced motion: nothing is hidden.
+     Cards that page scripts add later stay visible too. */
   if ('IntersectionObserver' in window && !reduce) {
+    var fold = window.innerHeight || document.documentElement.clientHeight;
+    var pending = [];
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (en.isIntersecting) {
@@ -49,10 +51,37 @@
           io.unobserve(en.target);
         }
       });
-    }, { threshold: 0.12 });
-    revealEls.forEach(function (el) { io.observe(el); });
-  } else {
-    revealEls.forEach(function (el) { el.classList.add('in'); });
+    }, { threshold: 0 });
+    document.querySelectorAll('.b-reveal:not(.in)').forEach(function (el) {
+      if (el.getBoundingClientRect().top < fold) return;
+      el.classList.add('sb-pending');
+      pending.push(el);
+      io.observe(el);
+    });
+    /* A jump (End key, anchor link, scrollbar drag) can carry a section
+       from below the viewport to above it between two frames, so the
+       observer never sees it intersect and it would stay hidden. On
+       scroll, reveal anything on screen or already scrolled past.
+       Same logic as kinetic.js (.sb-reveal). */
+    if (pending.length) {
+      var sweepQueued = false;
+      var sweep = function () {
+        sweepQueued = false;
+        var h = window.innerHeight;
+        pending = pending.filter(function (el) {
+          if (el.classList.contains('in')) return false;
+          if (el.getBoundingClientRect().top >= h) return true;
+          el.classList.add('in');
+          io.unobserve(el);
+          return false;
+        });
+        if (!pending.length) window.removeEventListener('scroll', onRevealScroll);
+      };
+      var onRevealScroll = function () {
+        if (!sweepQueued) { sweepQueued = true; requestAnimationFrame(sweep); }
+      };
+      window.addEventListener('scroll', onRevealScroll, { passive: true });
+    }
   }
 
   /* 3. Animated stat counters: .b-stat-num[data-count].
@@ -159,21 +188,62 @@ window.logoFallback = function (img, name) {
   img.replaceWith(d);
 };
 
-/* Shared dropdown nav: mobile hamburger toggle, mobile dropdown accordion,
-   and Escape-to-close for keyboard users. Desktop hover/focus-within is
-   pure CSS. */
+/* Shared dropdown nav: full-screen mobile menu (<=1024px), accordion
+   dropdowns inside it, and Escape-to-close for keyboard users. Desktop
+   hover/focus-within is pure CSS. */
 (function () {
   var toggle = document.querySelector('.b-nav-toggle');
   var menu = document.getElementById('b-nav-menu');
-  if (toggle && menu) {
-    toggle.addEventListener('click', function () {
-      var open = menu.classList.toggle('b-open');
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  var header = toggle ? toggle.closest('.b-nav') : null;
+  /* Must match the CSS breakpoint where the hamburger appears (bento.css
+     and kinetic.css, 1024px). It used to say 900px, so from 901-1024px
+     the menu opened but its Practice/Learn/Research lists never did. */
+  var mobileMq = window.matchMedia('(max-width: 1024px)');
+  function isMobile() { return mobileMq.matches; }
+
+  function isOpen() { return !!menu && menu.classList.contains('b-open'); }
+  /* While the menu is open, everything outside the header is inert: no
+     clicks, no Tab stops, hidden from screen readers. Only elements this
+     script marked are restored, so other inert regions stay as they were. */
+  function setPageInert(on) {
+    Array.prototype.forEach.call(document.body.children, function (el) {
+      if (el === header || el.contains(header) || /^(SCRIPT|STYLE|LINK|TEMPLATE|NOSCRIPT)$/.test(el.tagName)) return;
+      if (on && !el.hasAttribute('inert')) {
+        el.setAttribute('inert', '');
+        el.setAttribute('data-sb-menu-inert', '');
+      } else if (!on && el.hasAttribute('data-sb-menu-inert')) {
+        el.removeAttribute('inert');
+        el.removeAttribute('data-sb-menu-inert');
+      }
     });
   }
-  function isMobile() {
-    return window.matchMedia('(max-width: 900px)').matches;
+  function setOpen(open, returnFocus) {
+    if (!toggle || !menu || open === isOpen()) return;
+    if (open && header) {
+      var bottom = Math.max(0, Math.round(header.getBoundingClientRect().bottom));
+      document.documentElement.style.setProperty('--sb-menu-top', bottom + 'px');
+    }
+    menu.classList.toggle('b-open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.documentElement.classList.toggle('sb-menu-open', open);
+    if (header) setPageInert(open);
+    if (!open && returnFocus) toggle.focus();
   }
+
+  if (toggle && menu) {
+    toggle.addEventListener('click', function () { setOpen(!isOpen(), false); });
+    document.addEventListener('keydown', function (e) {
+      if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+    });
+    /* Rotating a tablet past 1024px shows the desktop bar: drop the menu
+       so the page is not left scroll-locked and inert. */
+    var onBreakpoint = function (e) { if (!e.matches) setOpen(false, false); };
+    if (mobileMq.addEventListener) mobileMq.addEventListener('change', onBreakpoint);
+    else if (mobileMq.addListener) mobileMq.addListener(onBreakpoint);
+    /* Back/forward cache can restore a page with the menu still open. */
+    window.addEventListener('pageshow', function (e) { if (e.persisted) setOpen(false, false); });
+  }
+
   document.querySelectorAll('.b-dropdown').forEach(function (dd) {
     var btn = dd.querySelector('.b-dropbtn');
     if (!btn) return;
@@ -185,6 +255,9 @@ window.logoFallback = function (img, name) {
     });
     dd.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' || e.key === 'Esc') {
+        /* First Escape closes an open accordion; the next one closes the
+           whole mobile menu (the document listener above). */
+        if (dd.classList.contains('b-open')) e.stopPropagation();
         dd.classList.remove('b-open');
         btn.setAttribute('aria-expanded', 'false');
         if (document.activeElement && dd.contains(document.activeElement)) {

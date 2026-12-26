@@ -275,6 +275,9 @@ msgstr "करियर हेल्थ रिव्यू"
 msgid "Dashboard"
 msgstr "डैशबोर्ड"
 
+msgid "Profile"
+msgstr "प्रोफ़ाइल"
+
 msgid "Login"
 msgstr "लॉगिन"
 

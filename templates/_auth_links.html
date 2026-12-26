@@ -1,8 +1,13 @@
 {# Shared auth links snippet. Include inside a .b-nav-links list.
    Keeps the bento nav theme in every template. #}
+{#- One shell (Dec 2026): the name links to /profile because the top nav is
+    now the only navigation on signed-in pages (the old sidebar was the only
+    place Profile was linked from). nav_active == 'dashboard' marks the
+    Dashboard link, like the section buttons in _site_nav.html. #}
 {% if current_user.is_authenticated %}
-    <li><a href="{{ url_for('dashboard') }}">{{ _('Dashboard') }}</a></li>
-    <li><span class="b-nav-user" title="{{ current_user.email }}">{{ current_user.name }}</span></li>
+    {% set _on_dash = nav_active|default('') == 'dashboard' %}
+    <li><a href="{{ url_for('dashboard') }}"{% if _on_dash %} class="b-active" aria-current="page"{% endif %}>{{ _('Dashboard') }}</a></li>
+    <li><a href="{{ url_for('profile') }}" class="b-nav-user" title="{{ current_user.email }}" aria-label="{{ _('Profile') }}: {{ current_user.name }}">{{ current_user.name }}</a></li>
     <li><form method="POST" action="{{ url_for('auth.logout') }}" style="display:inline; margin:0;"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit" class="b-btn b-btn--ghost b-btn--sm" style="font-family:inherit;">{{ _('Logout') }}</button></form></li>
 {% else %}
     <li><a href="{{ url_for('auth.login') }}">{{ _('Login') }}</a></li>

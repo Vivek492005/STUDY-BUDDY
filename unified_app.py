@@ -1946,6 +1946,26 @@ def _utcnow_naive():
     return datetime.now(UTC).replace(tzinfo=None)
 
 
+def _analysis_preview(ats):
+    """Small summary of a finished resume analysis, for pages that show the
+    score next to the upload before opening the full report (/try).
+
+    Every number is copied from calculate_ats_score's own result; nothing
+    is estimated or rounded here. Returns None if the scorer gave nothing.
+    """
+    if not isinstance(ats, dict):
+        return None
+    breakdown = ats.get('breakdown') or {}
+    rows = []
+    for key in ('sections', 'skills', 'content', 'contact', 'experience', 'formatting'):
+        part = breakdown.get(key)
+        if isinstance(part, dict):
+            rows.append({'label': part.get('label') or key.title(),
+                         'score': part.get('score'), 'max': part.get('max')})
+    return {'score': ats.get('total_score'), 'max': ats.get('max_score'),
+            'grade_label': ats.get('grade_label'), 'breakdown': rows}
+
+
 def _purge_expired_anonymous():
     """Delete expired anonymous analyses (best-effort, never raises)."""
     try:
@@ -3194,7 +3214,10 @@ def register_security_headers(app):
         # counted via user_id session events, never double-counted).
         if current_user.is_authenticated:
             return None
-        if request.endpoint == "static":
+        # /sw.js is fetched by the browser itself right after the first
+        # page load (and on later update checks), so counting it would
+        # turn every single-page bounce into a "visitor".
+        if request.endpoint in ("static", "service_worker"):
             return None
         try:
             session_id = request.cookies.get(traction_mod.ANON_COOKIE_NAME)
@@ -3790,14 +3813,17 @@ def _is_login_required_view(view_func):
     copies __module__/__name__ from the view but keeps the wrapper's own
     code object, so the __wrapped__ chain exposes it. (flask-limiter's
     wrappers live under flask_limiter/, so they never match.)
+
+    co_filename uses the OS separator: flask_login\\utils.py on Windows.
+    Normalise it first, or every gated page looks public there.
     """
     seen = set()
     func = view_func
     while func is not None and id(func) not in seen:
         seen.add(id(func))
         code = getattr(func, "__code__", None)
-        if code is not None and code.co_filename.endswith(
-                "flask_login/utils.py"):
+        if code is not None and code.co_filename.replace(
+                "\\", "/").endswith("flask_login/utils.py"):
             return True
         func = getattr(func, "__wrapped__", None)
     return False
@@ -3905,7 +3931,8 @@ def register_routes(app):
     @app.route('/try')
     @limiter.limit("20 per hour")
     def try_demo():
-        """PROD-03: Zero-friction demo — no signup, no LLM, stores nothing."""
+        """PROD-03: Zero-friction demo: no signup, no LLM. The upload is deleted
+        after parsing; the report lives 24h as an AnonymousAnalysis row."""
         return render_template('try_demo.html')
 
     @app.route('/api/admin/funnel')
@@ -4061,6 +4088,57 @@ def register_routes(app):
         if scores is not None:
             payload["benchmarks"] = scores
         return jsonify(payload)
+
+    # ---------- Static asset versioning + service worker (Dec 2026) ----------
+    # Every url_for('static', filename=...) gets ?v=<content hash>, so a
+    # changed file always gets a new URL. That is what lets the service
+    # worker serve /static/ cache-first without ever showing a stale file.
+    # The hash is of the file's bytes, not its mtime: deploys rewrite every
+    # file's mtime, and an unchanged file must keep its URL (and its cached
+    # copy). mtime is only the memo key, so a file is re-hashed when it is
+    # edited locally and otherwise hashed once per process.
+    _static_versions = {}
+
+    def _static_version(filename):
+        from werkzeug.security import safe_join
+        path = safe_join(app.static_folder, filename) if filename else None
+        if not path:
+            return None
+        try:
+            mtime = os.stat(path).st_mtime_ns
+        except OSError:
+            return None
+        memo = _static_versions.get(path)
+        if memo and memo[0] == mtime:
+            return memo[1]
+        try:
+            with open(path, "rb") as fh:
+                digest = hashlib.md5(fh.read(),
+                                     usedforsecurity=False).hexdigest()[:10]
+        except OSError:
+            return None
+        _static_versions[path] = (mtime, digest)
+        return digest
+
+    @app.url_defaults
+    def _version_static_urls(endpoint, values):
+        if endpoint == "static" and "v" not in values:
+            version = _static_version(values.get("filename"))
+            if version:
+                values["v"] = version
+
+    @app.route('/sw.js')
+    def service_worker():
+        # Served from the site root, not /static/sw.js: a service worker's
+        # scope is capped at its script's directory, so the old
+        # /static/sw.js registration could only ever control /static/ and
+        # never a page. no-cache: browsers must revalidate the script on
+        # every update check so a new worker ships with the next deploy.
+        from flask import send_from_directory
+        resp = send_from_directory(app.static_folder, "sw.js",
+                                   mimetype="text/javascript")
+        resp.headers["Cache-Control"] = "no-cache"
+        return resp
 
     # ---------- SEO: robots.txt + sitemap.xml (P1, Eval 4) ----------
     @app.route('/robots.txt')
@@ -4750,7 +4828,8 @@ def register_routes(app):
                 # Wave 5 #27: a completed resume analysis earns XP (logged-in only).
                 _momentum_hook(current_user.id, 'resume_analyzed')
                 return jsonify({'success': True,
-                                'redirect': url_for('view_result', analysis_id=f'db-{row.id}')})
+                                'redirect': url_for('view_result', analysis_id=f'db-{row.id}'),
+                                'preview': _analysis_preview(ats_result)})
 
             analysis_id = uuid.uuid4().hex
             anon = AnonymousAnalysis(
@@ -4776,7 +4855,8 @@ def register_routes(app):
                 pass
             _purge_expired_anonymous()
             return jsonify({'success': True,
-                            'redirect': url_for('view_result', analysis_id=analysis_id)})
+                            'redirect': url_for('view_result', analysis_id=analysis_id),
+                            'preview': _analysis_preview(ats_result)})
 
         except Exception:
             log.exception("Resume analysis failed")
@@ -4979,6 +5059,11 @@ def register_routes(app):
         })
 
     # ---------- RESUME VERSIONS (Wave 1 #3) ----------
+    def _version_newest_first():
+        """Newest first. Two saves in one clock tick share created_at, and SQL
+        leaves the order of ties undefined, so the id breaks them."""
+        return (ResumeVersion.created_at.desc(), ResumeVersion.id.desc())
+
     @app.route('/resume-versions', methods=['GET'])
     def list_resume_versions():
         """List the user's saved resume versions (newest first)."""
@@ -4986,7 +5071,7 @@ def register_routes(app):
             return jsonify({'error': 'Please log in to manage resume versions.'}), 401
         versions = (ResumeVersion.query
                     .filter_by(user_id=current_user.id)
-                    .order_by(ResumeVersion.created_at.desc()).all())
+                    .order_by(*_version_newest_first()).all())
         return jsonify({
             'success': True,
             'versions': [{
@@ -5103,7 +5188,7 @@ def register_routes(app):
             if was_default:
                 # Promote the newest remaining version to default.
                 nxt = (ResumeVersion.query.filter_by(user_id=current_user.id)
-                       .order_by(ResumeVersion.created_at.desc()).first())
+                       .order_by(*_version_newest_first()).first())
                 if nxt:
                     nxt.is_default = True
                     db.session.commit()
@@ -5132,9 +5217,10 @@ def register_routes(app):
         else:
             other = (ResumeVersion.query
                      .filter(ResumeVersion.user_id == current_user.id,
-                             ResumeVersion.id != version.id,
-                             ResumeVersion.created_at <= version.created_at)
-                     .order_by(ResumeVersion.created_at.desc()).first())
+                             db.or_(ResumeVersion.created_at < version.created_at,
+                                    db.and_(ResumeVersion.created_at == version.created_at,
+                                            ResumeVersion.id < version.id)))
+                     .order_by(*_version_newest_first()).first())
             if not other:
                 return jsonify({'error': 'No earlier version to compare against.'}), 400
         import difflib
@@ -7072,7 +7158,11 @@ border-bottom:1px solid #ccc;padding-bottom:4px}}a{{color:#2447ff}}
                                topics=get_available_topics(),
                                company_stats=hub["stats"],
                                hub_stats=hub,
-                               coding_stats=get_company_coding_stats())
+                               coding_stats=get_company_coding_stats(),
+                               # Live bank sizes for the hub index (same
+                               # module-cached loaders the landing uses).
+                               num_dsa=len(a2z_problems()),
+                               num_aptitude=len(aptitude_all()))
 
     # ---------- RESEARCH ASSISTANT ----------
     # Monolith split Phase 6 (2026-11-08): /research/* + /api/study/* +

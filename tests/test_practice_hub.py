@@ -85,3 +85,19 @@ def test_api_companies_interview_matches_hub(client):
     resp = client.get("/api/companies")
     assert resp.status_code == 200
     assert resp.get_json()["interview"] == interview_hub_data()["companies"]
+
+
+def test_practice_hub_index_links_every_tool_with_live_counts(client):
+    """The hub header lists every practice tool, numbered to match the
+    kickers on the tool pages, with bank sizes read live (never typed)."""
+    from studybuddy.dsa_practice import a2z_problems
+    from studybuddy.aptitude_test import all_questions as aptitude_all
+
+    html = client.get("/practice").get_data(as_text=True)
+    head = html.split('class="sb-hub-head"')[1].split('id="practice-bank"')[0]
+    for href in ("/dsa", "/interview", "/aptitude", "/star", "#practice-bank"):
+        assert f'href="{href}"' in head, f"hub index missing {href}"
+    assert f"{len(a2z_problems())} problems" in head
+    assert f"{len(aptitude_all())} questions" in head
+    # One h1 for the page: the wordmark, with "hub" kept for screen readers.
+    assert html.count("<h1") == 1

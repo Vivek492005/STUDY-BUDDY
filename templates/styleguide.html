@@ -9,7 +9,9 @@
               abort(404)
           return render_template("styleguide.html")
 
-  This page is the adoption reference for static/css/tokens.css.
+  This page documents the experimental token set in static/css/tokens-legacy.css,
+  which no live page loads. The tokens pages actually use are in
+  static/css/tokens.css (loaded by base.html).
 #}
 <!doctype html>
 <html lang="{{ current_locale }}" data-theme="auto">
@@ -17,7 +19,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Style Guide (dev) | STUDY-BUDDY</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens-legacy.css') }}" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/kinetic.css') }}" />
   <style>
     body { background: var(--sb-color-bg); color: var(--sb-color-text);
@@ -51,7 +53,7 @@
     </div>
 
     <h1>STUDY-BUDDY Style Guide</h1>
-    <p>Tokens live in <code>static/css/tokens.css</code>. Dark mode follows
+    <p>Legacy tokens: <code>static/css/tokens-legacy.css</code> (live pages use <code>tokens.css</code>). Dark mode follows
     <code>prefers-color-scheme</code>; a <code>data-theme</code> attribute on
     <code>&lt;html&gt;</code> forces light/dark. Font stack includes Devanagari-safe
     fallbacks (Nirmala UI, Mangal) per UX-05.</p>

@@ -24,30 +24,17 @@
 @font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/ibm-plex-mono-500.woff2") format("woff2"); }
 @font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/ibm-plex-mono-600.woff2") format("woff2"); }
 
-:root {
-  --sb-ink: #0a0a0a;
-  --sb-paper: #ffffff;
-  --sb-paper-2: #f2f1ea;
-  --sb-line: #0a0a0a;
-  --sb-line-soft: #d8d6cc;
-  --sb-muted-dark: #6b6b66;
-  --sb-muted-light: #a3a3a0;
-  --sb-blue: #2447ff;
-  --sb-blue-dark: #1a33c2;
-  --sb-lime: #c8ff2e;
-  --sb-lime-ink: #0a0a0a;
-  --sb-display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;
-  --sb-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --sb-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Consolas, monospace;
-  --sb-max: 1240px;
-  --sb-work-max: 1080px;
-}
+/* Palette, fonts and widths (--sb-*) live in tokens.css, loaded before this file. */
 
 /* ---------- shared navigation (keeps bento.js hooks: .b-nav-toggle,
    #b-nav-menu, .b-dropdown / .b-dropbtn) ---------- */
 .b-nav {
   background: #0a0a0a !important;
   border-bottom: 2px solid #0a0a0a;
+  /* Both spellings: a backdrop filter makes the header the containing
+     block of position:fixed children, which would trap the mobile menu
+     inside the 64px bar (bento.css sets the -webkit- one too). */
+  -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
 [data-theme="resume"] .b-nav,
@@ -130,6 +117,167 @@ body.sb-editorial .b-brand .sb-brand-accent { color: var(--sb-blue); }
   .b-brand img { width: 30px; height: 30px; }
 }
 
+/* ---------- full-screen mobile menu (Dec 2026) ----------
+   <=1024px the hamburger opens #b-nav-menu as a full-height panel under
+   the bar: big Barlow section names numbered 01-06, the Practice / Learn /
+   Research / Career lists as accordions, account links at the bottom.
+   It wipes down with clip-path and stays display:block, so it can animate;
+   visibility:hidden keeps the closed menu out of tab order and the a11y
+   tree. bento.js sets --sb-menu-top, locks scroll and makes the rest of
+   the page inert while it is open. Numbering assumes the six section
+   items come first in _site_nav.html, before _auth_links.html. */
+@media (max-width: 1024px) {
+  /* Hamburger at the right edge, where a thumb reaches it. Only the visual
+     order changes: in the DOM it still comes right before the menu it
+     opens, so Tab goes from the button straight into the menu. */
+  .b-lang-switch { margin-left: auto; }
+  .b-nav-toggle {
+    order: 10; margin-left: 14px; flex-shrink: 0;
+    border-radius: 0; border-color: #555; width: 44px; height: 44px; padding: 0;
+  }
+  .b-nav-toggle span {
+    background: #fff;
+    transition: transform var(--sb-dur-2) var(--sb-ease-out), opacity var(--sb-dur-1) linear;
+  }
+  .b-nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .b-nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .b-nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  #b-nav-menu {
+    display: block; position: fixed; z-index: 90;
+    top: var(--sb-menu-top, 66px); left: 0; right: 0; bottom: 0;
+    padding: 6px 22px 40px; border: 0;
+    overflow-y: auto; overscroll-behavior: contain;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+    visibility: hidden;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path var(--sb-dur-2) var(--sb-ease-in),
+                visibility 0s linear var(--sb-dur-2);
+  }
+  #b-nav-menu.b-open {
+    visibility: visible;
+    clip-path: inset(0);
+    transition: clip-path calc(var(--sb-dur-2) * 1.5) var(--sb-ease-out), visibility 0s;
+  }
+  html.sb-menu-open { overflow: hidden; }
+
+  #b-nav-menu .b-nav-links { counter-reset: sb-menu; gap: 0; }
+  /* Items rise in one after another as the panel opens. */
+  #b-nav-menu .b-nav-links > li {
+    opacity: 0; transform: translateY(14px);
+    transition: opacity var(--sb-dur-1) linear, transform var(--sb-dur-1) linear;
+  }
+  #b-nav-menu.b-open .b-nav-links > li {
+    opacity: 1; transform: none;
+    transition: opacity var(--sb-dur-2) linear calc(var(--sb-i, 0) * 35ms + 60ms),
+                transform var(--sb-dur-3) var(--sb-ease-out) calc(var(--sb-i, 0) * 35ms + 60ms);
+  }
+  #b-nav-menu .b-nav-links > li:nth-child(2) { --sb-i: 1; }
+  #b-nav-menu .b-nav-links > li:nth-child(3) { --sb-i: 2; }
+  #b-nav-menu .b-nav-links > li:nth-child(4) { --sb-i: 3; }
+  #b-nav-menu .b-nav-links > li:nth-child(5) { --sb-i: 4; }
+  #b-nav-menu .b-nav-links > li:nth-child(6) { --sb-i: 5; }
+  #b-nav-menu .b-nav-links > li:nth-child(n+7) { --sb-i: 6; }
+
+  /* Section rows: 01 HUB ... 06 CAREER. The second selector matches
+     bento.css's open-state display:block rule so this one wins. */
+  #b-nav-menu .b-nav-links a:not(.b-btn),
+  #b-nav-menu.b-open .b-nav-links a:not(.b-btn) { display: flex; }
+  #b-nav-menu .b-nav-links > li:nth-child(-n+6) > a,
+  #b-nav-menu .b-nav-links > li:nth-child(-n+6) > .b-dropbtn {
+    display: flex; align-items: baseline; gap: 14px; width: 100%;
+    padding: 14px 0; border-bottom: 1px solid var(--sb-line-dark);
+    font-family: var(--sb-display); font-size: clamp(1.9rem, 8vw, 2.6rem);
+    font-weight: 700; line-height: 1; letter-spacing: 0.01em;
+    text-transform: uppercase; color: #fff; text-align: left;
+  }
+  #b-nav-menu .b-nav-links > li:nth-child(-n+6) > a::before,
+  #b-nav-menu .b-nav-links > li:nth-child(-n+6) > .b-dropbtn::before {
+    counter-increment: sb-menu;
+    content: counter(sb-menu, decimal-leading-zero);
+    font-family: var(--sb-mono); font-size: 0.75rem; font-weight: 500;
+    letter-spacing: 0.08em; color: var(--sb-muted-light); min-width: 22px;
+  }
+  #b-nav-menu .b-dropbtn svg {
+    width: 18px; height: 18px; margin-left: auto; align-self: center;
+    transition: transform var(--sb-dur-2) var(--sb-ease-out);
+  }
+  #b-nav-menu .b-dropdown:hover .b-dropbtn svg,
+  #b-nav-menu .b-dropdown:focus-within .b-dropbtn svg { transform: none; }
+  #b-nav-menu .b-dropdown.b-open .b-dropbtn svg { transform: rotate(180deg); }
+  /* Current section: the number turns into a lime tag. (The desktop lime
+     underline would also run under the number, which sits inside the link.) */
+  #b-nav-menu .b-nav-links > li:nth-child(-n+6) > a,
+  #b-nav-menu .b-nav-links > li:nth-child(-n+6) > .b-dropbtn { text-decoration: none; }
+  #b-nav-menu .b-nav-links > li:nth-child(-n+6) > a.b-active::before,
+  #b-nav-menu .b-nav-links > li:nth-child(-n+6) > .b-dropbtn.b-active::before {
+    background: var(--sb-lime); color: var(--sb-lime-ink); padding: 3px 5px; margin-left: -5px;
+  }
+
+  /* Accordion lists, indented to line up with the section names. */
+  #b-nav-menu .b-dropdown-menu {
+    background: transparent; border: 0; padding: 4px 0 12px 36px; margin: 0;
+  }
+  #b-nav-menu .b-dropdown-menu a {
+    padding: 10px 0; font-size: 1.02rem; color: var(--sb-text-soft); background: none;
+  }
+  #b-nav-menu .b-dropdown-menu a:hover,
+  #b-nav-menu .b-dropdown-menu a:focus-visible { color: #fff; background: none; }
+
+  /* Account row: Dashboard / name / Logout, or Login / Sign Up. */
+  #b-nav-menu .b-nav-links > li:nth-child(7) { margin-top: 22px; }
+  #b-nav-menu .b-nav-links > li:nth-child(n+7) > a:not(.b-btn) {
+    padding: 12px 0; font-size: 0.85rem; color: #e8e8e4;
+  }
+  #b-nav-menu .b-nav-links > li:nth-child(n+7) .b-btn {
+    display: flex; justify-content: center; width: 100%;
+    margin-top: 10px; padding: 14px 18px; font-size: 0.9rem;
+  }
+  #b-nav-menu .b-nav-links > li:nth-child(n+7) form { display: block !important; }
+
+  /* Landing (cream nav): same menu in ink on paper. */
+  body.sb-editorial .b-nav-toggle { border-color: var(--sb-ink); }
+  body.sb-editorial .b-nav-toggle span { background: var(--sb-ink); }
+  body.sb-editorial #b-nav-menu .b-nav-links > li:nth-child(-n+6) > a,
+  body.sb-editorial #b-nav-menu .b-nav-links > li:nth-child(-n+6) > .b-dropbtn {
+    color: var(--sb-ink); border-bottom-color: var(--sb-line-soft);
+  }
+  body.sb-editorial #b-nav-menu .b-nav-links > li:nth-child(-n+6) > a::before,
+  body.sb-editorial #b-nav-menu .b-nav-links > li:nth-child(-n+6) > .b-dropbtn::before {
+    color: var(--sb-muted-dark);
+  }
+  body.sb-editorial #b-nav-menu .b-dropdown-menu a { color: #3a3a35; }
+  body.sb-editorial #b-nav-menu .b-dropdown-menu a:hover,
+  body.sb-editorial #b-nav-menu .b-dropdown-menu a:focus-visible { color: var(--sb-ink); }
+  body.sb-editorial #b-nav-menu .b-nav-links > li:nth-child(n+7) > a:not(.b-btn) { color: var(--sb-ink); }
+}
+/* Narrow phones (360-414px): brand + EN|हिंदी + AI consent + hamburger
+   needed ~344px of a 316-331px bar and the brand ran into the language
+   switch. Tighten each piece a little instead of hiding any of them. */
+@media (max-width: 420px) {
+  .b-brand { font-size: 1rem; gap: 8px; margin-right: 8px; }
+  .b-brand img { width: 26px; height: 26px; }
+  .b-lang-switch { font-size: 0.8rem; }
+  .b-nav-in .b-consent-nudge { margin-left: 8px; font-size: 0.66rem; letter-spacing: 0.04em; }
+  .b-nav-toggle { width: 40px; height: 40px; margin-left: 10px; }
+}
+
+/* ---------- page transitions (Dec 2026) ----------
+   Cross-document View Transitions: moving between pages, the nav holds
+   still while the page content fades up. Browsers without support, and
+   anyone with reduced motion, just navigate as before. Both pages must
+   opt in, which they do because every page loads this file. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+.b-nav { view-transition-name: sb-nav; }
+::view-transition-old(sb-nav),
+::view-transition-new(sb-nav) { animation-duration: var(--sb-dur-1); }
+::view-transition-old(root) { animation: sb-page-out var(--sb-dur-1) var(--sb-ease-in) both; }
+::view-transition-new(root) { animation: sb-page-in var(--sb-dur-2) var(--sb-ease-out) both; }
+@keyframes sb-page-out { to { opacity: 0; } }
+@keyframes sb-page-in { from { opacity: 0; transform: translateY(12px); } }
+
 /* SEC-09 consent nudge: single-line nav item, never wraps into the lang switch. */
 .b-consent-nudge {
   white-space: nowrap;
@@ -161,19 +309,27 @@ body.sb-editorial .b-brand .sb-brand-accent { color: var(--sb-blue); }
 }
 
 /* ---------- kinetic motion primitives (transform / opacity only) ---------- */
-/* Masked headline reveal: lines emerge through clipping, not opacity fades. */
+/* Masked headline reveal: lines emerge through clipping, not opacity fades.
+   Visible by default (Dec 2026, audit A7): this is a CSS animation that
+   runs at first paint and always ends on the readable state, so the hero
+   headline can never be left hidden by a slow or failed script. */
 .sb-mask { overflow: hidden; display: block; }
 .sb-mask > span {
   display: block;
-  transform: translateY(112%);
-  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: var(--sb-delay, 0ms);
+  animation: sb-mask-up 0.85s var(--sb-ease-out) var(--sb-delay, 0ms) both;
 }
-.sb-mask.in > span, .no-js .sb-mask > span { transform: translateY(0); }
-/* Scroll reveal for sections: small rise, no layout thrash. */
-.sb-reveal { opacity: 0; transform: translateY(18px);
-  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
-.sb-reveal.in, .no-js .sb-reveal { opacity: 1; transform: none; }
+@keyframes sb-mask-up { from { transform: translateY(112%); } }
+/* cursor.js swaps in a hover replay animation; once that ends it marks the
+   line .sb-played so putting sb-mask-up back does not restart the rise. */
+.sb-mask > span.sb-played { animation: none; }
+/* Scroll reveal for sections: small rise, no layout thrash. Hidden only
+   while .sb-pending, which kinetic.js adds to sections that start below
+   the fold; anything on screen at load is never hidden. */
+.sb-reveal {
+  transition: opacity var(--sb-dur-3) var(--sb-ease-out),
+              transform var(--sb-dur-3) var(--sb-ease-out);
+}
+.sb-reveal.sb-pending:not(.in) { opacity: 0; transform: translateY(16px); }
 /* Interactive typography: a heading word changes emphasis on hover/focus. */
 .sb-emphasis { transition: color 0.2s ease, background-color 0.2s ease; }
 a:hover .sb-emphasis, a:focus-visible .sb-emphasis,
@@ -185,7 +341,7 @@ a:hover .sb-emphasis, a:focus-visible .sb-emphasis,
 }
 @keyframes sb-ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) {
-  .sb-mask > span, .sb-reveal { transition: none !important; transform: none !important; opacity: 1 !important; }
+  .sb-mask > span, .sb-reveal { animation: none !important; transition: none !important; transform: none !important; opacity: 1 !important; }
   .sb-ticker-track { animation: none !important; }
   *, *::before, *::after { scroll-behavior: auto !important; }
 }
@@ -361,9 +517,6 @@ body.sb-workspace { background: var(--sb-paper-2); color: var(--sb-ink); font-fa
   font-family: var(--sb-mono); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
   color: var(--sb-blue); display: block; margin-bottom: 12px; font-weight: 600;
 }
-.sb-work .loading-overlay { background: rgba(255,255,255,0.95) !important; color: var(--sb-ink) !important; }
-.sb-work .loading-spinner { border-color: var(--sb-line-soft) !important; border-top-color: var(--sb-blue) !important; }
-.sb-work .loading-text { color: var(--sb-ink) !important; }
 @media (max-width: 900px) {
   .sb-work .jd-card, .sb-work .upload-card { padding: 22px !important; }
   .sb-work-intro .b-wrap { padding-top: 36px; padding-bottom: 32px; }
@@ -542,32 +695,6 @@ body:has(.sb-dash) { background: #0a0a0a !important; }
    variables are re-mapped to the kinetic palette at body scope; display
    headings, buttons and form atoms follow the same rules as Modes A–C. */
 body.sb-app {
-  --bg-primary: #0a0a0a;
-  --bg-secondary: #111111;
-  --bg-tertiary: #1c1c1c;
-  --bg-card: #111111;
-  --bg-card-hover: #161616;
-  --bg-glass: rgba(255, 255, 255, 0.04);
-  --bg-glass-hover: rgba(255, 255, 255, 0.07);
-  --accent-primary: #6e86ff;
-  --accent-secondary: #c8ff2e;
-  --accent-tertiary: #f59e0b;
-  --accent-warning: #f59e0b;
-  --accent-danger: #ff6b6b;
-  --accent-info: #6e86ff;
-  --gradient-primary: linear-gradient(135deg, #2447ff 0%, #2447ff 100%);
-  --gradient-secondary: linear-gradient(135deg, #1c1c1c 0%, #1c1c1c 100%);
-  --gradient-dark: linear-gradient(135deg, #0a0a0a 0%, #111111 100%);
-  --gradient-card: linear-gradient(145deg, rgba(36, 71, 255, 0.08), rgba(255, 255, 255, 0.02));
-  --gradient-hero: radial-gradient(ellipse at 50% 0%, rgba(36, 71, 255, 0.12) 0%, transparent 60%);
-  --text-primary: #ffffff;
-  --text-secondary: #d4d4cf;
-  --text-muted: #a3a3a0;
-  --text-main: #ffffff;
-  --text-accent: #6e86ff;
-  --border-subtle: rgba(255, 255, 255, 0.12);
-  --border-accent: rgba(36, 71, 255, 0.45);
-  --border-glow: rgba(36, 71, 255, 0.55);
   background: #0a0a0a !important;
   background-image: none !important;
   color: #fff;
@@ -622,29 +749,6 @@ body.sb-app .tk-btn:hover { background: var(--sb-blue-dark) !important; }
    glows, no gradient text. Page-scoped V2 rules (sb-editorial,
    sb-workspace, sb-dash, sb-results) keep their higher specificity. */
 body.sb-base {
-  --b-bg: #0a0a0a;
-  --b-surface: #0a0a0a;
-  --b-card: #111111;
-  --b-card-solid: #111111;
-  --b-border: #2a2a2a;
-  --b-text: #ffffff;
-  --b-muted: #a3a3a0;
-  --b-radius: 0px;
-  --b-radius-sm: 0px;
-  --b-a1: #2447ff;
-  --b-a2: #c8ff2e;
-  --b-a3: #2ee6a8;
-  --b-glow-1: transparent;
-  --b-glow-2: transparent;
-  --b-glow-3: transparent;
-  --b-grad: linear-gradient(92deg, #c8ff2e, #c8ff2e);
-  --b-btn-grad: linear-gradient(135deg, #2447ff, #2447ff);
-  --b-accent-soft: rgba(36, 71, 255, 0.12);
-  --b-accent-border: rgba(36, 71, 255, 0.45);
-  --b-danger: #ff6b6b;
-  --b-danger-border: rgba(255, 107, 107, 0.45);
-  --b-ok: #2ee6a8;
-  --b-warn: #f59e0b;
   background: #0a0a0a;
   color: #fff;
   font-family: var(--sb-body);
@@ -741,18 +845,10 @@ body.sb-editorial .sb-outline-word { -webkit-text-stroke-color: #c4c1b4; }
 .sb-research .b-brand { white-space: nowrap; }
 .sb-research .b-grad { background: none !important; -webkit-background-clip: initial !important; background-clip: initial !important; color: var(--sb-blue) !important; }
 .sb-research #btn-cta { background: var(--sb-blue) !important; color: #fff !important; border: 2px solid var(--sb-blue) !important; border-radius: 0 !important; box-shadow: none !important; padding: 10px 18px; font-weight: 600; white-space: nowrap; margin-left: 1rem; }
-body.sb-app {
-  --b-bg: #0a0a0a; --b-surface: #0a0a0a; --b-card: #111111; --b-card-solid: #111111;
-  --b-border: #2a2a2a; --b-text: #ffffff; --b-muted: #a3a3a0;
-  --b-radius: 0px; --b-radius-sm: 0px;
-  --b-a1: #2447ff; --b-a2: #c8ff2e; --b-a3: #2ee6a8;
-  --b-grad: linear-gradient(92deg, #c8ff2e, #c8ff2e);
-  --b-btn-grad: linear-gradient(135deg, #2447ff, #2447ff);
-}
+/* body.sb-app bento re-map (--b-*) moved to tokens.css. */
 body.sb-app .b-btn { border-radius: 0 !important; }
 body.sb-app .b-card { border-radius: 0 !important; }
 .sb-research .b-brand { flex: 0 0 auto; }
-.sb-research .b-nav-in { flex-wrap: wrap; }
 
 /* Board 1 fidelity: tilted display block, photo hero panel with the big
    brush stroke, floating resume card, trusted-by strip (real counts). */
@@ -808,8 +904,7 @@ body.sb-base .b-dropdown-menu a { color: #f2f2ee !important; transition: color 0
 }
 
 /* 2) Full-width: containers span the page instead of a narrow centre column. */
-:root { --sb-max: 1600px; --sb-work-max: 1480px; }
-body.sb-base, body.sb-app { --b-maxw: 1600px; }
+/* Full-width values (--sb-max, --sb-work-max, --b-maxw) are set in tokens.css. */
 .sb-dsa-wrap, .sb-iv-wrap { max-width: 1480px; }
 body.sb-app .ap-wrap, body.sb-app .ch-wrap, body.sb-app .cr-wrap { max-width: 1120px; }
 body.sb-app .as-wrap { max-width: 1040px; }
@@ -821,60 +916,34 @@ body.sb-app .pb-wrap { max-width: 1560px; }
 body.sb-app .tk-wrap { max-width: 1560px; }
 .sb-hero-visual .sb-note--b { text-shadow: 0 1px 10px rgba(10, 10, 10, 0.45); }
 
-/* 3) App shell (boards 2/4/5/6): fixed left sidebar + topbar. When a page
-   includes _app_sidebar.html, the top site nav steps aside. */
-.sb-side {
-  position: fixed; left: 0; top: 0; bottom: 0; width: 240px; z-index: 70;
-  background: #0a0a0a; border-right: 1px solid #23232b;
-  display: flex; flex-direction: column; padding: 22px 16px;
-}
-.sb-side-brand {
-  display: flex; align-items: center; gap: 10px; text-decoration: none;
-  font-family: var(--sb-display); font-weight: 700; font-size: 1.28rem;
-  letter-spacing: 0.02em; color: #fff; padding: 2px 8px;
-}
-.sb-side-brand img { border-radius: 7px; }
-.sb-side-nav { display: flex; flex-direction: column; gap: 4px; margin-top: 30px; }
-.sb-side-nav a, .sb-side-foot a {
-  display: flex; align-items: center; gap: 12px; padding: 11px 12px;
-  color: #b9b9b4; text-decoration: none; font-weight: 550; font-size: 0.97rem;
-  border-radius: 10px; transition: background 0.15s ease, color 0.15s ease;
-}
-.sb-side-nav a svg, .sb-side-foot a svg {
-  width: 19px; height: 19px; flex: 0 0 auto; fill: none; stroke: currentColor;
-  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
-}
-.sb-side-nav a:hover, .sb-side-foot a:hover { color: #fff; background: #15151c; }
-.sb-side-nav a.active { background: var(--sb-blue); color: #fff; }
-.sb-side-foot { margin-top: auto; display: flex; flex-direction: column; gap: 4px; border-top: 1px solid #23232b; padding-top: 14px; }
-.sb-topbar {
+/* 3) One shell (Dec 2026): every page uses the shared top nav. The old
+   app shell (fixed left sidebar + topbar from _app_sidebar.html, on the
+   dashboard, DSA, interview and research pages) is gone; on phones those
+   pages already showed the top nav, now desktop does too.
+   .sb-subnav: in-page section tabs right under the top nav, for pages
+   with their own sections (Research Hub). The tab links keep the page's
+   own .nav-link styling; this only lays the bar out. */
+.sb-subnav { background: var(--sb-ink); border-bottom: 1px solid var(--sb-line-dark); }
+.sb-subnav-in {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  padding: 16px 0 6px;
+  padding-top: 10px; padding-bottom: 10px;
 }
-.sb-topbar-title {
-  font-family: var(--sb-display); font-weight: 700; text-transform: uppercase;
-  letter-spacing: 0.05em; font-size: 1.05rem; margin: 0; opacity: 0.9;
+.sb-subnav ul {
+  display: flex; gap: 28px; list-style: none; margin: 0; padding: 0;
+  overflow-x: auto; scrollbar-width: none;
 }
-.sb-topbar-user { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
-.sb-topbar-av {
-  width: 38px; height: 38px; border-radius: 50%; background: #7c5cff; color: #fff;
-  display: flex; align-items: center; justify-content: center; font-weight: 700;
+.sb-subnav ul::-webkit-scrollbar { display: none; }
+.sb-subnav li a { white-space: nowrap; }
+/* Phones: tabs only. The CTA duplicates the hero's own buttons and would
+   take a row of its own; the fade shows the tab row scrolls sideways. */
+@media (max-width: 640px) {
+  .sb-subnav ul {
+    gap: 20px; width: 100%; padding-right: 24px;
+    -webkit-mask-image: linear-gradient(to right, #000 80%, transparent);
+    mask-image: linear-gradient(to right, #000 80%, transparent);
+  }
+  .sb-subnav-in > .btn { display: none; }
 }
-.sb-topbar-name { font-weight: 650; line-height: 1.15; }
-.sb-topbar-name small { display: block; font-weight: 500; opacity: 0.55; font-size: 0.76rem; }
-body:has(.sb-side) { padding-left: 240px; }
-body:has(.sb-side) > .b-nav, body:has(.sb-side) .b-nav#navbar { display: none; }
-body.sb-research:has(.sb-side) .res-nav { display: none; }
-@media (max-width: 920px) {
-  .sb-side { display: none; }
-  body:has(.sb-side) { padding-left: 0; }
-  body:has(.sb-side) > .b-nav, body:has(.sb-side) .b-nav#navbar { display: block; }
-  body.sb-research:has(.sb-side) .res-nav { display: block; }
-}
-
-/* Topbar inset on standalone shell pages (it is a direct body child there;
-   on base pages it already inherits the wrap padding). */
-body > .sb-topbar { padding-left: 24px; padding-right: 24px; }
 
 /* Lighthouse fixes: self-hosted mono alias (Google Fonts @import removed
    from resume_style.css), deep-lime accent on the paper resume band,
@@ -1962,3 +2031,499 @@ body.sb-dsa .dsa-tracker-embed h2, body.sb-dsa .dsa-tracker-embed h3 { color: #f
 .tk-deadlines ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
 .tk-deadlines li { font-size: 0.9rem; }
 .tk-deadlines .tk-dl-meta { color: var(--text-muted, #94a3b8); }
+
+/* ── Structure: giant wordmark + meta bar + numbered index ───────────────
+   First used on the Practice hub (/practice). Layout adapted from AIM by
+   Obys (Awwwards Site of the Month, Jan 2024); colour and type are
+   Study-Buddy's own. Theme-aware: reads --b-text / --b-bg / --b-muted /
+   --b-border, so it works on dark app pages and light editorial ones.
+   Selectors carry two classes on purpose: `body.sb-app h1` and
+   `body.sb-app a` (0,1,2) would otherwise win and repaint the wordmark and
+   the hover row white-on-white. Motion is feedback only (hover/focus), per
+   the app motion budget; durations collapse under reduced motion. */
+.sb-hub-head { margin: 0 0 clamp(2.5rem, 6vw, 4rem); }
+.sb-hub-head .sb-wordmark {
+  font-family: var(--sb-display); font-weight: 800; text-transform: uppercase;
+  /* Fill the content width: the word is --sb-wordmark-em em wide (PRACTICE
+     in Barlow Condensed 800 measures 3.43em; 3.5 leaves room for a
+     scrollbar). 80px = container padding + scrollbar. Other words set
+     their own --sb-wordmark-em on the h1. */
+  font-size: min(calc((100vw - 80px) / var(--sb-wordmark-em, 3.5)), calc(1320px / var(--sb-wordmark-em, 3.5)));
+  line-height: 0.78;
+  letter-spacing: -0.015em; margin: 0 0 0 -0.035em; color: var(--b-text, #fff);
+}
+.sb-hub-head .sb-wordmark-rule {
+  height: clamp(6px, 0.9vw, 12px); background: var(--b-text, #fff); margin-top: clamp(10px, 1.4vw, 18px);
+}
+.sb-hub-head .sb-metabar {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.35rem 1.5rem;
+  margin: 0; padding: 0.7rem 0; border-bottom: 1px solid var(--b-text, #fff);
+  font-family: var(--sb-mono); font-size: 0.76rem; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--b-muted, #a3a3a0);
+}
+.sb-hub-head .sb-metabar strong {
+  color: var(--b-text, #fff); font-weight: 500; font-variant-numeric: tabular-nums;
+}
+.sb-index { list-style: none; margin: 0; padding: 0; }
+.sb-index > li { border-bottom: 1px solid var(--b-border, #2a2a2a); }
+.sb-index a.sb-index__row {
+  display: grid; grid-template-columns: 3.25rem minmax(0, 1fr) auto 2.25rem;
+  align-items: baseline; gap: 1rem; padding: 1rem 0.75rem; margin: 0 -0.75rem;
+  color: var(--b-text, #fff); text-decoration: none;
+  transition: background-color var(--sb-dur-1) var(--sb-ease-out), color var(--sb-dur-1) var(--sb-ease-out);
+}
+.sb-index .sb-index__num {
+  font-family: var(--sb-mono); font-size: 0.8rem; color: var(--b-muted, #a3a3a0);
+  font-variant-numeric: tabular-nums;
+}
+.sb-index .sb-index__name {
+  font-family: var(--sb-display); font-weight: 700; text-transform: uppercase;
+  font-size: clamp(1.6rem, 3.4vw, 2.75rem); line-height: 1; letter-spacing: 0.005em;
+}
+.sb-index .sb-index__meta {
+  font-family: var(--sb-mono); font-size: 0.78rem; color: var(--b-muted, #a3a3a0); text-align: right;
+}
+.sb-index .sb-index__go {
+  font-family: var(--sb-mono); font-size: 1.15rem; text-align: right;
+  transition: transform var(--sb-dur-1) var(--sb-ease-out);
+}
+.sb-index a.sb-index__row:hover,
+.sb-index a.sb-index__row:focus-visible { background: var(--b-text, #fff); color: var(--b-bg, #0a0a0a); }
+.sb-index a.sb-index__row:hover .sb-index__num,
+.sb-index a.sb-index__row:hover .sb-index__meta,
+.sb-index a.sb-index__row:focus-visible .sb-index__num,
+.sb-index a.sb-index__row:focus-visible .sb-index__meta { color: inherit; }
+.sb-index a.sb-index__row:hover .sb-index__go,
+.sb-index a.sb-index__row:focus-visible .sb-index__go { color: var(--sb-blue); transform: translateX(4px); }
+.sb-index a.sb-index__row:hover .sb-index__go--down,
+.sb-index a.sb-index__row:focus-visible .sb-index__go--down { transform: translateY(3px); }
+.sb-index a.sb-index__row:focus-visible { outline: 2px solid var(--sb-lime); outline-offset: 2px; }
+body h2.sb-kicker {
+  font-family: var(--sb-mono); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--b-muted, #a3a3a0); margin: 0 0 1.25rem;
+  scroll-margin-top: 96px;
+}
+body h2.sb-kicker b { color: var(--sb-lime); font-weight: 500; }
+@media (max-width: 640px) {
+  .sb-index a.sb-index__row { grid-template-columns: 2.25rem minmax(0, 1fr) 1.5rem; row-gap: 0.3rem; }
+  .sb-index .sb-index__meta { grid-column: 2; grid-row: 2; text-align: left; }
+  .sb-index .sb-index__go { grid-column: 3; grid-row: 1; }
+  .sb-hub-head .sb-metabar { flex-direction: column; }
+}
+
+/* ── Structure: inputs left, live result right (/try) ────────────────────
+   Adapted from Terminal Industries' yard calculator (REJOUICE, Awwwards
+   Site of the Month, Sep 2025): the form and its answer share one framed
+   panel, with "+" marks on the frame corners. Light editorial page, dark
+   result side, Study-Buddy colours. The file input stays a real, focusable
+   input stretched over the drop zone (not display:none), so keyboard and
+   screen-reader users reach it and dropping a file onto it works natively.
+   Selectors use two classes where body.sb-editorial/sb-base rules would
+   otherwise recolour headings. */
+.sb-try { padding: clamp(32px, 6vw, 72px) 0 clamp(48px, 8vw, 96px); }
+.sb-try__head { max-width: 860px; margin-bottom: clamp(28px, 4vw, 48px); }
+.sb-try .sb-try__title { font-size: clamp(3rem, 8vw, 6.5rem); margin-top: 12px; }
+.sb-try .sb-lede { max-width: 640px; margin-bottom: 0; }
+.sb-check {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  border: 2px solid var(--sb-ink); background: #fff; color: var(--sb-ink);
+}
+.sb-check__cross { position: absolute; z-index: 2; font-family: var(--sb-mono); font-size: 1.1rem; line-height: 1; color: var(--sb-ink); }
+.sb-check__cross--tl { top: -0.7rem; left: -0.45rem; }
+.sb-check__cross--tr { top: -0.7rem; right: -0.45rem; }
+.sb-check__cross--bl { bottom: -0.7rem; left: -0.45rem; }
+.sb-check__cross--br { bottom: -0.7rem; right: -0.45rem; }
+.sb-check__inputs { padding: clamp(20px, 3vw, 40px); display: flex; flex-direction: column; gap: 12px; }
+.sb-check__step {
+  font-family: var(--sb-mono); font-size: 0.76rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--sb-muted-dark); margin: 6px 0 0;
+}
+.sb-check__step b { color: var(--sb-blue); font-weight: 500; margin-right: 0.6em; }
+.sb-drop {
+  position: relative; display: flex; min-height: 160px; background: var(--sb-paper-2);
+  border: 2px dashed var(--sb-ink);
+  transition: background-color var(--sb-dur-1) var(--sb-ease-out);
+}
+.sb-drop input[type="file"] {
+  position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; z-index: 1;
+}
+.sb-drop:hover, .sb-drop.is-over { background: var(--sb-lime); }
+.sb-drop:focus-within { outline: 3px solid var(--sb-blue); outline-offset: 3px; }
+.sb-drop.has-file { border-style: solid; }
+.sb-drop__label { margin: auto; padding: 24px; display: flex; flex-direction: column; gap: 8px; text-align: center; pointer-events: none; }
+.sb-drop__title {
+  font-family: var(--sb-display); font-weight: 700; text-transform: uppercase;
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem); line-height: 1; overflow-wrap: anywhere;
+}
+.sb-drop__hint { font-family: var(--sb-mono); font-size: 0.8rem; color: var(--sb-muted-dark); }
+.sb-try .sb-check__note { font-size: 0.9rem; line-height: 1.55; color: #3f3f3a; margin: 0; }
+.sb-try .sb-check__note a { color: var(--sb-blue); }
+.sb-check__submit { align-self: flex-start; }
+.sb-check__submit[disabled] { opacity: 0.6; cursor: progress; }
+.sb-check__error { color: #b42318; font-size: 0.92rem; font-weight: 600; margin: 0; }
+.sb-check__result {
+  background: var(--sb-ink); color: #fff; padding: clamp(20px, 3vw, 40px);
+  display: flex; flex-direction: column; gap: 16px;
+}
+.sb-check .sb-check__result-title {
+  font-family: var(--sb-mono); font-size: 0.76rem; font-weight: 500; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--sb-muted-light); margin: 0;
+}
+.sb-check__score { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; margin: 0; }
+.sb-check__score-num {
+  font-family: var(--sb-display); font-weight: 800; font-size: clamp(4.5rem, 9vw, 7.5rem);
+  line-height: 0.85; color: var(--sb-lime); font-variant-numeric: tabular-nums;
+}
+.sb-check__result:not([data-state="done"]) .sb-check__score-num { color: #4a4a47; }
+.sb-check__score-max { font-family: var(--sb-mono); font-size: 1rem; color: var(--sb-muted-light); }
+.sb-check__grade {
+  font-family: var(--sb-mono); font-size: 0.76rem; letter-spacing: 0.08em; text-transform: uppercase;
+  background: var(--sb-lime); color: var(--sb-lime-ink); padding: 2px 8px;
+}
+.sb-check__grade:empty { display: none; }
+.sb-check__rows { list-style: none; margin: 0; padding: 14px 0 0; border-top: 1px solid var(--sb-line-dark); display: grid; gap: 10px; }
+.sb-check__rows li {
+  display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr) 6rem; align-items: center;
+  gap: 12px; font-size: 0.88rem; color: var(--sb-text-soft);
+}
+.sb-check__rows li > span:last-child { font-family: var(--sb-mono); text-align: right; white-space: nowrap; color: #fff; font-variant-numeric: tabular-nums; }
+.sb-check__bar { height: 4px; background: var(--sb-line-dark); }
+.sb-check__bar i { display: block; height: 100%; width: 0; background: #fff; transition: width var(--sb-dur-2) var(--sb-ease-out); }
+.sb-check .sb-check__open { align-self: flex-start; background: var(--sb-lime); color: var(--sb-lime-ink); border-color: var(--sb-lime); }
+.sb-check .sb-check__open:hover { background: #fff; border-color: #fff; color: var(--sb-ink); }
+.sb-check__method { margin: auto 0 0; font-size: 0.78rem; line-height: 1.5; color: var(--sb-muted-light); }
+.sb-try__more { margin-top: clamp(40px, 6vw, 72px); max-width: 760px; }
+.sb-try .sb-try__more-title {
+  font-family: var(--sb-display); font-weight: 800; text-transform: uppercase; color: var(--sb-ink);
+  font-size: clamp(1.8rem, 3vw, 2.4rem); line-height: 1; margin: 0 0 12px;
+}
+.sb-try__more > p { color: #3f3f3a; line-height: 1.6; }
+.sb-try__links { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0 12px; }
+@media (max-width: 860px) {
+  .sb-check { grid-template-columns: minmax(0, 1fr); }
+  .sb-check__rows li { grid-template-columns: minmax(0, 1fr) 6rem; }
+  .sb-check__rows li .sb-check__bar { grid-column: 1 / -1; grid-row: 2; }
+}
+
+/* ── Structure: Swiss grid statement (landing hero) ──────────────────────
+   Adapted from Grids by Obys (Awwwards Site of the Month, Nov 2026): the
+   hero sits on 12 visible hairline columns (4 on phones), a meta bar runs
+   along the top, and the headline, photo, lede and CTAs start and end on
+   whole columns. Column gaps are zero so edges land on the lines. The
+   photo keeps the wider share the earlier "hero stretch" asked for: 6 of
+   12 columns (was 5.7fr of 12fr). Colours and type are Study-Buddy's. */
+.sb-hero--grid { position: relative; padding-top: 0; }
+.sb-hero--grid > :not(.sb-hero-cols) { position: relative; z-index: 1; }
+.sb-hero--grid > .sb-hero-cols {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background-image: linear-gradient(to right, rgba(10, 10, 10, 0.11) 1px, transparent 1px);
+  background-size: calc(100% / 12) 100%; border-right: 1px solid rgba(10, 10, 10, 0.11);
+}
+.sb-hero-meta {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 8px 24px; padding: 14px 0; margin-bottom: clamp(24px, 4vw, 48px);
+  border-bottom: 1px solid var(--sb-ink);
+}
+.sb-hero-meta .sb-kicker { display: flex; align-items: center; gap: 10px; margin: 0; }
+.sb-hero-square { display: inline-block; width: 12px; height: 12px; background: var(--sb-ink); flex: none; }
+.sb-hero-index { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.sb-hero-index a {
+  font-family: var(--sb-mono); font-size: 0.76rem; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--sb-ink); text-decoration: none; padding: 4px 0;
+  transition: color var(--sb-dur-1) var(--sb-ease-out);
+}
+.sb-hero-index a:hover { color: var(--sb-blue); text-decoration: underline; text-underline-offset: 4px; }
+.sb-hero-index b { color: var(--sb-blue); font-weight: 500; margin-right: 0.5em; }
+@media (min-width: 901px) {
+  .sb-hero--grid .sb-hero-grid,
+  .sb-hero--grid .sb-hero-below { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 0; }
+  .sb-hero--grid .sb-hero-grid > .sb-display { grid-column: 1 / 7; }
+  .sb-hero--grid .sb-hero-grid > .sb-hero-visual { grid-column: 7 / 13; }
+  .sb-hero--grid .sb-hero-below > .sb-lede { grid-column: 1 / 6; }
+  .sb-hero--grid .sb-hero-below > .sb-cta-row { grid-column: 7 / 13; }
+}
+.sb-hero--grid .sb-trust {
+  margin-top: clamp(28px, 4vw, 44px); padding: 12px 0;
+  border-top: 1px solid var(--sb-ink); border-bottom: 1px solid var(--sb-ink);
+}
+.sb-hero--grid .sb-trust-t { font-family: var(--sb-mono); font-size: 0.78rem; letter-spacing: 0.04em; margin: 0; }
+.sb-hero--grid .sb-trust-t b { font-variant-numeric: tabular-nums; }
+/* Audit fix: between ~1000px and 1200px the photo's left edge moves under
+   the hand-written notes, and ink text over the dark hoodie became
+   unreadable ("Better skills. Brighter opportunities." looked cut off).
+   A paper chip behind each note keeps it legible at every width. */
+.sb-hero--grid .sb-hero-visual .sb-note {
+  background: var(--sb-paper-2); color: var(--sb-ink); padding: 6px 10px; max-width: 210px;
+}
+@media (max-width: 900px) {
+  .sb-hero--grid > .sb-hero-cols { background-size: calc(100% / 4) 100%; }
+  /* Phones: the visual is short, so the second note moved up onto the
+     first one. Anchor it above the resume card instead. */
+  .sb-hero--grid .sb-hero-visual .sb-note--b { top: auto; bottom: 104px; }
+}
+
+/* =====================================================================
+   Structure: staggered statement + real stages (analysis wait)
+   After Synchronized's loader (a short statement set across the grid
+   while work happens), in Study-Buddy ink/paper/lime. The stage rows are
+   driven by static/js/analysis_stages.js from real upload and response
+   events only: no timed steps, no fake percentage.
+   ===================================================================== */
+html.sb-wait-open { overflow: hidden; }
+.sb-wait {
+  position: fixed; inset: 0; z-index: 9999; overflow-y: auto;
+  background: var(--sb-ink); color: var(--sb-paper);
+  font-family: var(--sb-body);
+}
+.sb-wait[hidden] { display: none; }
+.sb-wait .sb-wait__inner {
+  box-sizing: border-box; min-height: 100%;
+  max-width: var(--b-maxw, 1320px); margin: 0 auto;
+  padding: clamp(24px, 5vw, 64px) clamp(20px, 4vw, 40px);
+  display: flex; flex-direction: column; justify-content: center;
+  gap: clamp(20px, 3.2vw, 40px);
+}
+.sb-wait .sb-wait__kicker {
+  margin: 0; font-family: var(--sb-mono); font-size: 0.78rem;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--sb-muted-light);
+}
+.sb-wait .sb-wait__kicker b { color: var(--sb-lime); font-weight: 500; }
+
+/* The statement: three lines stepping right across a 12-column grid. */
+.sb-wait .sb-wait__statement {
+  margin: 0; display: grid; grid-template-columns: repeat(12, 1fr);
+  font-family: var(--sb-display); font-weight: 800; text-transform: uppercase;
+  /* Bound by height too, so Cancel stays on screen on short laptops. */
+  font-size: clamp(3rem, min(12.5vw, 13vh), 10.5rem); line-height: 0.86;
+  letter-spacing: -0.01em; color: var(--sb-paper); outline: none;
+}
+.sb-wait .sb-wait__mask { grid-column: 1 / -1; display: block; overflow: hidden; padding-bottom: 0.04em; }
+.sb-wait .sb-wait__mask--2 { grid-column: 3 / -1; }
+.sb-wait .sb-wait__mask--3 { grid-column: 5 / -1; }
+.sb-wait .sb-wait__line { display: inline-block; transform: translateY(105%); }
+.sb-wait:not([hidden]) .sb-wait__line {
+  animation: sb-wait-rise var(--sb-dur-3, 600ms) var(--sb-ease-out, cubic-bezier(.2,.7,.2,1)) forwards;
+}
+.sb-wait .sb-wait__mask--2 .sb-wait__line { animation-delay: 80ms; }
+.sb-wait .sb-wait__mask--3 .sb-wait__line { animation-delay: 160ms; }
+.sb-wait .sb-wait__dot { color: var(--sb-lime); }
+@keyframes sb-wait-rise { to { transform: translateY(0); } }
+
+/* Stage rows: number, name, track, value, on hairlines. */
+.sb-stages { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--sb-line-dark); }
+.sb-stages .sb-stage {
+  display: grid; align-items: center; gap: 0 16px;
+  grid-template-columns: 3rem minmax(0, 1fr) minmax(72px, 15rem) 4.5rem;
+  padding: 14px 0; border-top: 1px solid var(--sb-line-dark);
+  font-family: var(--sb-mono); font-size: 0.9rem;
+  color: var(--sb-muted-dark);
+  transition: color var(--sb-dur-2, 240ms) var(--sb-ease-out, ease);
+}
+.sb-stages .sb-stage__name { font-family: var(--sb-body); font-size: 1rem; }
+.sb-stages .sb-stage__val { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sb-stages .sb-stage[data-state="now"],
+.sb-stages .sb-stage[data-state="done"] { color: var(--sb-paper); }
+.sb-stages .sb-stage[data-state="now"] .sb-stage__num,
+.sb-stages .sb-stage[data-state="done"] .sb-stage__num { color: var(--sb-lime); }
+.sb-stages .sb-stage__track {
+  position: relative; height: 2px; overflow: hidden; background: var(--sb-line-dark);
+}
+.sb-stages .sb-stage__track i {
+  position: absolute; inset: 0 auto 0 0; width: 0; background: var(--sb-lime);
+  transition: width var(--sb-dur-1, 120ms) linear;
+}
+.sb-stages .sb-stage[data-state="done"] .sb-stage__track { background: var(--sb-lime); }
+/* Step 02 has no measurable progress, so its track is an open-ended sweep. */
+.sb-stages .sb-stage[data-state="now"] .sb-stage__track--open::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 30%;
+  background: var(--sb-lime); animation: sb-stage-sweep 1.4s linear infinite;
+}
+@keyframes sb-stage-sweep { from { left: -30%; } to { left: 100%; } }
+
+.sb-wait .sb-wait__note { margin: 0; max-width: 60ch; font-size: 0.85rem; color: var(--sb-muted-light); }
+.sb-wait .sb-wait__cancel {
+  align-self: flex-start; cursor: pointer;
+  font: 500 0.8rem/1 var(--sb-mono); letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 12px 18px; background: transparent; color: var(--sb-paper);
+  border: 1px solid var(--sb-line-dark); border-radius: 0;
+  transition: background var(--sb-dur-1, 120ms), color var(--sb-dur-1, 120ms), border-color var(--sb-dur-1, 120ms);
+}
+.sb-wait .sb-wait__cancel:hover { background: var(--sb-paper); color: var(--sb-ink); border-color: var(--sb-paper); }
+.sb-wait .sb-wait__cancel:focus-visible { outline: 2px solid var(--sb-lime); outline-offset: 3px; }
+
+/* Light variant for /try: the same rows on paper. Lime fails contrast on
+   white, so numbers use blue and the fills use ink. */
+.sb-stages.sb-stages--light { border-bottom-color: rgba(10,10,10,.14); }
+.sb-stages--light .sb-stage { border-top-color: rgba(10,10,10,.14); color: var(--sb-muted-dark); font-size: 0.8rem; padding: 10px 0;
+  grid-template-columns: 2.25rem minmax(0, 1fr) minmax(48px, 6rem) 3.5rem; gap: 0 10px; }
+.sb-stages--light .sb-stage__name { font-size: 0.9rem; }
+.sb-stages--light .sb-stage[data-state="now"],
+.sb-stages--light .sb-stage[data-state="done"] { color: var(--sb-ink); }
+.sb-stages--light .sb-stage[data-state="now"] .sb-stage__num,
+.sb-stages--light .sb-stage[data-state="done"] .sb-stage__num { color: var(--sb-blue); }
+.sb-stages--light .sb-stage__track { background: rgba(10,10,10,.12); }
+.sb-stages--light .sb-stage__track i,
+.sb-stages--light .sb-stage[data-state="done"] .sb-stage__track,
+.sb-stages--light .sb-stage[data-state="now"] .sb-stage__track--open::after { background: var(--sb-ink); }
+.sb-stages--light[hidden] { display: none; }
+
+@media (max-width: 640px) {
+  .sb-wait .sb-wait__statement { font-size: min(19vw, 13vh); }
+  .sb-wait .sb-wait__mask--2 { grid-column: 2 / -1; }
+  .sb-wait .sb-wait__mask--3 { grid-column: 3 / -1; }
+  .sb-stages .sb-stage { grid-template-columns: 2.25rem minmax(0, 1fr) 4rem; }
+  .sb-stages .sb-stage__track { grid-column: 2 / -1; grid-row: 2; margin-top: 8px; }
+  .sb-stages--light .sb-stage { grid-template-columns: 2.25rem minmax(0, 1fr) 3.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sb-wait .sb-wait__line { transform: none; animation: none !important; }
+  .sb-stages .sb-stage[data-state="now"] .sb-stage__track--open::after { animation: none; left: 0; width: 100%; opacity: .35; }
+}
+
+/* =====================================================================
+   Structure: one book per scroll step (Learn roadmaps browse)
+   After Seasoned's storytelling scroll (one book cover per step, the
+   cover held in place while its content scrolls), in Study-Buddy
+   colours. One step per domain; the cover is position:sticky inside its
+   own step, so the hand-over between domains needs no JavaScript. The
+   book opens a little as it enters, only where scroll-driven animation
+   is supported and motion is allowed. Phones get a banner + list.
+   ===================================================================== */
+.sb-shelf .sb-tone-0 { --book-bg: var(--sb-blue);    --book-ink: var(--sb-paper); }
+.sb-shelf .sb-tone-1 { --book-bg: var(--sb-lime);    --book-ink: var(--sb-ink); }
+.sb-shelf .sb-tone-2 { --book-bg: var(--sb-paper-2); --book-ink: var(--sb-ink); }
+.sb-shelf .sb-tone-3 { --book-bg: var(--sb-mint);    --book-ink: var(--sb-ink); }
+.sb-shelf .sb-tone-4 { --book-bg: var(--sb-amber);   --book-ink: var(--sb-ink); }
+.sb-shelf .sb-tone-5 { --book-bg: var(--sb-coral);   --book-ink: var(--sb-ink); }
+
+.sb-shelf .sb-shelf__head {
+  display: grid; gap: 16px; padding-bottom: clamp(24px, 4vw, 40px);
+  border-bottom: 1px solid var(--sb-line-dark);
+}
+.sb-shelf .sb-shelf__title {
+  margin: 0; font-family: var(--sb-display); font-weight: 800; text-transform: uppercase;
+  font-size: clamp(2.6rem, 7vw, 6rem); line-height: 0.9; letter-spacing: -0.01em; color: var(--sb-paper);
+}
+.sb-shelf .sb-shelf__lede { margin: 0; max-width: 62ch; color: var(--sb-muted-light); }
+.sb-shelf .sb-shelf__jump ol {
+  list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap;
+  border-top: 1px solid var(--sb-line-dark); border-left: 1px solid var(--sb-line-dark);
+}
+.sb-shelf .sb-shelf__jump li { border-right: 1px solid var(--sb-line-dark); border-bottom: 1px solid var(--sb-line-dark); }
+.sb-shelf .sb-shelf__jump a {
+  display: flex; gap: 8px; align-items: baseline; padding: 10px 14px;
+  font-family: var(--sb-mono); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--sb-paper); text-decoration: none;
+  transition: background var(--sb-dur-1, 120ms), color var(--sb-dur-1, 120ms);
+}
+.sb-shelf .sb-shelf__jump a b { color: var(--sb-lime); font-weight: 500; }
+.sb-shelf .sb-shelf__jump a span { color: var(--sb-muted-light); }
+.sb-shelf .sb-shelf__jump a:hover,
+.sb-shelf .sb-shelf__jump a:focus-visible { background: var(--sb-paper); color: var(--sb-ink); }
+.sb-shelf .sb-shelf__jump a:hover b,
+.sb-shelf .sb-shelf__jump a:focus-visible b { color: var(--sb-blue); }
+.sb-shelf .sb-shelf__jump a:hover span,
+.sb-shelf .sb-shelf__jump a:focus-visible span { color: var(--sb-muted-dark); }
+.sb-shelf .sb-shelf__search { display: grid; gap: 6px; max-width: 420px; }
+.sb-shelf .sb-shelf__count { margin: 0; font-family: var(--sb-mono); font-size: 0.78rem; color: var(--sb-muted-light); }
+
+.sb-shelf .sb-shelf__step {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0 clamp(16px, 3vw, 40px); padding: clamp(24px, 3.5vw, 44px) 0;
+  border-bottom: 1px solid var(--sb-line-dark); scroll-margin-top: 72px;
+}
+.sb-shelf .sb-shelf__step[hidden],
+.sb-shelf .sb-shelf__list li[hidden],
+.sb-shelf .sb-shelf__empty[hidden] { display: none; }
+.sb-shelf .sb-shelf__cover {
+  grid-column: 1 / 6; align-self: start; position: sticky; top: 96px;
+  display: grid; gap: 12px; justify-items: start;
+}
+.sb-shelf .sb-book { perspective: 1400px; width: min(100%, 220px); }
+.sb-shelf .sb-book__face {
+  position: relative; box-sizing: border-box; aspect-ratio: 3 / 4;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 22px 20px 22px 38px; background: var(--book-bg); color: var(--book-ink);
+  transform: rotateY(-12deg); transform-origin: left center;
+  /* page edges on the fore-edge give the cover its thickness */
+  box-shadow: 5px 0 0 -1px var(--sb-paper-2), 10px 0 0 -2px var(--sb-muted-light);
+}
+.sb-shelf .sb-book__face::before {
+  content: ""; position: absolute; inset: 0 auto 0 0; width: 16px;
+  background: rgba(0, 0, 0, 0.2); border-right: 1px solid rgba(0, 0, 0, 0.25);
+}
+.sb-shelf .sb-book__num { font-family: var(--sb-mono); font-size: 0.8rem; letter-spacing: 0.08em; }
+.sb-shelf .sb-book__name {
+  font-family: var(--sb-display); font-weight: 800; text-transform: uppercase;
+  font-size: clamp(1.8rem, 2.8vw, 2.6rem); line-height: 0.9; overflow-wrap: anywhere;
+}
+.sb-shelf .sb-book__foot { font-family: var(--sb-mono); font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.8; }
+.sb-shelf .sb-shelf__domain {
+  margin: 8px 0 0; font-family: var(--sb-mono); font-weight: 500; font-size: 0.85rem;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--sb-paper);
+}
+.sb-shelf .sb-shelf__domain b { color: var(--sb-lime); font-weight: 500; margin-right: 0.4em; }
+.sb-shelf .sb-shelf__stats { margin: 0; font-family: var(--sb-mono); font-size: 0.78rem; color: var(--sb-muted-light); }
+
+.sb-shelf .sb-shelf__list {
+  grid-column: 6 / -1; list-style: none; margin: 0; padding: 0;
+  border-top: 1px solid var(--sb-line-dark);
+}
+.sb-shelf a.sb-shelf__row {
+  display: grid; grid-template-columns: minmax(0, 1fr) 2rem; gap: 6px 16px;
+  padding: 14px 12px; border-bottom: 1px solid var(--sb-line-dark);
+  color: var(--sb-paper); text-decoration: none;
+  transition: background var(--sb-dur-1, 120ms), color var(--sb-dur-1, 120ms);
+}
+.sb-shelf .sb-shelf__name {
+  grid-column: 1; margin: 0; font-family: var(--sb-display); font-weight: 700;
+  text-transform: uppercase; font-size: clamp(1.4rem, 2.2vw, 2rem); line-height: 1; color: inherit;
+}
+.sb-shelf .sb-shelf__sum {
+  grid-column: 1; margin: 0; font-size: 0.9rem; line-height: 1.45; color: var(--sb-muted-light);
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+}
+.sb-shelf .sb-shelf__meta {
+  grid-column: 1; margin: 2px 0 0; display: flex; flex-wrap: wrap; gap: 4px 16px;
+  font-family: var(--sb-mono); font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase;
+  color: var(--sb-muted-light);
+}
+.sb-shelf .sb-shelf__go {
+  grid-column: 2; grid-row: 1 / span 3; align-self: center; justify-self: end; font-size: 1.4rem;
+  transition: transform var(--sb-dur-2, 240ms) var(--sb-ease-out, ease);
+}
+.sb-shelf a.sb-shelf__row:hover,
+.sb-shelf a.sb-shelf__row:focus-visible { background: var(--sb-paper); color: var(--sb-ink); }
+.sb-shelf a.sb-shelf__row:hover .sb-shelf__sum,
+.sb-shelf a.sb-shelf__row:focus-visible .sb-shelf__sum,
+.sb-shelf a.sb-shelf__row:hover .sb-shelf__meta,
+.sb-shelf a.sb-shelf__row:focus-visible .sb-shelf__meta { color: var(--sb-muted-dark); }
+.sb-shelf a.sb-shelf__row:hover .sb-shelf__go,
+.sb-shelf a.sb-shelf__row:focus-visible .sb-shelf__go { color: var(--sb-blue); transform: translateX(4px); }
+.sb-shelf a.sb-shelf__row:focus-visible { outline: 2px solid var(--sb-lime); outline-offset: -2px; }
+.sb-shelf .sb-shelf__empty { margin: 0; padding: 32px 0; color: var(--sb-muted-light); }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .sb-shelf .sb-book__face {
+      animation: sb-book-open linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+  }
+}
+@keyframes sb-book-open { from { transform: rotateY(-38deg); } to { transform: rotateY(-12deg); } }
+
+@media (max-width: 900px) {
+  .sb-shelf .sb-shelf__step { display: block; }
+  /* Phones: the book becomes a colour bar beside the domain heading. */
+  .sb-shelf .sb-shelf__cover {
+    position: static; gap: 4px; margin-bottom: 16px;
+    padding-left: 14px; border-left: 8px solid var(--book-bg);
+  }
+  .sb-shelf .sb-book { display: none; }
+  .sb-shelf .sb-shelf__domain { margin: 0; font-family: var(--sb-display); font-weight: 800; font-size: 2rem; letter-spacing: 0; line-height: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sb-shelf .sb-book__face { animation: none; }
+}

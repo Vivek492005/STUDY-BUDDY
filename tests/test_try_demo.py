@@ -64,6 +64,24 @@ def test_demo_flow_end_to_end_with_csrf(csrf_client):
     report = csrf_client.get(body["redirect"])
     assert report.status_code == 200
     assert "score" in report.get_data(as_text=True).lower()
+    # /try shows the score next to the upload from this preview, so it
+    # must be the scorer's own numbers (the report page shows the same).
+    preview = body["preview"]
+    assert isinstance(preview["score"], (int, float))
+    assert preview["max"] == 100
+    assert len(preview["breakdown"]) == 6
+    assert sum(r["max"] for r in preview["breakdown"]) == preview["max"]
+    assert str(preview["score"]) in report.get_data(as_text=True)
+
+
+def test_try_result_panel_never_shows_a_sample_score(csrf_client):
+    """Before an upload the result side shows dashes, not a made-up
+    score, and the file input is a real control (not display:none)."""
+    html = csrf_client.get("/try").get_data(as_text=True)
+    panel = html.split('id="demo-result"')[1].split("</section>")[0]
+    assert 'id="demo-score">—<' in panel
+    assert not re.search(r">\s*\d+(\.\d)?\s*/\s*\d+\s*<", panel)
+    assert 'type="file" id="resume"' in html
 
 
 def test_analyze_without_csrf_token_is_rejected(csrf_client):

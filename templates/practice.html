@@ -1,63 +1,57 @@
-<!DOCTYPE html>
-<html lang="{{ current_locale }}" class="no-js" data-theme="resume">
-<head>
-    <meta charset="UTF-8">
-    <script nonce="{{ csp_nonce() }}">document.documentElement.classList.replace('no-js', 'js');</script>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Prepare for interviews with company-specific questions and curated coding challenges from top tech companies.">
-    <title>Interview Practice | Study-Buddy</title>
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='img/favicon-32.png') }}">
-    <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='img/favicon-16.png') }}">
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='img/apple-touch-icon.png') }}">
+{% extends "base.html" %}
+{# Standalone page moved onto base.html (UI foundation, Dec 2026). The page's own
+   markup is unchanged; base.html now owns the document shell. #}
+{% block theme %}resume{% endblock %}
+{% block title %}Practice hub | Study-Buddy{% endblock %}
+{% block meta_description %}Prepare for interviews with company-specific questions and curated coding challenges from top tech companies.{% endblock %}
+{% block body_class %}sb-app{% endblock %}
+{% block head_early %}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/bento.css') }}">
+{% endblock %}
+{% block css_before_kinetic %}
     <link rel="stylesheet" href="{{ url_for('static', filename='css/resume_style.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/kinetic.css') }}">
+{% endblock %}
+{% block head %}
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
-    <!-- UX-01 global mobile-overflow guard (audit fix, 2026-10-28):
-         same shared guard as templates/base.html — this template does
-         not extend base, so it carries its own copy. -->
-    <style>img, table, video, iframe, embed, object{max-width:100%}pre{max-width:100%;overflow-x:auto}html, body{overflow-x:clip}</style>
-    <style>
-    /* a11y: skip link (same rules as base.html) */
-    .skip-link{position:absolute;left:-9999px;top:0;background:#fff;color:#000;padding:.75rem 1.25rem;z-index:9999;font-weight:700;border-radius:0 0 8px 0}
-    .skip-link:focus{left:0}
-    </style>
-</head>
-<body class="sb-app">
-    <a class="skip-link" href="#main-content">Skip to main content</a>
-    <div class="b-scroll-progress" data-scroll-progress aria-hidden="true"></div>
-    <div class="b-ambient" aria-hidden="true">
-        <div class="b-blob b-b1"></div>
-        <div class="b-blob b-b2"></div>
-        <div class="b-blob b-b3"></div>
-        <div class="b-gridlines"></div>
-    </div>
+{% endblock %}
+{% block nav %}
 
     <!-- Navigation -->
     {% set nav_active = 'practice' %}
     {% include "_site_nav.html" %}
-
+{% endblock %}
+{% block main %}
     <main class="practice-page" id="main-content" tabindex="-1">
         <div class="practice-container">
-            <!-- Header -->
-            <div class="dashboard-header b-reveal">
-                <h1>Interview <span class="b-grad">Practice Hub</span></h1>
-                <p class="summary-text">Prepare for your dream job with company-specific interview questions and curated coding challenges from top tech companies.</p>
+            {# Hub header: giant wordmark, meta bar, numbered index of every
+               practice tool. Structure adapted from AIM (Obys); colours and
+               type stay Study-Buddy's. Numbers match the kickers the tool
+               pages already use ("Practice — 01 / Problems" on /dsa,
+               "02 / Interviews" on /interview). #}
+            <header class="sb-hub-head">
+                <h1 class="sb-wordmark">Practice<span class="sr-only"> hub</span></h1>
+                <div class="sb-wordmark-rule" aria-hidden="true"></div>
                 {% if hub_stats %}
-                <p class="practice-stat-strip" aria-label="Interview bank size">
-                    <strong>{{ hub_stats.total_questions }}</strong> questions
-                    <span aria-hidden="true">·</span>
-                    <strong>{{ hub_stats.total_companies }}</strong> companies
-                    <span aria-hidden="true">·</span>
-                    <strong>{{ hub_stats.total_categories }}</strong> categories
-                    <span aria-hidden="true">·</span>
-                    every question ships with a rubric of what a strong answer covers
+                <p class="sb-metabar" aria-label="Interview bank size">
+                    <span>Placement practice</span>
+                    <span><strong>{{ hub_stats.total_questions }}</strong> questions · <strong>{{ hub_stats.total_companies }}</strong> companies · <strong>{{ hub_stats.total_categories }}</strong> categories</span>
+                    <span>Every question ships with a rubric</span>
                 </p>
                 {% endif %}
-            </div>
+                <nav aria-label="Practice sections">
+                    <ol class="sb-index">
+                        <li><a class="sb-index__row" href="{{ url_for('dsa.dsa_home') }}"><span class="sb-index__num">01</span><span class="sb-index__name">DSA problems</span><span class="sb-index__meta">{{ num_dsa }} problems on the A2Z sheet</span><span class="sb-index__go" aria-hidden="true">→</span></a></li>
+                        <li><a class="sb-index__row" href="{{ url_for('interview_home') }}"><span class="sb-index__num">02</span><span class="sb-index__name">Mock interviews</span><span class="sb-index__meta">Company questions or your own resume</span><span class="sb-index__go" aria-hidden="true">→</span></a></li>
+                        <li><a class="sb-index__row" href="{{ url_for('aptitude_home') }}"><span class="sb-index__num">03</span><span class="sb-index__name">Aptitude tests</span><span class="sb-index__meta">{{ num_aptitude }} questions, timed</span><span class="sb-index__go" aria-hidden="true">→</span></a></li>
+                        <li><a class="sb-index__row" href="{{ url_for('star_home') }}"><span class="sb-index__num">04</span><span class="sb-index__name">STAR builder</span><span class="sb-index__meta">Behavioural answers, scored</span><span class="sb-index__go" aria-hidden="true">→</span></a></li>
+                        <li><a class="sb-index__row" href="#practice-bank"><span class="sb-index__num">05</span><span class="sb-index__name">Question bank</span><span class="sb-index__meta">Browse by company, below</span><span class="sb-index__go sb-index__go--down" aria-hidden="true">↓</span></a></li>
+                    </ol>
+                </nav>
+            </header>
+
+            <h2 class="sb-kicker" id="practice-bank"><b>05</b> / Question bank by company</h2>
 
             <!-- Tabs -->
             <div class="practice-tabs">
@@ -213,18 +207,8 @@
             </div>
         </div>
     </main>
-
-    <!-- Footer -->
-    <footer class="b-footer">
-        <div class="b-wrap b-foot-in">
-            <span>&copy; 2026 Study-Buddy</span>
-            <span>
-                <a href="{{ url_for('privacy') }}">Privacy</a>
-                <a href="{{ url_for('terms') }}">Terms</a>
-                <a href="{{ url_for('index') }}">Home</a>
-            </span>
-        </div>
-    </footer>
+{% endblock %}
+{% block core_scripts %}
 
     <script src="{{ url_for('static', filename='js/resume_script.js') }}"></script>
     <script nonce="{{ csp_nonce() }}">
@@ -389,7 +373,4 @@
     </script>
 
     <script src="{{ url_for('static', filename='js/bento.js') }}" defer></script>
-    {% include "_csp_beacon.html" %}
-    <script src="{{ url_for('static', filename='js/cursor.js') }}" defer></script>
-</body>
-</html>
+{% endblock %}

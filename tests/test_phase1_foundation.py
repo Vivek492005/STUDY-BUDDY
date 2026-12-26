@@ -31,7 +31,7 @@ class TestReproducibleBuilds:
         """SEC-07 pins must be present in the compiled lockfile."""
         text = open(os.path.join(REPO, "requirements.txt")).read()
         for pkg, ver in [("flask", "3.1.3"), ("werkzeug", "3.1.9"),
-                         ("gunicorn", "26.2.0"), ("pypdf", "6.21.4"),
+                         ("gunicorn", "26.2.0"), ("pypdf", "7.2.0"),
                          ("oauthlib", "4.0.1"),
                          ("google-auth", "2.62.1"),
                          ("sentry-sdk", "2.75.0"),
@@ -54,9 +54,36 @@ class TestReproducibleBuilds:
                          ("sentry-sdk", "2.75.0"),
                          ("redis", "8.1.0"),
                          ("opentelemetry-api", "1.45.2"),
-                         ("setuptools", "84.1.0")]:
+                         ("setuptools", "84.1.0"),
+                         # CVE-2026-150312 (cmap memory use), fixed in 7.2.0
+                         ("pypdf", "7.2.0")]:
             assert re.search(rf"^{pkg}=={re.escape(ver)}\b", text, re.M), \
                 f"{pkg}=={ver} missing from dev lockfile"
+
+
+class TestIgnoredVulns:
+    """pip-audit ignores must stay justified, not pile up silently."""
+
+    def test_pillow_imagemath_unused_while_cve_ignored(self):
+        """CI ignores CVE-2026-137940 (Pillow ImageMath) because no code
+        calls ImageMath. If the ignore is still there, that must stay true."""
+        ci = open(os.path.join(REPO, ".github", "workflows", "ci.yml"),
+                  encoding="utf-8").read()
+        if "CVE-2026-137940" not in ci:
+            return
+        skip = {".venv", "venv", "node_modules", ".git", "tests"}
+        users = []
+        for root, dirs, files in os.walk(REPO):
+            dirs[:] = [d for d in dirs if d not in skip]
+            for name in files:
+                if name.endswith(".py"):
+                    path = os.path.join(root, name)
+                    with open(path, encoding="utf-8", errors="ignore") as fh:
+                        if "ImageMath" in fh.read():
+                            users.append(os.path.relpath(path, REPO))
+        assert not users, (
+            "ImageMath is used in %s, so CVE-2026-137940 can no longer be "
+            "ignored in ci.yml" % users)
 
 
 class TestCIFoundation:

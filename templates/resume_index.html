@@ -1,18 +1,17 @@
-<!DOCTYPE html>
-<html lang="{{ current_locale }}" class="no-js" data-theme="resume">
-<head>
-    <meta charset="UTF-8">
-    <script nonce="{{ csp_nonce() }}">document.documentElement.classList.replace('no-js', 'js');</script>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="AI-powered resume analyzer with ATS scoring, semantic job matching, skill gap detection, and interview preparation. Upload your resume and get instant career guidance.">
-    <title>AI Resume Analyser | Study-Buddy</title>
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='img/favicon-32.png') }}">
-    <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='img/favicon-16.png') }}">
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='img/apple-touch-icon.png') }}">
+{% extends "base.html" %}
+{# Standalone page moved onto base.html (UI foundation, Dec 2026). The page's own
+   markup is unchanged; base.html now owns the document shell. #}
+{% block theme %}resume{% endblock %}
+{% block title %}AI Resume Analyser | Study-Buddy{% endblock %}
+{% block meta_description %}AI-powered resume analyzer with ATS scoring, semantic job matching, skill gap detection, and interview preparation. Upload your resume and get instant career guidance.{% endblock %}
+{% block body_class %}sb-workspace{% endblock %}
+{% block head_early %}
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/bento.css') }}">
+{% endblock %}
+{% block css_before_kinetic %}
     <link rel="stylesheet" href="{{ url_for('static', filename='css/resume_style.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/kinetic.css') }}">
+{% endblock %}
+{% block head %}
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2310b981'/><path d='M30 52l12 12 28-30' stroke='white' stroke-width='10' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
     <style>
     /* a11y: skip link (same rules as base.html) */
@@ -30,16 +29,15 @@
         #main-content table { display: block; overflow-x: auto; }
     }
     </style>
-    <!-- UX-01 global mobile-overflow guard (audit fix, 2026-10-28):
-         same shared guard as templates/base.html -- this template does
-         not extend base, so it carries its own copy. -->
-    <style>img, table, video, iframe, embed, object{max-width:100%}pre{max-width:100%;overflow-x:auto}html, body{overflow-x:clip}</style>
-</head>
-<body class="sb-workspace">
-    <a class="skip-link" href="#main-content">Skip to main content</a>
+{% endblock %}
+{% block scroll_progress %}{% endblock %}
+{% block ambient %}{% endblock %}
+{% block nav %}
     <!-- Navigation -->
     {% set nav_active = 'resume' %}
     {% include "_site_nav.html" %}
+{% endblock %}
+{% block main %}
     <main id="main-content" tabindex="-1">
 
     <!-- Mode A intro, separated from the Mode B workspace below. -->
@@ -438,45 +436,44 @@
 
     <!-- Footer -->
     </main>
-    <footer class="b-footer">
-        <div class="b-wrap b-foot-in">
-            <span>&copy; 2026 Study-Buddy</span>
-            <span>
-                <a href="{{ url_for('privacy') }}">Privacy</a>
-                <a href="{{ url_for('terms') }}">Terms</a>
-                <a href="{{ url_for('index') }}">Home</a>
-            </span>
-        </div>
-    </footer>
+{% endblock %}
+{% block core_scripts %}
 
-    <!-- Loading Overlay -->
-    <div class="loading-overlay" id="loadingOverlay">
-        <div class="loading-spinner"></div>
-        <div class="loading-text">Analyzing your resume...</div>
-        <div class="loading-steps" id="loadingSteps">
-            <div class="loading-step" data-step="1">
-                <span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 2h12M6 22h12M7 2v4l5 5 5-5V2M7 22v-4l5-5 5 5v4"/></svg></span>
-                <span>Extracting text from document</span>
-            </div>
-            <div class="loading-step" data-step="2">
-                <span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 2h12M6 22h12M7 2v4l5 5 5-5V2M7 22v-4l5-5 5 5v4"/></svg></span>
-                <span>Identifying skills &amp; experience</span>
-            </div>
-            <div class="loading-step" data-step="3">
-                <span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 2h12M6 22h12M7 2v4l5 5 5-5V2M7 22v-4l5-5 5 5v4"/></svg></span>
-                <span>Scoring skills &amp; keyword match</span>
-            </div>
-            <div class="loading-step" data-step="4">
-                <span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 2h12M6 22h12M7 2v4l5 5 5-5V2M7 22v-4l5-5 5 5v4"/></svg></span>
-                <span>Calculating resume readiness</span>
-            </div>
-            <div class="loading-step" data-step="5">
-                <span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 2h12M6 22h12M7 2v4l5 5 5-5V2M7 22v-4l5-5 5 5v4"/></svg></span>
-                <span>Generating recommendations</span>
-            </div>
-        </div>
+    {# Analysis wait (structure 4: staggered statement + real stages, after
+       Synchronized's loader; Study-Buddy colours). Stages come from
+       analysis_stages.js and move only on real upload/response events. #}
+    <div class="sb-wait" id="sbWait" role="dialog" aria-modal="true" aria-labelledby="sbWaitTitle" hidden>
+      <div class="sb-wait__inner">
+        <p class="sb-wait__kicker"><b>Resume</b> / Analysis</p>
+        <h2 class="sb-wait__statement" id="sbWaitTitle" tabindex="-1">
+          <span class="sb-wait__mask"><span class="sb-wait__line">Reading</span></span>
+          <span class="sb-wait__mask sb-wait__mask--2"><span class="sb-wait__line">your</span></span>
+          <span class="sb-wait__mask sb-wait__mask--3"><span class="sb-wait__line">resume<span class="sb-wait__dot">.</span></span></span>
+        </h2>
+        <ol class="sb-stages" aria-label="Analysis progress">
+          <li class="sb-stage" data-stage="upload" data-state="wait" data-say="Uploading your file.">
+            <span class="sb-stage__num">01</span><span class="sb-stage__name">Uploading</span>
+            <span class="sb-stage__track" aria-hidden="true"><i data-stage-bar></i></span>
+            <span class="sb-stage__val" data-stage-val>&mdash;</span>
+          </li>
+          <li class="sb-stage" data-stage="read" data-state="wait" data-say="Upload finished. The server is reading and scoring your resume.">
+            <span class="sb-stage__num">02</span><span class="sb-stage__name">Reading and scoring</span>
+            <span class="sb-stage__track sb-stage__track--open" aria-hidden="true"></span>
+            <span class="sb-stage__val" data-stage-val>&mdash;</span>
+          </li>
+          <li class="sb-stage" data-stage="done" data-state="wait" data-say="Report ready. Opening it now.">
+            <span class="sb-stage__num">03</span><span class="sb-stage__name">Report ready</span>
+            <span class="sb-stage__track" aria-hidden="true"></span>
+            <span class="sb-stage__val" data-stage-val>&mdash;</span>
+          </li>
+        </ol>
+        <p class="sb-wait__note">Reading and scoring run as one step on the server, so step 02 shows time elapsed, not a percentage.</p>
+        <button type="button" class="sb-wait__cancel" id="sbWaitCancel">Cancel</button>
+        <p class="sr-only" role="status" data-stage-live></p>
+      </div>
     </div>
 
+    <script src="{{ url_for('static', filename='js/analysis_stages.js') }}"></script>
     <script src="{{ url_for('static', filename='js/resume_script.js') }}"></script>
     <script src="{{ url_for('static', filename='js/jd_match.js') }}"></script>
     <script src="{{ url_for('static', filename='js/bullet_rewriter.js') }}"></script>
@@ -486,7 +483,4 @@
     <script src="{{ url_for('static', filename='js/resume_demos.js') }}" defer></script>
     <script src="{{ url_for('static', filename='js/bento.js') }}" defer></script>
     <script src="{{ url_for('static', filename='js/kinetic.js') }}" defer></script>
-    {% include "_csp_beacon.html" %}
-    <script src="{{ url_for('static', filename='js/cursor.js') }}" defer></script>
-</body>
-</html>
+{% endblock %}

@@ -129,8 +129,10 @@ function initUpload() {
             return;
         }
 
-        if (file.size > 16 * 1024 * 1024) {
-            showError('File is too large. Maximum size is 16MB.');
+        // The parser's cap (studybuddy/parsing.py MAX_RESUME_BYTES), not the
+        // 16 MB web ceiling: anything between the two would fail on the server.
+        if (file.size > 5 * 1024 * 1024) {
+            showError('File is too large. Maximum size is 5 MB.');
             return;
         }
 
@@ -178,104 +180,68 @@ function initUpload() {
                 return;
             }
 
-            // Show loading
-            const loadingOverlay = document.getElementById('loadingOverlay');
-            loadingOverlay.classList.add('show');
-            analyzeBtn.disabled = true;
-
-            // Animate loading steps
-            animateLoadingSteps();
-
-            // Submit form
+            const overlay = document.getElementById('sbWait');
+            const cancelBtn = document.getElementById('sbWaitCancel');
+            const stages = window.SBStages.view(overlay);
             const formData = new FormData();
             formData.append('resume', fileInput.files[0]);
 
-            // CSRF token (P2#11 follow-up: fetch-driven /analyze now sends the
+            // CSRF token (P2#11 follow-up: the XHR to /analyze sends the
             // session token via X-CSRFToken instead of being exempt).
             const headers = {};
             const tokenMeta = document.querySelector('meta[name="csrf-token"]');
             if (tokenMeta) headers['X-CSRFToken'] = tokenMeta.getAttribute('content');
 
-            try {
-                const response = await fetch('/analyze', {
-                    method: 'POST',
-                    headers: headers,
-                    body: formData
-                });
+            analyzeBtn.disabled = true;
+            hideError();
+            const job = window.SBStages.send({ url: '/analyze', formData, headers, view: stages });
+            openWait(overlay, () => job.abort());
+            cancelBtn.onclick = () => job.abort();
 
-                const data = await response.json();
-
-                if (data.success && data.redirect) {
-                    // Complete all loading steps
-                    completeAllSteps();
-                    setTimeout(() => {
-                        window.location.href = data.redirect;
-                    }, 600);
-                } else {
-                    loadingOverlay.classList.remove('show');
-                    analyzeBtn.disabled = false;
-                    showError(data.error || 'Analysis failed. Please try again.');
-                }
-            } catch (err) {
-                console.error('Upload error:', err);
-                loadingOverlay.classList.remove('show');
-                analyzeBtn.disabled = false;
-                showError('Network error. Please check your connection and try again.');
+            const res = await job.promise;
+            if (res.ok && res.data && res.data.success && res.data.redirect) {
+                stages.done('Ready');
+                // Long enough to see step 03 tick, short enough not to stall.
+                setTimeout(() => { window.location.href = res.data.redirect; }, 400);
+                return;
             }
+            closeWait(overlay);
+            analyzeBtn.disabled = false;
+            showError(res.aborted
+                ? 'Stopped. The server may still finish this analysis.'
+                : window.SBStages.errorText(res, 'Analysis failed. Please try again.'));
+            analyzeBtn.focus();
         });
     }
 }
 
 // ================================================
-// LOADING ANIMATION
+// ANALYSIS WAIT SCREEN (stages: static/js/analysis_stages.js)
 // ================================================
-let loadingTimer;
-let isAnalysisComplete = false;
+// While open, everything behind the dialog is inert, Tab stays on the
+// Cancel button and Escape cancels. Nothing here advances a stage.
+let waitKeyHandler = null;
 
-function animateLoadingSteps() {
-    isAnalysisComplete = false;
-    const steps = document.querySelectorAll('.loading-step');
-    let currentStep = 0;
-
-    // Reset all steps first
-    steps.forEach(step => {
-        step.classList.remove('active', 'done');
-        step.querySelector('.step-icon').textContent = '⏳';
+function openWait(overlay, onCancel) {
+    Array.from(document.body.children).forEach((el) => {
+        if (el !== overlay && el.tagName !== 'SCRIPT') el.inert = true;
     });
-
-    function activateStep() {
-        if (isAnalysisComplete) return;
-
-        if (currentStep < steps.length) {
-            // Mark previous as done
-            if (currentStep > 0) {
-                steps[currentStep - 1].classList.remove('active');
-                steps[currentStep - 1].classList.add('done');
-                steps[currentStep - 1].querySelector('.step-icon').textContent = '✅';
-            }
-            
-            // Activate current
-            steps[currentStep].classList.add('active');
-            steps[currentStep].querySelector('.step-icon').textContent = '⚡';
-            
-            currentStep++;
-            loadingTimer = setTimeout(activateStep, 1500 + Math.random() * 1000);
-        }
-    }
-
-    activateStep();
+    document.documentElement.classList.add('sb-wait-open');
+    overlay.hidden = false;
+    overlay.querySelector('#sbWaitTitle').focus();
+    waitKeyHandler = (e) => {
+        if (e.key === 'Escape') { e.preventDefault(); onCancel(); }
+        if (e.key === 'Tab') { e.preventDefault(); overlay.querySelector('#sbWaitCancel').focus(); }
+    };
+    document.addEventListener('keydown', waitKeyHandler);
 }
 
-function completeAllSteps() {
-    isAnalysisComplete = true;
-    clearTimeout(loadingTimer);
-    
-    const steps = document.querySelectorAll('.loading-step');
-    steps.forEach(step => {
-        step.classList.remove('active');
-        step.classList.add('done');
-        step.querySelector('.step-icon').textContent = '✅';
-    });
+function closeWait(overlay) {
+    Array.from(document.body.children).forEach((el) => { el.inert = false; });
+    document.documentElement.classList.remove('sb-wait-open');
+    overlay.hidden = true;
+    if (waitKeyHandler) document.removeEventListener('keydown', waitKeyHandler);
+    waitKeyHandler = null;
 }
 
 // ================================================

@@ -1,71 +1,199 @@
 {% extends "base.html" %}
-{% block title %}Try It Now — Study Buddy{% endblock %}
+{# /try — the no-signup resume check. Layout: inputs on the left, the result
+   on the right, so the score appears next to the upload instead of on a new
+   page. Structure adapted from Terminal Industries' yard calculator (by
+   REJOUICE, Awwwards Site of the Month, Sep 2025); colours and type are
+   Study-Buddy's light editorial theme, the same as the landing page.
+   The result panel only ever shows numbers /analyze returned ("preview");
+   until then it shows dashes, never a sample score. #}
+{% block title %}Check your resume free | Study-Buddy{% endblock %}
+{% block meta_description %}Upload a PDF or DOCX resume and get a free readiness report in seconds. No sign-up and no AI calls.{% endblock %}
+{% block body_class %}sb-editorial sb-try-page{% endblock %}
 {% block head %}<meta name="csrf-token" content="{{ csrf_token() }}">{% endblock %}
 {% block content %}
-<div class="demo-page">
-  <h1>Try Study Buddy — No Signup Needed</h1>
-  <p>Upload your resume and get an instant <strong>Resume Readiness</strong> report.
-     No account, no AI calls, nothing stored.</p>
+<div class="sb-try">
+  <header class="sb-try__head">
+    <p class="sb-kicker">Free · no sign-up · no AI calls</p>
+    <h1 class="sb-display sb-try__title">Check your <span class="sb-accent-lime">resume</span></h1>
+    <p class="sb-lede">Upload a resume and get a readiness report in seconds. The file is deleted
+       once it has been read; the report is kept for 24 hours so you can open it, then removed.</p>
+  </header>
 
-  <div class="demo-upload">
-    <h2>Upload Resume</h2>
-    <form id="demo-form" enctype="multipart/form-data">
-      <input type="file" id="resume" aria-label="Upload your resume" name="resume"
-             accept=".pdf,.docx" required>
-      <button type="submit" id="demo-submit">Analyze</button>
+  <div class="sb-check">
+    <span class="sb-check__cross sb-check__cross--tl" aria-hidden="true">+</span>
+    <span class="sb-check__cross sb-check__cross--tr" aria-hidden="true">+</span>
+    <span class="sb-check__cross sb-check__cross--bl" aria-hidden="true">+</span>
+    <span class="sb-check__cross sb-check__cross--br" aria-hidden="true">+</span>
+
+    <form class="sb-check__inputs" id="demo-form" enctype="multipart/form-data" novalidate>
+      <p class="sb-check__step"><b>01</b> Your resume</p>
+      <div class="sb-drop" id="demo-drop">
+        <input type="file" id="resume" name="resume" accept=".pdf,.docx" required
+               aria-describedby="demo-file-hint demo-error">
+        <label for="resume" class="sb-drop__label">
+          <span class="sb-drop__title" id="demo-file-name">Drop a PDF or DOCX here</span>
+          <span class="sb-drop__hint">or click to choose a file</span>
+        </label>
+      </div>
+      <p class="sb-check__note" id="demo-file-hint">PDF or DOCX, up to 5&nbsp;MB. No resume handy?
+         <a href="{{ url_for('static', filename='sample_resume.docx') }}" download>Download a sample resume</a>
+         and upload it.</p>
+
+      <p class="sb-check__step"><b>02</b> Check it</p>
+      <button type="submit" id="demo-submit" class="sb-btn sb-btn--primary sb-check__submit">Check my resume →</button>
+      <ol class="sb-stages sb-stages--light" id="demo-stages" aria-label="Check progress" hidden>
+        <li class="sb-stage" data-stage="upload" data-state="wait" data-say="Uploading your file.">
+          <span class="sb-stage__num">01</span><span class="sb-stage__name">Uploading</span>
+          <span class="sb-stage__track" aria-hidden="true"><i data-stage-bar></i></span>
+          <span class="sb-stage__val" data-stage-val>&mdash;</span>
+        </li>
+        <li class="sb-stage" data-stage="read" data-state="wait" data-say="Upload finished. Reading and scoring your resume.">
+          <span class="sb-stage__num">02</span><span class="sb-stage__name">Reading and scoring</span>
+          <span class="sb-stage__track sb-stage__track--open" aria-hidden="true"></span>
+          <span class="sb-stage__val" data-stage-val>&mdash;</span>
+        </li>
+        <li class="sb-stage" data-stage="done" data-state="wait" data-say="Report ready.">
+          <span class="sb-stage__num">03</span><span class="sb-stage__name">Report ready</span>
+          <span class="sb-stage__track" aria-hidden="true"></span>
+          <span class="sb-stage__val" data-stage-val>&mdash;</span>
+        </li>
+      </ol>
+      <p class="sr-only" role="status" id="demo-live" data-stage-live></p>
+      <p id="demo-error" class="sb-check__error" role="alert" hidden></p>
     </form>
-    <p>PDF or DOCX, up to 10&nbsp;MB. Or
-       <a href="{{ url_for('static', filename='sample_resume.docx') }}"
-             download>download a sample resume</a> to try it instantly.</p>
-    <p id="demo-status" hidden>Analyzing your resume…</p>
-    <p id="demo-error" class="demo-error" role="alert" hidden></p>
+
+    <section class="sb-check__result" id="demo-result" aria-labelledby="demo-result-title" data-state="empty">
+      <h2 class="sb-check__result-title" id="demo-result-title">Your report</h2>
+      <p class="sb-check__score" aria-live="polite" aria-atomic="true">
+        <span class="sb-check__score-num" id="demo-score">—</span>
+        <span class="sb-check__score-max">/ <span id="demo-score-max">100</span></span>
+        <span class="sb-check__grade" id="demo-grade"></span>
+      </p>
+      <ul class="sb-check__rows" id="demo-rows">
+        <li><span>Section completeness</span><span class="sb-check__bar"><i></i></span><span>—</span></li>
+        <li><span>Skills &amp; keywords</span><span class="sb-check__bar"><i></i></span><span>—</span></li>
+        <li><span>Content quality</span><span class="sb-check__bar"><i></i></span><span>—</span></li>
+        <li><span>Contact details</span><span class="sb-check__bar"><i></i></span><span>—</span></li>
+        <li><span>Experience</span><span class="sb-check__bar"><i></i></span><span>—</span></li>
+        <li><span>Formatting</span><span class="sb-check__bar"><i></i></span><span>—</span></li>
+      </ul>
+      <a class="sb-btn sb-check__open" id="demo-open" href="#" hidden>Open the full report →</a>
+      <p class="sb-check__method">A heuristic quality estimate from your resume's own text, not a real
+         applicant-tracking score. The full report explains every number.</p>
+    </section>
   </div>
 
-  <div class="demo-cta">
-    <h2>Free &amp; open source</h2>
-    <p>Study Buddy is built in the open — read the code, report a bug, or
-       contribute a question set. If it helps your placement prep, a star
-       helps other students find it.</p>
-    <p><a href="https://github.com/Vivek492005/STUDY-BUDDY"
-          target="_blank" rel="noopener">View on GitHub</a></p>
-    <p><a href="{{ url_for('auth.register') }}">Create a free account</a>
-       to save reports, track progress, and unlock AI features.</p>
-  </div>
+  <section class="sb-try__more" aria-labelledby="try-more-title">
+    <h2 class="sb-try__more-title" id="try-more-title">Free &amp; open source</h2>
+    <p>Study-Buddy is built in the open: read the code, report a bug, or contribute a question set.
+       If it helps your placement prep, a star helps other students find it.</p>
+    <p class="sb-try__links">
+      <a class="sb-btn sb-btn--outline" href="https://github.com/Vivek492005/STUDY-BUDDY" target="_blank" rel="noopener">View on GitHub</a>
+      <a class="sb-btn sb-btn--outline" href="{{ url_for('auth.register') }}">Create a free account</a>
+    </p>
+    <p class="sb-check__note">An account saves your reports, tracks progress and unlocks the AI features.</p>
+  </section>
 </div>
+<script src="{{ url_for('static', filename='js/analysis_stages.js') }}"></script>
 <script nonce="{{ csp_nonce() }}">
-document.getElementById('demo-form').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const err = document.getElementById('demo-error');
-  const status = document.getElementById('demo-status');
-  const btn = document.getElementById('demo-submit');
-  err.hidden = true;
-  status.hidden = false;
-  btn.disabled = true;
-  try {
-    const fd = new FormData();
-    fd.append('resume', document.getElementById('resume').files[0]);
-    const token = document.querySelector('meta[name="csrf-token"]').content;
-    const r = await fetch('/analyze', {
-      method: 'POST',
-      body: fd,
-      headers: {'X-CSRFToken': token}
+(function () {
+  var form = document.getElementById('demo-form');
+  var input = document.getElementById('resume');
+  var drop = document.getElementById('demo-drop');
+  var fileName = document.getElementById('demo-file-name');
+  var err = document.getElementById('demo-error');
+  var stagesEl = document.getElementById('demo-stages');
+  var btn = document.getElementById('demo-submit');
+  var result = document.getElementById('demo-result');
+  var open = document.getElementById('demo-open');
+
+  function showError(msg) { err.textContent = msg; err.hidden = false; }
+  function clearError() { err.hidden = true; err.textContent = ''; }
+
+  input.addEventListener('change', function () {
+    clearError();
+    if (input.files[0] && input.files[0].size > window.SBStages.MAX_BYTES) {
+      showError('That file is larger than 5 MB. Try a shorter PDF or DOCX.');
+    }
+    fileName.textContent = input.files[0] ? input.files[0].name : 'Drop a PDF or DOCX here';
+    drop.classList.toggle('has-file', !!input.files[0]);
+  });
+  ['dragenter', 'dragover'].forEach(function (t) {
+    drop.addEventListener(t, function () { drop.classList.add('is-over'); });
+  });
+  ['dragleave', 'drop'].forEach(function (t) {
+    drop.addEventListener(t, function () { drop.classList.remove('is-over'); });
+  });
+
+  function fmt(n) {
+    // The scorer rounds to one decimal; show whole numbers without ".0".
+    var v = Math.round(Number(n) * 10) / 10;
+    return (v % 1 === 0) ? String(v) : v.toFixed(1);
+  }
+
+  function render(preview, href) {
+    document.getElementById('demo-score').textContent = fmt(preview.score);
+    document.getElementById('demo-score-max').textContent = fmt(preview.max || 100);
+    document.getElementById('demo-grade').textContent = preview.grade_label || '';
+    var rows = document.getElementById('demo-rows');
+    rows.textContent = '';
+    (preview.breakdown || []).forEach(function (r) {
+      var li = document.createElement('li');
+      var label = document.createElement('span'); label.textContent = r.label;
+      var bar = document.createElement('span'); bar.className = 'sb-check__bar';
+      var fill = document.createElement('i');
+      var pct = r.max ? Math.max(0, Math.min(100, (Number(r.score) / Number(r.max)) * 100)) : 0;
+      fill.style.width = Math.round(pct) + '%';
+      bar.appendChild(fill);
+      var val = document.createElement('span'); val.textContent = fmt(r.score) + ' / ' + fmt(r.max);
+      li.appendChild(label); li.appendChild(bar); li.appendChild(val);
+      rows.appendChild(li);
     });
-    const data = await r.json().catch(() => null);
-    if (r.ok && data && data.redirect) {
-      window.location.href = data.redirect;
+    open.href = href;
+    open.hidden = false;
+    result.dataset.state = 'done';
+    open.focus();
+  }
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    clearError();
+    if (!input.files[0]) {
+      showError('Choose a PDF or DOCX resume first.');
+      input.focus();
       return;
     }
-    err.textContent = (data && data.error)
-      ? data.error
-      : 'Something went wrong. Please try a PDF or DOCX resume.';
-    err.hidden = false;
-  } catch (_) {
-    err.textContent = 'Network error — please check your connection and try again.';
-    err.hidden = false;
-  } finally {
-    status.hidden = true;
+    if (input.files[0].size > window.SBStages.MAX_BYTES) {
+      showError('That file is larger than 5 MB. Try a shorter PDF or DOCX.');
+      input.focus();
+      return;
+    }
+    btn.disabled = true;
+    result.dataset.state = 'busy';
+    stagesEl.hidden = false;
+    // The live region sits outside the list so it is announced even though
+    // the list itself was hidden a moment ago.
+    var view = window.SBStages.view(form);
+    var fd = new FormData();
+    fd.append('resume', input.files[0]);
+    var token = document.querySelector('meta[name="csrf-token"]').content;
+    var res = await window.SBStages.send({
+      url: '/analyze', formData: fd, headers: {'X-CSRFToken': token}, view: view
+    }).promise;
     btn.disabled = false;
-  }
-});
+    if (res.ok && res.data && res.data.redirect) {
+      view.done('Ready');
+      if (res.data.preview && res.data.preview.score != null) {
+        render(res.data.preview, res.data.redirect);
+      } else {
+        window.location.href = res.data.redirect;
+      }
+      return;
+    }
+    stagesEl.hidden = true;
+    result.dataset.state = 'empty';
+    showError(window.SBStages.errorText(res, 'Something went wrong. Please try a PDF or DOCX resume.'));
+  });
+})();
 </script>
 {% endblock %}

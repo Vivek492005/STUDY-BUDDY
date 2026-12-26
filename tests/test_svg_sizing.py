@@ -25,8 +25,6 @@ SIZED_WRAPPERS = {
     "career-icon",    # .career-icon svg { width:1.4em }
     "feedback-icon",  # .feedback-icon svg { width:1.4em }
     "step-icon",      # .step-icon svg { width:1.4em }
-    "sb-side-nav",    # .sb-side-nav a svg { width:19px; height:19px }
-    "sb-side-foot",   # .sb-side-foot a svg { width:19px; height:19px }
     "file-icon",      # .file-icon svg
     "brand-icon",     # .brand-icon svg (resume_style)
     "score-ring",     # .score-ring svg { width:200px; height:200px }
@@ -34,6 +32,7 @@ SIZED_WRAPPERS = {
     "b-ring",         # .b-ring { width:210px; height:210px }
     "research-wave",  # .research-wave { width:100%; height:200px }
     "b-dropbtn",      # .b-dropbtn svg { width:12px; height:12px } (nav chevrons)
+    "sb-brush",       # .sb-hero-visual .sb-brush { width:78% } (landing hero art)
 }
 
 

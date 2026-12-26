@@ -130,6 +130,29 @@ def test_roadmaps_home_renders(client):
     assert 'gap-run' in html
 
 
+def test_roadmaps_browse_is_one_step_per_domain(client):
+    """Structure 3: the browse list is one sticky-cover step per domain,
+    with every roadmap linked exactly once and counts taken from the data."""
+    import re
+    from studybuddy.learning_roadmaps import list_domains, list_skills
+    html = client.get("/learn/roadmaps").get_data(as_text=True)
+    domains = list_domains()
+    skills = list_skills()
+    steps = re.findall(r'class="sb-shelf__step sb-tone-\d" id="rm-domain-(\d+)"', html)
+    assert steps == [str(i) for i in range(1, len(domains) + 1)]
+    # The jump index points at every step.
+    for i in range(1, len(domains) + 1):
+        assert f'href="#rm-domain-{i}"' in html
+    rows = re.findall(r'class="sb-shelf__row skill-card" data-domain="[^"]*" href="/learn/roadmaps/([^"]+)"', html)
+    assert sorted(rows) == sorted(s["id"] for s in skills)
+    for domain, count in domains:
+        resources = sum(s["num_resources"] for s in skills if s["domain"] == domain)
+        noun = "roadmap" if count == 1 else "roadmaps"
+        assert f"{count} {noun} · {resources} free resources" in html, domain
+    assert f"Showing all {len(skills)} roadmaps" in html
+    assert 'id="skill-filter"' not in html  # the jump index replaced it
+
+
 def test_roadmap_detail_renders(client):
     sid = skill_ids()[0]
     r = client.get(f"/learn/roadmaps/{sid}")

@@ -736,20 +736,38 @@ def test_propose_slots_non_host_rejected(authed_client, app):
     assert r.status_code == 403
 
 
-def test_accept_slot_schedules_room(authed_client, app):
+def _slot_in(days):
+    """A slot string relative to now. A hard-coded date expires: this test
+    pinned 2026-12-20, which turned into a past slot on that day."""
+    when = datetime.now(timezone.utc) + timedelta(days=days)
+    return when.strftime("%Y-%m-%d 18:00")
+
+
+def _accept_slot(authed_client, app, slot, other):
     token = _two_users_room(authed_client, app)
     room = _room(app, token)
     _login_as(authed_client, "aarav@example.com")
     authed_client.post("/peer/api/rooms/%d/slots" % room.id,
-                       json={"slots": "2026-12-20 18:00, 2026-12-21 18:00"})
+                       json={"slots": "%s, %s" % (slot, other)})
     _login_as(authed_client, "priya@example.com")
     r = authed_client.post("/peer/api/room/%s/slot/accept" % token,
-                           json={"slot": "2026-12-20 18:00"})
+                           json={"slot": slot})
+    return token, r
+
+
+def test_accept_slot_schedules_room(authed_client, app):
+    slot = _slot_in(30)
+    token, r = _accept_slot(authed_client, app, slot, _slot_in(31))
     assert r.status_code == 200
-    body = r.get_json()
-    assert body["status"] == "waiting"
+    assert r.get_json()["status"] == "waiting"
     room = _room(app, token)
-    assert room.scheduled_at.strftime("%Y-%m-%d %H:%M") == "2026-12-20 18:00"
+    assert room.scheduled_at.strftime("%Y-%m-%d %H:%M") == slot
+
+
+def test_accept_past_slot_starts_room(authed_client, app):
+    token, r = _accept_slot(authed_client, app, _slot_in(-2), _slot_in(-1))
+    assert r.status_code == 200
+    assert r.get_json()["status"] == "in_progress"
 
 
 def test_accept_unproposed_slot_rejected(authed_client, app):

@@ -1,5 +1,5 @@
 # Dev/test dependencies (OPS-01). Compile with:
-#   uv pip compile --generate-hashes --python-version 3.12 --output-file=requirements-dev.txt requirements-dev.in
+#   uv pip compile --generate-hashes --python-version 3.12 --python-platform linux --output-file=requirements-dev.txt requirements-dev.in
 -r requirements.in
 pytest==9.1.1
 pytest-xdist==3.8.0
