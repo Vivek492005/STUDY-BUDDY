@@ -1946,6 +1946,26 @@ def _utcnow_naive():
     return datetime.now(UTC).replace(tzinfo=None)
 
 
+def _analysis_preview(ats):
+    """Small summary of a finished resume analysis, for pages that show the
+    score next to the upload before opening the full report (/try).
+
+    Every number is copied from calculate_ats_score's own result; nothing
+    is estimated or rounded here. Returns None if the scorer gave nothing.
+    """
+    if not isinstance(ats, dict):
+        return None
+    breakdown = ats.get('breakdown') or {}
+    rows = []
+    for key in ('sections', 'skills', 'content', 'contact', 'experience', 'formatting'):
+        part = breakdown.get(key)
+        if isinstance(part, dict):
+            rows.append({'label': part.get('label') or key.title(),
+                         'score': part.get('score'), 'max': part.get('max')})
+    return {'score': ats.get('total_score'), 'max': ats.get('max_score'),
+            'grade_label': ats.get('grade_label'), 'breakdown': rows}
+
+
 def _purge_expired_anonymous():
     """Delete expired anonymous analyses (best-effort, never raises)."""
     try:
@@ -3908,7 +3928,8 @@ def register_routes(app):
     @app.route('/try')
     @limiter.limit("20 per hour")
     def try_demo():
-        """PROD-03: Zero-friction demo — no signup, no LLM, stores nothing."""
+        """PROD-03: Zero-friction demo: no signup, no LLM. The upload is deleted
+        after parsing; the report lives 24h as an AnonymousAnalysis row."""
         return render_template('try_demo.html')
 
     @app.route('/api/admin/funnel')
@@ -4804,7 +4825,8 @@ def register_routes(app):
                 # Wave 5 #27: a completed resume analysis earns XP (logged-in only).
                 _momentum_hook(current_user.id, 'resume_analyzed')
                 return jsonify({'success': True,
-                                'redirect': url_for('view_result', analysis_id=f'db-{row.id}')})
+                                'redirect': url_for('view_result', analysis_id=f'db-{row.id}'),
+                                'preview': _analysis_preview(ats_result)})
 
             analysis_id = uuid.uuid4().hex
             anon = AnonymousAnalysis(
@@ -4830,7 +4852,8 @@ def register_routes(app):
                 pass
             _purge_expired_anonymous()
             return jsonify({'success': True,
-                            'redirect': url_for('view_result', analysis_id=analysis_id)})
+                            'redirect': url_for('view_result', analysis_id=analysis_id),
+                            'preview': _analysis_preview(ats_result)})
 
         except Exception:
             log.exception("Resume analysis failed")

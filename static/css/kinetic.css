@@ -2113,3 +2113,98 @@ body h2.sb-kicker b { color: var(--sb-lime); font-weight: 500; }
   .sb-index .sb-index__go { grid-column: 3; grid-row: 1; }
   .sb-hub-head .sb-metabar { flex-direction: column; }
 }
+
+/* ── Structure: inputs left, live result right (/try) ────────────────────
+   Adapted from Terminal Industries' yard calculator (REJOUICE, Awwwards
+   Site of the Month, Sep 2025): the form and its answer share one framed
+   panel, with "+" marks on the frame corners. Light editorial page, dark
+   result side, Study-Buddy colours. The file input stays a real, focusable
+   input stretched over the drop zone (not display:none), so keyboard and
+   screen-reader users reach it and dropping a file onto it works natively.
+   Selectors use two classes where body.sb-editorial/sb-base rules would
+   otherwise recolour headings. */
+.sb-try { padding: clamp(32px, 6vw, 72px) 0 clamp(48px, 8vw, 96px); }
+.sb-try__head { max-width: 860px; margin-bottom: clamp(28px, 4vw, 48px); }
+.sb-try .sb-try__title { font-size: clamp(3rem, 8vw, 6.5rem); margin-top: 12px; }
+.sb-try .sb-lede { max-width: 640px; margin-bottom: 0; }
+.sb-check {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  border: 2px solid var(--sb-ink); background: #fff; color: var(--sb-ink);
+}
+.sb-check__cross { position: absolute; z-index: 2; font-family: var(--sb-mono); font-size: 1.1rem; line-height: 1; color: var(--sb-ink); }
+.sb-check__cross--tl { top: -0.7rem; left: -0.45rem; }
+.sb-check__cross--tr { top: -0.7rem; right: -0.45rem; }
+.sb-check__cross--bl { bottom: -0.7rem; left: -0.45rem; }
+.sb-check__cross--br { bottom: -0.7rem; right: -0.45rem; }
+.sb-check__inputs { padding: clamp(20px, 3vw, 40px); display: flex; flex-direction: column; gap: 12px; }
+.sb-check__step {
+  font-family: var(--sb-mono); font-size: 0.76rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--sb-muted-dark); margin: 6px 0 0;
+}
+.sb-check__step b { color: var(--sb-blue); font-weight: 500; margin-right: 0.6em; }
+.sb-drop {
+  position: relative; display: flex; min-height: 160px; background: var(--sb-paper-2);
+  border: 2px dashed var(--sb-ink);
+  transition: background-color var(--sb-dur-1) var(--sb-ease-out);
+}
+.sb-drop input[type="file"] {
+  position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; z-index: 1;
+}
+.sb-drop:hover, .sb-drop.is-over { background: var(--sb-lime); }
+.sb-drop:focus-within { outline: 3px solid var(--sb-blue); outline-offset: 3px; }
+.sb-drop.has-file { border-style: solid; }
+.sb-drop__label { margin: auto; padding: 24px; display: flex; flex-direction: column; gap: 8px; text-align: center; pointer-events: none; }
+.sb-drop__title {
+  font-family: var(--sb-display); font-weight: 700; text-transform: uppercase;
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem); line-height: 1; overflow-wrap: anywhere;
+}
+.sb-drop__hint { font-family: var(--sb-mono); font-size: 0.8rem; color: var(--sb-muted-dark); }
+.sb-try .sb-check__note { font-size: 0.9rem; line-height: 1.55; color: #3f3f3a; margin: 0; }
+.sb-try .sb-check__note a { color: var(--sb-blue); }
+.sb-check__submit { align-self: flex-start; }
+.sb-check__submit[disabled] { opacity: 0.6; cursor: progress; }
+.sb-check__status { font-family: var(--sb-mono); font-size: 0.82rem; margin: 0; }
+.sb-check__error { color: #b42318; font-size: 0.92rem; font-weight: 600; margin: 0; }
+.sb-check__result {
+  background: var(--sb-ink); color: #fff; padding: clamp(20px, 3vw, 40px);
+  display: flex; flex-direction: column; gap: 16px;
+}
+.sb-check .sb-check__result-title {
+  font-family: var(--sb-mono); font-size: 0.76rem; font-weight: 500; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--sb-muted-light); margin: 0;
+}
+.sb-check__score { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; margin: 0; }
+.sb-check__score-num {
+  font-family: var(--sb-display); font-weight: 800; font-size: clamp(4.5rem, 9vw, 7.5rem);
+  line-height: 0.85; color: var(--sb-lime); font-variant-numeric: tabular-nums;
+}
+.sb-check__result:not([data-state="done"]) .sb-check__score-num { color: #4a4a47; }
+.sb-check__score-max { font-family: var(--sb-mono); font-size: 1rem; color: var(--sb-muted-light); }
+.sb-check__grade {
+  font-family: var(--sb-mono); font-size: 0.76rem; letter-spacing: 0.08em; text-transform: uppercase;
+  background: var(--sb-lime); color: var(--sb-lime-ink); padding: 2px 8px;
+}
+.sb-check__grade:empty { display: none; }
+.sb-check__rows { list-style: none; margin: 0; padding: 14px 0 0; border-top: 1px solid var(--sb-line-dark); display: grid; gap: 10px; }
+.sb-check__rows li {
+  display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr) 6rem; align-items: center;
+  gap: 12px; font-size: 0.88rem; color: var(--sb-text-soft);
+}
+.sb-check__rows li > span:last-child { font-family: var(--sb-mono); text-align: right; white-space: nowrap; color: #fff; font-variant-numeric: tabular-nums; }
+.sb-check__bar { height: 4px; background: var(--sb-line-dark); }
+.sb-check__bar i { display: block; height: 100%; width: 0; background: #fff; transition: width var(--sb-dur-2) var(--sb-ease-out); }
+.sb-check .sb-check__open { align-self: flex-start; background: var(--sb-lime); color: var(--sb-lime-ink); border-color: var(--sb-lime); }
+.sb-check .sb-check__open:hover { background: #fff; border-color: #fff; color: var(--sb-ink); }
+.sb-check__method { margin: auto 0 0; font-size: 0.78rem; line-height: 1.5; color: var(--sb-muted-light); }
+.sb-try__more { margin-top: clamp(40px, 6vw, 72px); max-width: 760px; }
+.sb-try .sb-try__more-title {
+  font-family: var(--sb-display); font-weight: 800; text-transform: uppercase; color: var(--sb-ink);
+  font-size: clamp(1.8rem, 3vw, 2.4rem); line-height: 1; margin: 0 0 12px;
+}
+.sb-try__more > p { color: #3f3f3a; line-height: 1.6; }
+.sb-try__links { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0 12px; }
+@media (max-width: 860px) {
+  .sb-check { grid-template-columns: minmax(0, 1fr); }
+  .sb-check__rows li { grid-template-columns: minmax(0, 1fr) 6rem; }
+  .sb-check__rows li .sb-check__bar { grid-column: 1 / -1; grid-row: 2; }
+}
