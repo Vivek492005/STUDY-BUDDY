@@ -61,6 +61,31 @@ class TestReproducibleBuilds:
                 f"{pkg}=={ver} missing from dev lockfile"
 
 
+class TestIgnoredVulns:
+    """pip-audit ignores must stay justified, not pile up silently."""
+
+    def test_pillow_imagemath_unused_while_cve_ignored(self):
+        """CI ignores CVE-2026-137940 (Pillow ImageMath) because no code
+        calls ImageMath. If the ignore is still there, that must stay true."""
+        ci = open(os.path.join(REPO, ".github", "workflows", "ci.yml"),
+                  encoding="utf-8").read()
+        if "CVE-2026-137940" not in ci:
+            return
+        skip = {".venv", "venv", "node_modules", ".git", "tests"}
+        users = []
+        for root, dirs, files in os.walk(REPO):
+            dirs[:] = [d for d in dirs if d not in skip]
+            for name in files:
+                if name.endswith(".py"):
+                    path = os.path.join(root, name)
+                    with open(path, encoding="utf-8", errors="ignore") as fh:
+                        if "ImageMath" in fh.read():
+                            users.append(os.path.relpath(path, REPO))
+        assert not users, (
+            "ImageMath is used in %s, so CVE-2026-137940 can no longer be "
+            "ignored in ci.yml" % users)
+
+
 class TestCIFoundation:
     """TEST-01/TEST-12: CI workflow and pre-commit config exist."""
 

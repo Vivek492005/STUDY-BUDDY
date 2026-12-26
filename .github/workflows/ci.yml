@@ -123,7 +123,12 @@ jobs:
       # separately (ARC-09): B311 random-for-shuffling, B105 pass_pct,
       # B110/B112 swallowed-error patterns are not CI blockers.
       - run: bandit -q -r unified_app.py studybuddy/ -x tests -ll
-      - run: pip-audit --desc
+      # CVE-2026-137940 (Pillow ImageMath INT32_MIN / -1 crash) has no fixed
+      # release yet. Nothing here calls ImageMath: Pillow comes in through
+      # pdfplumber, which does not use it either. tests/test_phase1_foundation.py
+      # fails if repo code ever imports ImageMath. Drop this flag once a fixed
+      # Pillow is out and the lockfiles are bumped.
+      - run: pip-audit --desc --ignore-vuln CVE-2026-137940
 
   secrets-scan:
     # SEC-13: fail the build if any secret (API key, token, private key)
