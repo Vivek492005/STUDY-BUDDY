@@ -78,21 +78,17 @@ HIDDEN_ROUTES = [
 
 
 def _nav_html(html):
-    """Extract the top-nav header + app sidebar, not page content.
+    """Extract the top-nav header, not page content.
 
     Landing/dashboard body copy still advertises some hidden
     features (founder decision pending); this batch is nav only,
-    so assertions must be scoped to the nav surfaces.
+    so assertions must be scoped to the nav surface. Since the
+    one-shell change (Dec 2026) the top nav is the only one: the
+    signed-in sidebar (_app_sidebar.html) was removed.
     """
-    parts = []
     m = re.search(r'<header class="b-nav".*?</header>', html, re.S)
-    if m:
-        parts.append(m.group(0))
-    m = re.search(r'<aside class="sb-side".*?</aside>', html, re.S)
-    if m:
-        parts.append(m.group(0))
-    assert parts, "no nav surface found in page"
-    return "\n".join(parts)
+    assert m, "no nav surface found in page"
+    return m.group(0)
 
 
 def _signed_in(client):
@@ -120,19 +116,50 @@ def test_kept_six_and_research_present_in_top_nav(client):
         assert label in nav, f"research link {label!r} removed"
 
 
-def test_hidden_items_absent_from_sidebar(client):
+SIGNED_IN_APP_PAGES = ("/dashboard", "/dsa", "/dsa/a2z", "/dsa/tracker",
+                       "/interview", "/research")
+
+
+def test_signed_in_app_pages_use_the_one_top_nav(client):
+    """One shell: the pages that had the sidebar now render only the
+    shared top nav, and it still reaches everything the sidebar did."""
     _signed_in(client)
-    # /dsa renders both the top nav and the signed-in sidebar.
-    html = client.get("/dsa").get_data(as_text=True)
+    for path in SIGNED_IN_APP_PAGES:
+        html = client.get(path).get_data(as_text=True)
+        assert 'class="sb-side"' not in html, f"{path} still has the sidebar"
+        assert html.count('<header class="b-nav"') == 1, path
+        nav = _nav_html(html)
+        assert 'href="/opportunities"' not in nav, path
+        assert 'href="/portfolio"' not in nav, path
+        assert ">Opportunities<" not in nav, path
+        assert ">Portfolio<" not in nav, path
+        # Everything the sidebar linked to (Profile via the user's name).
+        for href in ("/dashboard", "/resume", "/interview", "/dsa",
+                     "/research", "/learn", "/profile"):
+            assert f'href="{href}"' in nav, f"{path}: {href} missing from nav"
+
+
+def test_dashboard_link_marked_current_on_dashboard(client):
+    _signed_in(client)
+    nav = _nav_html(client.get("/dashboard").get_data(as_text=True))
+    assert re.search(r'<a href="/dashboard" class="b-active" aria-current="page">', nav)
+    nav = _nav_html(client.get("/dsa").get_data(as_text=True))
+    assert 'aria-current="page"' not in nav
+
+
+def test_research_hub_keeps_site_nav_and_section_tabs(client):
+    """The hub used to swap the site nav for its own bar (section links
+    only), stranding phone users; now both are present."""
+    _signed_in(client)
+    html = client.get("/research").get_data(as_text=True)
+    assert 'id="research-nav"' not in html
     nav = _nav_html(html)
-    assert 'href="/opportunities"' not in nav
-    assert 'href="/portfolio"' not in nav
-    assert ">Opportunities<" not in nav
-    assert ">Portfolio<" not in nav
-    # Sidebar essentials stay.
-    for href in ("/dashboard", "/resume", "/interview", "/dsa",
-                 "/research", "/learn", "/profile"):
-        assert f'href="{href}"' in nav, f"sidebar {href} missing"
+    assert 'href="/learn"' in nav and 'href="/dsa"' in nav
+    tabs = re.search(r'<nav class="sb-subnav".*?</nav>', html, re.S)
+    assert tabs, "section tabs missing"
+    for section in ("home", "constructor", "deconstructor", "study"):
+        assert f'data-section="{section}"' in tabs.group(0), section
+    assert 'id="btn-cta"' in tabs.group(0)
 
 
 def test_hidden_routes_still_live_for_signed_in_user(client):

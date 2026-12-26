@@ -22,28 +22,24 @@
 {% endblock %}
 {% block ambient %}{% endblock %}
 {% block nav %}
-{% with sb_active="research", sb_title="Research Hub" %}{% include "_app_sidebar.html" %}{% endwith %}
-
-    <!-- Navigation -->
-    <header class="b-nav" id="research-nav">
-        <div class="b-wrap b-nav-in">
-            <a href="{{ url_for('index') }}" class="b-brand" aria-label="Study-Buddy home">
-                <img src="{{ url_for('static', filename='img/study-buddy-icon.png') }}" alt="Study-Buddy logo" width="36" height="36" style="border-radius:10px;display:block;">
-                Study-<span class="b-grad">Buddy</span>
-            </a>
-            <nav aria-label="Primary">
-                <ul class="b-nav-links" style="list-style:none;margin:0;padding:0;flex-wrap:wrap;row-gap:.4rem;">
-                    <li><a href="/" class="nav-link">Hub</a></li>
-                    <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
-                    <li><a href="#constructor" class="nav-link" data-section="constructor">Constructor</a></li>
-                    <li><a href="#deconstructor" class="nav-link" data-section="deconstructor">Deconstructor</a></li>
-                    <li><a href="#study" class="nav-link" data-section="study">Study Lab</a></li>
-                    {% include "_auth_links.html" %}
-                </ul>
-            </nav>
-            <button class="btn btn-primary b-magnet" id="btn-cta">Get Started</button>
+    {#- One shell (Dec 2026): the shared site nav, like every other page, with
+        the hub's in-page sections as tabs below it. This page used to replace
+        the site nav with its own bar (section links + Hub only), which left
+        phone users no way to reach the rest of the site. research_app.js
+        drives the tabs through .nav-link[data-section] and #btn-cta. #}
+    {% set nav_active = 'research' %}
+    {% include "_site_nav.html" %}
+    <nav class="sb-subnav" aria-label="Research Hub sections">
+        <div class="b-wrap sb-subnav-in">
+            <ul>
+                <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+                <li><a href="#constructor" class="nav-link" data-section="constructor">Constructor</a></li>
+                <li><a href="#deconstructor" class="nav-link" data-section="deconstructor">Deconstructor</a></li>
+                <li><a href="#study" class="nav-link" data-section="study">Study Lab</a></li>
+            </ul>
+            <button class="btn btn-primary b-magnet" id="btn-cta" type="button">Get Started</button>
         </div>
-    </header>
+    </nav>
 {% endblock %}
 {% block main %}
     <main id="main-content" tabindex="-1">

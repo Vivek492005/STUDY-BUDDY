@@ -200,4 +200,10 @@ body.sb-app {
   --b-grad: linear-gradient(92deg, var(--sb-lime), var(--sb-lime));
   --b-btn-grad: linear-gradient(135deg, var(--sb-blue), var(--sb-blue));
 }
-body.sb-base, body.sb-app { --b-maxw: 1600px; }
+/* One shell (Dec 2026): the top nav (.b-wrap) has one width on every app
+   page. sb-dsa / sb-iv / sb-research had no nav on desktop until the
+   sidebar went, so they still had the legacy 1200px. sb-results and
+   sb-workspace (/results, /resume) follow in the theme step, since there
+   .b-wrap also sizes page content. */
+body.sb-base, body.sb-app,
+body.sb-dsa, body.sb-iv, body.sb-research { --b-maxw: 1600px; }

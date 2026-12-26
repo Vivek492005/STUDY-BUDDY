@@ -747,60 +747,34 @@ body.sb-app .pb-wrap { max-width: 1560px; }
 body.sb-app .tk-wrap { max-width: 1560px; }
 .sb-hero-visual .sb-note--b { text-shadow: 0 1px 10px rgba(10, 10, 10, 0.45); }
 
-/* 3) App shell (boards 2/4/5/6): fixed left sidebar + topbar. When a page
-   includes _app_sidebar.html, the top site nav steps aside. */
-.sb-side {
-  position: fixed; left: 0; top: 0; bottom: 0; width: 240px; z-index: 70;
-  background: #0a0a0a; border-right: 1px solid #23232b;
-  display: flex; flex-direction: column; padding: 22px 16px;
-}
-.sb-side-brand {
-  display: flex; align-items: center; gap: 10px; text-decoration: none;
-  font-family: var(--sb-display); font-weight: 700; font-size: 1.28rem;
-  letter-spacing: 0.02em; color: #fff; padding: 2px 8px;
-}
-.sb-side-brand img { border-radius: 7px; }
-.sb-side-nav { display: flex; flex-direction: column; gap: 4px; margin-top: 30px; }
-.sb-side-nav a, .sb-side-foot a {
-  display: flex; align-items: center; gap: 12px; padding: 11px 12px;
-  color: #b9b9b4; text-decoration: none; font-weight: 550; font-size: 0.97rem;
-  border-radius: 10px; transition: background 0.15s ease, color 0.15s ease;
-}
-.sb-side-nav a svg, .sb-side-foot a svg {
-  width: 19px; height: 19px; flex: 0 0 auto; fill: none; stroke: currentColor;
-  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
-}
-.sb-side-nav a:hover, .sb-side-foot a:hover { color: #fff; background: #15151c; }
-.sb-side-nav a.active { background: var(--sb-blue); color: #fff; }
-.sb-side-foot { margin-top: auto; display: flex; flex-direction: column; gap: 4px; border-top: 1px solid #23232b; padding-top: 14px; }
-.sb-topbar {
+/* 3) One shell (Dec 2026): every page uses the shared top nav. The old
+   app shell (fixed left sidebar + topbar from _app_sidebar.html, on the
+   dashboard, DSA, interview and research pages) is gone; on phones those
+   pages already showed the top nav, now desktop does too.
+   .sb-subnav: in-page section tabs right under the top nav, for pages
+   with their own sections (Research Hub). The tab links keep the page's
+   own .nav-link styling; this only lays the bar out. */
+.sb-subnav { background: var(--sb-ink); border-bottom: 1px solid var(--sb-line-dark); }
+.sb-subnav-in {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  padding: 16px 0 6px;
+  padding-top: 10px; padding-bottom: 10px;
 }
-.sb-topbar-title {
-  font-family: var(--sb-display); font-weight: 700; text-transform: uppercase;
-  letter-spacing: 0.05em; font-size: 1.05rem; margin: 0; opacity: 0.9;
+.sb-subnav ul {
+  display: flex; gap: 28px; list-style: none; margin: 0; padding: 0;
+  overflow-x: auto; scrollbar-width: none;
 }
-.sb-topbar-user { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
-.sb-topbar-av {
-  width: 38px; height: 38px; border-radius: 50%; background: #7c5cff; color: #fff;
-  display: flex; align-items: center; justify-content: center; font-weight: 700;
+.sb-subnav ul::-webkit-scrollbar { display: none; }
+.sb-subnav li a { white-space: nowrap; }
+/* Phones: tabs only. The CTA duplicates the hero's own buttons and would
+   take a row of its own; the fade shows the tab row scrolls sideways. */
+@media (max-width: 640px) {
+  .sb-subnav ul {
+    gap: 20px; width: 100%; padding-right: 24px;
+    -webkit-mask-image: linear-gradient(to right, #000 80%, transparent);
+    mask-image: linear-gradient(to right, #000 80%, transparent);
+  }
+  .sb-subnav-in > .btn { display: none; }
 }
-.sb-topbar-name { font-weight: 650; line-height: 1.15; }
-.sb-topbar-name small { display: block; font-weight: 500; opacity: 0.55; font-size: 0.76rem; }
-body:has(.sb-side) { padding-left: 240px; }
-body:has(.sb-side) > .b-nav, body:has(.sb-side) .b-nav#navbar { display: none; }
-body.sb-research:has(.sb-side) .res-nav { display: none; }
-@media (max-width: 920px) {
-  .sb-side { display: none; }
-  body:has(.sb-side) { padding-left: 0; }
-  body:has(.sb-side) > .b-nav, body:has(.sb-side) .b-nav#navbar { display: block; }
-  body.sb-research:has(.sb-side) .res-nav { display: block; }
-}
-
-/* Topbar inset on standalone shell pages (it is a direct body child there;
-   on base pages it already inherits the wrap padding). */
-body > .sb-topbar { padding-left: 24px; padding-right: 24px; }
 
 /* Lighthouse fixes: self-hosted mono alias (Google Fonts @import removed
    from resume_style.css), deep-lime accent on the paper resume band,
