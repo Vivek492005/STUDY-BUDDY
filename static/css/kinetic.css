@@ -31,6 +31,10 @@
 .b-nav {
   background: #0a0a0a !important;
   border-bottom: 2px solid #0a0a0a;
+  /* Both spellings: a backdrop filter makes the header the containing
+     block of position:fixed children, which would trap the mobile menu
+     inside the 64px bar (bento.css sets the -webkit- one too). */
+  -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
 [data-theme="resume"] .b-nav,
@@ -113,6 +117,167 @@ body.sb-editorial .b-brand .sb-brand-accent { color: var(--sb-blue); }
   .b-brand img { width: 30px; height: 30px; }
 }
 
+/* ---------- full-screen mobile menu (Dec 2026) ----------
+   <=1024px the hamburger opens #b-nav-menu as a full-height panel under
+   the bar: big Barlow section names numbered 01-06, the Practice / Learn /
+   Research / Career lists as accordions, account links at the bottom.
+   It wipes down with clip-path and stays display:block, so it can animate;
+   visibility:hidden keeps the closed menu out of tab order and the a11y
+   tree. bento.js sets --sb-menu-top, locks scroll and makes the rest of
+   the page inert while it is open. Numbering assumes the six section
+   items come first in _site_nav.html, before _auth_links.html. */
+@media (max-width: 1024px) {
+  /* Hamburger at the right edge, where a thumb reaches it. Only the visual
+     order changes: in the DOM it still comes right before the menu it
+     opens, so Tab goes from the button straight into the menu. */
+  .b-lang-switch { margin-left: auto; }
+  .b-nav-toggle {
+    order: 10; margin-left: 14px; flex-shrink: 0;
+    border-radius: 0; border-color: #555; width: 44px; height: 44px; padding: 0;
+  }
+  .b-nav-toggle span {
+    background: #fff;
+    transition: transform var(--sb-dur-2) var(--sb-ease-out), opacity var(--sb-dur-1) linear;
+  }
+  .b-nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .b-nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .b-nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  #b-nav-menu {
+    display: block; position: fixed; z-index: 90;
+    top: var(--sb-menu-top, 66px); left: 0; right: 0; bottom: 0;
+    padding: 6px 22px 40px; border: 0;
+    overflow-y: auto; overscroll-behavior: contain;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+    visibility: hidden;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path var(--sb-dur-2) var(--sb-ease-in),
+                visibility 0s linear var(--sb-dur-2);
+  }
+  #b-nav-menu.b-open {
+    visibility: visible;
+    clip-path: inset(0);
+    transition: clip-path calc(var(--sb-dur-2) * 1.5) var(--sb-ease-out), visibility 0s;
+  }
+  html.sb-menu-open { overflow: hidden; }
+
+  #b-nav-menu .b-nav-links { counter-reset: sb-menu; gap: 0; }
+  /* Items rise in one after another as the panel opens. */
+  #b-nav-menu .b-nav-links > li {
+    opacity: 0; transform: translateY(14px);
+    transition: opacity var(--sb-dur-1) linear, transform var(--sb-dur-1) linear;
+  }
+  #b-nav-menu.b-open .b-nav-links > li {
+    opacity: 1; transform: none;
+    transition: opacity var(--sb-dur-2) linear calc(var(--sb-i, 0) * 35ms + 60ms),
+                transform var(--sb-dur-3) var(--sb-ease-out) calc(var(--sb-i, 0) * 35ms + 60ms);
+  }
+  #b-nav-menu .b-nav-links > li:nth-child(2) { --sb-i: 1; }
+  #b-nav-menu .b-nav-links > li:nth-child(3) { --sb-i: 2; }
+  #b-nav-menu .b-nav-links > li:nth-child(4) { --sb-i: 3; }
+  #b-nav-menu .b-nav-links > li:nth-child(5) { --sb-i: 4; }
+  #b-nav-menu .b-nav-links > li:nth-child(6) { --sb-i: 5; }
+  #b-nav-menu .b-nav-links > li:nth-child(n+7) { --sb-i: 6; }
+
+  /* Section rows: 01 HUB ... 06 CAREER. The second selector matches
+     bento.css's open-state display:block rule so this one wins. */
+  #b-nav-menu .b-nav-links a:not(.b-btn),
+  #b-nav-menu.b-open .b-nav-links a:not(.b-btn) { display: flex; }
+  #b-nav-menu .b-nav-links > li:nth-child(-n+6) > a,
+  #b-nav-menu .b-nav-links > li:nth-child(-n+6) > .b-dropbtn {
+    display: flex; align-items: baseline; gap: 14px; width: 100%;
+    padding: 14px 0; border-bottom: 1px solid var(--sb-line-dark);
+    font-family: var(--sb-display); font-size: clamp(1.9rem, 8vw, 2.6rem);
+    font-weight: 700; line-height: 1; letter-spacing: 0.01em;
+    text-transform: uppercase; color: #fff; text-align: left;
+  }
+  #b-nav-menu .b-nav-links > li:nth-child(-n+6) > a::before,
+  #b-nav-menu .b-nav-links > li:nth-child(-n+6) > .b-dropbtn::before {
+    counter-increment: sb-menu;
+    content: counter(sb-menu, decimal-leading-zero);
+    font-family: var(--sb-mono); font-size: 0.75rem; font-weight: 500;
+    letter-spacing: 0.08em; color: var(--sb-muted-light); min-width: 22px;
+  }
+  #b-nav-menu .b-dropbtn svg {
+    width: 18px; height: 18px; margin-left: auto; align-self: center;
+    transition: transform var(--sb-dur-2) var(--sb-ease-out);
+  }
+  #b-nav-menu .b-dropdown:hover .b-dropbtn svg,
+  #b-nav-menu .b-dropdown:focus-within .b-dropbtn svg { transform: none; }
+  #b-nav-menu .b-dropdown.b-open .b-dropbtn svg { transform: rotate(180deg); }
+  /* Current section: the number turns into a lime tag. (The desktop lime
+     underline would also run under the number, which sits inside the link.) */
+  #b-nav-menu .b-nav-links > li:nth-child(-n+6) > a,
+  #b-nav-menu .b-nav-links > li:nth-child(-n+6) > .b-dropbtn { text-decoration: none; }
+  #b-nav-menu .b-nav-links > li:nth-child(-n+6) > a.b-active::before,
+  #b-nav-menu .b-nav-links > li:nth-child(-n+6) > .b-dropbtn.b-active::before {
+    background: var(--sb-lime); color: var(--sb-lime-ink); padding: 3px 5px; margin-left: -5px;
+  }
+
+  /* Accordion lists, indented to line up with the section names. */
+  #b-nav-menu .b-dropdown-menu {
+    background: transparent; border: 0; padding: 4px 0 12px 36px; margin: 0;
+  }
+  #b-nav-menu .b-dropdown-menu a {
+    padding: 10px 0; font-size: 1.02rem; color: var(--sb-text-soft); background: none;
+  }
+  #b-nav-menu .b-dropdown-menu a:hover,
+  #b-nav-menu .b-dropdown-menu a:focus-visible { color: #fff; background: none; }
+
+  /* Account row: Dashboard / name / Logout, or Login / Sign Up. */
+  #b-nav-menu .b-nav-links > li:nth-child(7) { margin-top: 22px; }
+  #b-nav-menu .b-nav-links > li:nth-child(n+7) > a:not(.b-btn) {
+    padding: 12px 0; font-size: 0.85rem; color: #e8e8e4;
+  }
+  #b-nav-menu .b-nav-links > li:nth-child(n+7) .b-btn {
+    display: flex; justify-content: center; width: 100%;
+    margin-top: 10px; padding: 14px 18px; font-size: 0.9rem;
+  }
+  #b-nav-menu .b-nav-links > li:nth-child(n+7) form { display: block !important; }
+
+  /* Landing (cream nav): same menu in ink on paper. */
+  body.sb-editorial .b-nav-toggle { border-color: var(--sb-ink); }
+  body.sb-editorial .b-nav-toggle span { background: var(--sb-ink); }
+  body.sb-editorial #b-nav-menu .b-nav-links > li:nth-child(-n+6) > a,
+  body.sb-editorial #b-nav-menu .b-nav-links > li:nth-child(-n+6) > .b-dropbtn {
+    color: var(--sb-ink); border-bottom-color: var(--sb-line-soft);
+  }
+  body.sb-editorial #b-nav-menu .b-nav-links > li:nth-child(-n+6) > a::before,
+  body.sb-editorial #b-nav-menu .b-nav-links > li:nth-child(-n+6) > .b-dropbtn::before {
+    color: var(--sb-muted-dark);
+  }
+  body.sb-editorial #b-nav-menu .b-dropdown-menu a { color: #3a3a35; }
+  body.sb-editorial #b-nav-menu .b-dropdown-menu a:hover,
+  body.sb-editorial #b-nav-menu .b-dropdown-menu a:focus-visible { color: var(--sb-ink); }
+  body.sb-editorial #b-nav-menu .b-nav-links > li:nth-child(n+7) > a:not(.b-btn) { color: var(--sb-ink); }
+}
+/* Narrow phones (360-414px): brand + EN|हिंदी + AI consent + hamburger
+   needed ~344px of a 316-331px bar and the brand ran into the language
+   switch. Tighten each piece a little instead of hiding any of them. */
+@media (max-width: 420px) {
+  .b-brand { font-size: 1rem; gap: 8px; margin-right: 8px; }
+  .b-brand img { width: 26px; height: 26px; }
+  .b-lang-switch { font-size: 0.8rem; }
+  .b-nav-in .b-consent-nudge { margin-left: 8px; font-size: 0.66rem; letter-spacing: 0.04em; }
+  .b-nav-toggle { width: 40px; height: 40px; margin-left: 10px; }
+}
+
+/* ---------- page transitions (Dec 2026) ----------
+   Cross-document View Transitions: moving between pages, the nav holds
+   still while the page content fades up. Browsers without support, and
+   anyone with reduced motion, just navigate as before. Both pages must
+   opt in, which they do because every page loads this file. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+.b-nav { view-transition-name: sb-nav; }
+::view-transition-old(sb-nav),
+::view-transition-new(sb-nav) { animation-duration: var(--sb-dur-1); }
+::view-transition-old(root) { animation: sb-page-out var(--sb-dur-1) var(--sb-ease-in) both; }
+::view-transition-new(root) { animation: sb-page-in var(--sb-dur-2) var(--sb-ease-out) both; }
+@keyframes sb-page-out { to { opacity: 0; } }
+@keyframes sb-page-in { from { opacity: 0; transform: translateY(12px); } }
+
 /* SEC-09 consent nudge: single-line nav item, never wraps into the lang switch. */
 .b-consent-nudge {
   white-space: nowrap;
@@ -144,19 +309,27 @@ body.sb-editorial .b-brand .sb-brand-accent { color: var(--sb-blue); }
 }
 
 /* ---------- kinetic motion primitives (transform / opacity only) ---------- */
-/* Masked headline reveal: lines emerge through clipping, not opacity fades. */
+/* Masked headline reveal: lines emerge through clipping, not opacity fades.
+   Visible by default (Dec 2026, audit A7): this is a CSS animation that
+   runs at first paint and always ends on the readable state, so the hero
+   headline can never be left hidden by a slow or failed script. */
 .sb-mask { overflow: hidden; display: block; }
 .sb-mask > span {
   display: block;
-  transform: translateY(112%);
-  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: var(--sb-delay, 0ms);
+  animation: sb-mask-up 0.85s var(--sb-ease-out) var(--sb-delay, 0ms) both;
 }
-.sb-mask.in > span, .no-js .sb-mask > span { transform: translateY(0); }
-/* Scroll reveal for sections: small rise, no layout thrash. */
-.sb-reveal { opacity: 0; transform: translateY(18px);
-  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
-.sb-reveal.in, .no-js .sb-reveal { opacity: 1; transform: none; }
+@keyframes sb-mask-up { from { transform: translateY(112%); } }
+/* cursor.js swaps in a hover replay animation; once that ends it marks the
+   line .sb-played so putting sb-mask-up back does not restart the rise. */
+.sb-mask > span.sb-played { animation: none; }
+/* Scroll reveal for sections: small rise, no layout thrash. Hidden only
+   while .sb-pending, which kinetic.js adds to sections that start below
+   the fold; anything on screen at load is never hidden. */
+.sb-reveal {
+  transition: opacity var(--sb-dur-3) var(--sb-ease-out),
+              transform var(--sb-dur-3) var(--sb-ease-out);
+}
+.sb-reveal.sb-pending:not(.in) { opacity: 0; transform: translateY(16px); }
 /* Interactive typography: a heading word changes emphasis on hover/focus. */
 .sb-emphasis { transition: color 0.2s ease, background-color 0.2s ease; }
 a:hover .sb-emphasis, a:focus-visible .sb-emphasis,
@@ -168,7 +341,7 @@ a:hover .sb-emphasis, a:focus-visible .sb-emphasis,
 }
 @keyframes sb-ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) {
-  .sb-mask > span, .sb-reveal { transition: none !important; transform: none !important; opacity: 1 !important; }
+  .sb-mask > span, .sb-reveal { animation: none !important; transition: none !important; transform: none !important; opacity: 1 !important; }
   .sb-ticker-track { animation: none !important; }
   *, *::before, *::after { scroll-behavior: auto !important; }
 }
@@ -679,7 +852,6 @@ body.sb-editorial .sb-outline-word { -webkit-text-stroke-color: #c4c1b4; }
 body.sb-app .b-btn { border-radius: 0 !important; }
 body.sb-app .b-card { border-radius: 0 !important; }
 .sb-research .b-brand { flex: 0 0 auto; }
-.sb-research .b-nav-in { flex-wrap: wrap; }
 
 /* Board 1 fidelity: tilted display block, photo hero panel with the big
    brush stroke, floating resume card, trusted-by strip (real counts). */

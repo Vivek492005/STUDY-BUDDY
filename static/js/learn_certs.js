@@ -42,7 +42,7 @@
         var io = new IntersectionObserver(function (entries) {
             if (!entries[0].isIntersecting) return;
             io.disconnect();
-            var DUR = 2800, t0 = null;
+            var DUR = 700, t0 = null;   /* was 2800ms: heading unreadable too long (audit A7) */
             function frame(now) {
                 if (done) return;
                 if (t0 === null) t0 = now;

@@ -131,6 +131,7 @@
     });
     inner.addEventListener('animationend', function () {
       inner.classList.remove('sb-replay');
+      inner.classList.add('sb-played');
     });
   });
 

@@ -1,6 +1,6 @@
 /* ==========================================================================
-   tokens.css — STUDY-BUDDY design tokens: the one place colours, fonts and
-   widths are defined. Every page loads it first (base.html, and
+   tokens.css — STUDY-BUDDY design tokens: the one place colours, fonts,
+   widths and motion timings are defined. Every page loads it first (base.html, and
    portfolio_public.html), before bento.css and kinetic.css.
 
    Layer 1  primitives   the raw palette, fonts and widths (--sb-*).
@@ -55,6 +55,22 @@
      these values, so these are what pages have actually used) */
   --sb-max: 1600px;
   --sb-work-max: 1480px;
+
+  /* motion (Dec 2026). Two budgets: app pages use dur-1/dur-2 for
+     feedback only (press, open, save); marketing pages may use dur-3 for
+     reveals. Animate transform and opacity, not layout. */
+  --sb-dur-1: 120ms;          /* hover, press, toggle */
+  --sb-dur-2: 240ms;          /* menus, tabs, page transitions */
+  --sb-dur-3: 600ms;          /* marketing reveals */
+  --sb-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --sb-ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --sb-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Reduced motion: durations collapse instead of going to 0, because a
+   0s transition never fires transitionend and scripts waiting on it hang. */
+@media (prefers-reduced-motion: reduce) {
+  :root { --sb-dur-1: 0.01ms; --sb-dur-2: 0.01ms; --sb-dur-3: 0.01ms; }
 }
 
 /* ---------- Layer 2a: legacy bento palettes ----------
