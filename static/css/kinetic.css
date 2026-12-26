@@ -2208,3 +2208,60 @@ body h2.sb-kicker b { color: var(--sb-lime); font-weight: 500; }
   .sb-check__rows li { grid-template-columns: minmax(0, 1fr) 6rem; }
   .sb-check__rows li .sb-check__bar { grid-column: 1 / -1; grid-row: 2; }
 }
+
+/* ── Structure: Swiss grid statement (landing hero) ──────────────────────
+   Adapted from Grids by Obys (Awwwards Site of the Month, Nov 2026): the
+   hero sits on 12 visible hairline columns (4 on phones), a meta bar runs
+   along the top, and the headline, photo, lede and CTAs start and end on
+   whole columns. Column gaps are zero so edges land on the lines. The
+   photo keeps the wider share the earlier "hero stretch" asked for: 6 of
+   12 columns (was 5.7fr of 12fr). Colours and type are Study-Buddy's. */
+.sb-hero--grid { position: relative; padding-top: 0; }
+.sb-hero--grid > :not(.sb-hero-cols) { position: relative; z-index: 1; }
+.sb-hero--grid > .sb-hero-cols {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background-image: linear-gradient(to right, rgba(10, 10, 10, 0.11) 1px, transparent 1px);
+  background-size: calc(100% / 12) 100%; border-right: 1px solid rgba(10, 10, 10, 0.11);
+}
+.sb-hero-meta {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 8px 24px; padding: 14px 0; margin-bottom: clamp(24px, 4vw, 48px);
+  border-bottom: 1px solid var(--sb-ink);
+}
+.sb-hero-meta .sb-kicker { display: flex; align-items: center; gap: 10px; margin: 0; }
+.sb-hero-square { display: inline-block; width: 12px; height: 12px; background: var(--sb-ink); flex: none; }
+.sb-hero-index { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.sb-hero-index a {
+  font-family: var(--sb-mono); font-size: 0.76rem; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--sb-ink); text-decoration: none; padding: 4px 0;
+  transition: color var(--sb-dur-1) var(--sb-ease-out);
+}
+.sb-hero-index a:hover { color: var(--sb-blue); text-decoration: underline; text-underline-offset: 4px; }
+.sb-hero-index b { color: var(--sb-blue); font-weight: 500; margin-right: 0.5em; }
+@media (min-width: 901px) {
+  .sb-hero--grid .sb-hero-grid,
+  .sb-hero--grid .sb-hero-below { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 0; }
+  .sb-hero--grid .sb-hero-grid > .sb-display { grid-column: 1 / 7; }
+  .sb-hero--grid .sb-hero-grid > .sb-hero-visual { grid-column: 7 / 13; }
+  .sb-hero--grid .sb-hero-below > .sb-lede { grid-column: 1 / 6; }
+  .sb-hero--grid .sb-hero-below > .sb-cta-row { grid-column: 7 / 13; }
+}
+.sb-hero--grid .sb-trust {
+  margin-top: clamp(28px, 4vw, 44px); padding: 12px 0;
+  border-top: 1px solid var(--sb-ink); border-bottom: 1px solid var(--sb-ink);
+}
+.sb-hero--grid .sb-trust-t { font-family: var(--sb-mono); font-size: 0.78rem; letter-spacing: 0.04em; margin: 0; }
+.sb-hero--grid .sb-trust-t b { font-variant-numeric: tabular-nums; }
+/* Audit fix: between ~1000px and 1200px the photo's left edge moves under
+   the hand-written notes, and ink text over the dark hoodie became
+   unreadable ("Better skills. Brighter opportunities." looked cut off).
+   A paper chip behind each note keeps it legible at every width. */
+.sb-hero--grid .sb-hero-visual .sb-note {
+  background: var(--sb-paper-2); color: var(--sb-ink); padding: 6px 10px; max-width: 210px;
+}
+@media (max-width: 900px) {
+  .sb-hero--grid > .sb-hero-cols { background-size: calc(100% / 4) 100%; }
+  /* Phones: the visual is short, so the second note moved up onto the
+     first one. Anchor it above the resume card instead. */
+  .sb-hero--grid .sb-hero-visual .sb-note--b { top: auto; bottom: 104px; }
+}

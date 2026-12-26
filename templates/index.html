@@ -28,7 +28,7 @@
             {"@type": "Question", "name": "Is STUDY-BUDDY really free?",
              "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every feature is free — resume analysis, mock interviews, DSA and aptitude practice, quizzes and roadmaps. There is no paid tier and no sign-up is needed for the demo."}},
             {"@type": "Question", "name": "Do I need an account to try STUDY-BUDDY?",
-             "acceptedAnswer": {"@type": "Answer", "text": "No. The free demo works without an account and stores nothing. You only need an account to save your progress and track job applications."}},
+             "acceptedAnswer": {"@type": "Answer", "text": "No. The free demo works without an account. The uploaded file is deleted once it has been read, and the report is removed after 24 hours. You only need an account to save your progress and track job applications."}},
             {"@type": "Question", "name": "What does the resume analyser check?",
              "acceptedAnswer": {"@type": "Answer", "text": "It scores your resume with transparent, rule-based feedback — skills, keywords, measurable achievements and ATS readability — and explains every point it awards or deducts, so you can see exactly why you got your score."}},
             {"@type": "Question", "name": "How many DSA problems can I practise?",
@@ -64,8 +64,21 @@
 {% block main %}
     <main class="b-wrap" id="main-content" tabindex="-1">
         <!-- HERO — Mode A editorial. No fake scores, no floating badges. -->
-        <section class="sb-hero" aria-label="Introduction">
-            <p class="sb-kicker">{{ _("Free & open source — for students") }}</p>
+        {# Swiss grid statement: 12 hairline columns behind the hero, a meta
+           bar on top, and the headline/photo/lede/CTAs placed on whole
+           columns. Structure adapted from Grids by Obys (Awwwards Site of
+           the Month, Nov 2026); colours and type stay Study-Buddy's. #}
+        <section class="sb-hero sb-hero--grid" aria-label="Introduction">
+            <div class="sb-hero-cols" aria-hidden="true"></div>
+            <div class="sb-hero-meta">
+                <p class="sb-kicker"><span class="sb-hero-square" aria-hidden="true"></span>{{ _("Free & open source — for students") }}</p>
+                <nav class="sb-hero-index" aria-label="Main tools">
+                    <a href="{{ url_for('resume_home') }}"><b>01</b>{{ _('Resume') }}</a>
+                    <a href="{{ url_for('interview_home') }}"><b>02</b>{{ _('Mock interviews') }}</a>
+                    <a href="{{ url_for('dsa.dsa_home') }}"><b>03</b>{{ _('DSA practice') }}</a>
+                    <a href="{{ url_for('research.research_home') }}"><b>04</b>{{ _('Research') }}</a>
+                </nav>
+            </div>
             <div class="sb-hero-grid">
                 <h1 class="sb-display" aria-label="{{ _("Free resume, interview and DSA prep for students.") }}">
                     <span class="sb-mask"><span>{{ _("Free resume,") }}</span></span>
