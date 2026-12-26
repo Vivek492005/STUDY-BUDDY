@@ -7126,7 +7126,11 @@ border-bottom:1px solid #ccc;padding-bottom:4px}}a{{color:#2447ff}}
                                topics=get_available_topics(),
                                company_stats=hub["stats"],
                                hub_stats=hub,
-                               coding_stats=get_company_coding_stats())
+                               coding_stats=get_company_coding_stats(),
+                               # Live bank sizes for the hub index (same
+                               # module-cached loaders the landing uses).
+                               num_dsa=len(a2z_problems()),
+                               num_aptitude=len(aptitude_all()))
 
     # ---------- RESEARCH ASSISTANT ----------
     # Monolith split Phase 6 (2026-11-08): /research/* + /api/study/* +

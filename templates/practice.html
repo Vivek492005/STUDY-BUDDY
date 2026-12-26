@@ -2,7 +2,7 @@
 {# Standalone page moved onto base.html (UI foundation, Dec 2026). The page's own
    markup is unchanged; base.html now owns the document shell. #}
 {% block theme %}resume{% endblock %}
-{% block title %}Interview Practice | Study-Buddy{% endblock %}
+{% block title %}Practice hub | Study-Buddy{% endblock %}
 {% block meta_description %}Prepare for interviews with company-specific questions and curated coding challenges from top tech companies.{% endblock %}
 {% block body_class %}sb-app{% endblock %}
 {% block head_early %}
@@ -25,22 +25,33 @@
 {% block main %}
     <main class="practice-page" id="main-content" tabindex="-1">
         <div class="practice-container">
-            <!-- Header -->
-            <div class="dashboard-header b-reveal">
-                <h1>Interview <span class="b-grad">Practice Hub</span></h1>
-                <p class="summary-text">Prepare for your dream job with company-specific interview questions and curated coding challenges from top tech companies.</p>
+            {# Hub header: giant wordmark, meta bar, numbered index of every
+               practice tool. Structure adapted from AIM (Obys); colours and
+               type stay Study-Buddy's. Numbers match the kickers the tool
+               pages already use ("Practice — 01 / Problems" on /dsa,
+               "02 / Interviews" on /interview). #}
+            <header class="sb-hub-head">
+                <h1 class="sb-wordmark">Practice<span class="sr-only"> hub</span></h1>
+                <div class="sb-wordmark-rule" aria-hidden="true"></div>
                 {% if hub_stats %}
-                <p class="practice-stat-strip" aria-label="Interview bank size">
-                    <strong>{{ hub_stats.total_questions }}</strong> questions
-                    <span aria-hidden="true">·</span>
-                    <strong>{{ hub_stats.total_companies }}</strong> companies
-                    <span aria-hidden="true">·</span>
-                    <strong>{{ hub_stats.total_categories }}</strong> categories
-                    <span aria-hidden="true">·</span>
-                    every question ships with a rubric of what a strong answer covers
+                <p class="sb-metabar" aria-label="Interview bank size">
+                    <span>Placement practice</span>
+                    <span><strong>{{ hub_stats.total_questions }}</strong> questions · <strong>{{ hub_stats.total_companies }}</strong> companies · <strong>{{ hub_stats.total_categories }}</strong> categories</span>
+                    <span>Every question ships with a rubric</span>
                 </p>
                 {% endif %}
-            </div>
+                <nav aria-label="Practice sections">
+                    <ol class="sb-index">
+                        <li><a class="sb-index__row" href="{{ url_for('dsa.dsa_home') }}"><span class="sb-index__num">01</span><span class="sb-index__name">DSA problems</span><span class="sb-index__meta">{{ num_dsa }} problems on the A2Z sheet</span><span class="sb-index__go" aria-hidden="true">→</span></a></li>
+                        <li><a class="sb-index__row" href="{{ url_for('interview_home') }}"><span class="sb-index__num">02</span><span class="sb-index__name">Mock interviews</span><span class="sb-index__meta">Company questions or your own resume</span><span class="sb-index__go" aria-hidden="true">→</span></a></li>
+                        <li><a class="sb-index__row" href="{{ url_for('aptitude_home') }}"><span class="sb-index__num">03</span><span class="sb-index__name">Aptitude tests</span><span class="sb-index__meta">{{ num_aptitude }} questions, timed</span><span class="sb-index__go" aria-hidden="true">→</span></a></li>
+                        <li><a class="sb-index__row" href="{{ url_for('star_home') }}"><span class="sb-index__num">04</span><span class="sb-index__name">STAR builder</span><span class="sb-index__meta">Behavioural answers, scored</span><span class="sb-index__go" aria-hidden="true">→</span></a></li>
+                        <li><a class="sb-index__row" href="#practice-bank"><span class="sb-index__num">05</span><span class="sb-index__name">Question bank</span><span class="sb-index__meta">Browse by company, below</span><span class="sb-index__go sb-index__go--down" aria-hidden="true">↓</span></a></li>
+                    </ol>
+                </nav>
+            </header>
+
+            <h2 class="sb-kicker" id="practice-bank"><b>05</b> / Question bank by company</h2>
 
             <!-- Tabs -->
             <div class="practice-tabs">
