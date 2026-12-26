@@ -2379,3 +2379,151 @@ html.sb-wait-open { overflow: hidden; }
   .sb-wait .sb-wait__line { transform: none; animation: none !important; }
   .sb-stages .sb-stage[data-state="now"] .sb-stage__track--open::after { animation: none; left: 0; width: 100%; opacity: .35; }
 }
+
+/* =====================================================================
+   Structure: one book per scroll step (Learn roadmaps browse)
+   After Seasoned's storytelling scroll (one book cover per step, the
+   cover held in place while its content scrolls), in Study-Buddy
+   colours. One step per domain; the cover is position:sticky inside its
+   own step, so the hand-over between domains needs no JavaScript. The
+   book opens a little as it enters, only where scroll-driven animation
+   is supported and motion is allowed. Phones get a banner + list.
+   ===================================================================== */
+.sb-shelf .sb-tone-0 { --book-bg: var(--sb-blue);    --book-ink: var(--sb-paper); }
+.sb-shelf .sb-tone-1 { --book-bg: var(--sb-lime);    --book-ink: var(--sb-ink); }
+.sb-shelf .sb-tone-2 { --book-bg: var(--sb-paper-2); --book-ink: var(--sb-ink); }
+.sb-shelf .sb-tone-3 { --book-bg: var(--sb-mint);    --book-ink: var(--sb-ink); }
+.sb-shelf .sb-tone-4 { --book-bg: var(--sb-amber);   --book-ink: var(--sb-ink); }
+.sb-shelf .sb-tone-5 { --book-bg: var(--sb-coral);   --book-ink: var(--sb-ink); }
+
+.sb-shelf .sb-shelf__head {
+  display: grid; gap: 16px; padding-bottom: clamp(24px, 4vw, 40px);
+  border-bottom: 1px solid var(--sb-line-dark);
+}
+.sb-shelf .sb-shelf__title {
+  margin: 0; font-family: var(--sb-display); font-weight: 800; text-transform: uppercase;
+  font-size: clamp(2.6rem, 7vw, 6rem); line-height: 0.9; letter-spacing: -0.01em; color: var(--sb-paper);
+}
+.sb-shelf .sb-shelf__lede { margin: 0; max-width: 62ch; color: var(--sb-muted-light); }
+.sb-shelf .sb-shelf__jump ol {
+  list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap;
+  border-top: 1px solid var(--sb-line-dark); border-left: 1px solid var(--sb-line-dark);
+}
+.sb-shelf .sb-shelf__jump li { border-right: 1px solid var(--sb-line-dark); border-bottom: 1px solid var(--sb-line-dark); }
+.sb-shelf .sb-shelf__jump a {
+  display: flex; gap: 8px; align-items: baseline; padding: 10px 14px;
+  font-family: var(--sb-mono); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--sb-paper); text-decoration: none;
+  transition: background var(--sb-dur-1, 120ms), color var(--sb-dur-1, 120ms);
+}
+.sb-shelf .sb-shelf__jump a b { color: var(--sb-lime); font-weight: 500; }
+.sb-shelf .sb-shelf__jump a span { color: var(--sb-muted-light); }
+.sb-shelf .sb-shelf__jump a:hover,
+.sb-shelf .sb-shelf__jump a:focus-visible { background: var(--sb-paper); color: var(--sb-ink); }
+.sb-shelf .sb-shelf__jump a:hover b,
+.sb-shelf .sb-shelf__jump a:focus-visible b { color: var(--sb-blue); }
+.sb-shelf .sb-shelf__jump a:hover span,
+.sb-shelf .sb-shelf__jump a:focus-visible span { color: var(--sb-muted-dark); }
+.sb-shelf .sb-shelf__search { display: grid; gap: 6px; max-width: 420px; }
+.sb-shelf .sb-shelf__count { margin: 0; font-family: var(--sb-mono); font-size: 0.78rem; color: var(--sb-muted-light); }
+
+.sb-shelf .sb-shelf__step {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0 clamp(16px, 3vw, 40px); padding: clamp(24px, 3.5vw, 44px) 0;
+  border-bottom: 1px solid var(--sb-line-dark); scroll-margin-top: 72px;
+}
+.sb-shelf .sb-shelf__step[hidden],
+.sb-shelf .sb-shelf__list li[hidden],
+.sb-shelf .sb-shelf__empty[hidden] { display: none; }
+.sb-shelf .sb-shelf__cover {
+  grid-column: 1 / 6; align-self: start; position: sticky; top: 96px;
+  display: grid; gap: 12px; justify-items: start;
+}
+.sb-shelf .sb-book { perspective: 1400px; width: min(100%, 220px); }
+.sb-shelf .sb-book__face {
+  position: relative; box-sizing: border-box; aspect-ratio: 3 / 4;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 22px 20px 22px 38px; background: var(--book-bg); color: var(--book-ink);
+  transform: rotateY(-12deg); transform-origin: left center;
+  /* page edges on the fore-edge give the cover its thickness */
+  box-shadow: 5px 0 0 -1px var(--sb-paper-2), 10px 0 0 -2px var(--sb-muted-light);
+}
+.sb-shelf .sb-book__face::before {
+  content: ""; position: absolute; inset: 0 auto 0 0; width: 16px;
+  background: rgba(0, 0, 0, 0.2); border-right: 1px solid rgba(0, 0, 0, 0.25);
+}
+.sb-shelf .sb-book__num { font-family: var(--sb-mono); font-size: 0.8rem; letter-spacing: 0.08em; }
+.sb-shelf .sb-book__name {
+  font-family: var(--sb-display); font-weight: 800; text-transform: uppercase;
+  font-size: clamp(1.8rem, 2.8vw, 2.6rem); line-height: 0.9; overflow-wrap: anywhere;
+}
+.sb-shelf .sb-book__foot { font-family: var(--sb-mono); font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.8; }
+.sb-shelf .sb-shelf__domain {
+  margin: 8px 0 0; font-family: var(--sb-mono); font-weight: 500; font-size: 0.85rem;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--sb-paper);
+}
+.sb-shelf .sb-shelf__domain b { color: var(--sb-lime); font-weight: 500; margin-right: 0.4em; }
+.sb-shelf .sb-shelf__stats { margin: 0; font-family: var(--sb-mono); font-size: 0.78rem; color: var(--sb-muted-light); }
+
+.sb-shelf .sb-shelf__list {
+  grid-column: 6 / -1; list-style: none; margin: 0; padding: 0;
+  border-top: 1px solid var(--sb-line-dark);
+}
+.sb-shelf a.sb-shelf__row {
+  display: grid; grid-template-columns: minmax(0, 1fr) 2rem; gap: 6px 16px;
+  padding: 14px 12px; border-bottom: 1px solid var(--sb-line-dark);
+  color: var(--sb-paper); text-decoration: none;
+  transition: background var(--sb-dur-1, 120ms), color var(--sb-dur-1, 120ms);
+}
+.sb-shelf .sb-shelf__name {
+  grid-column: 1; margin: 0; font-family: var(--sb-display); font-weight: 700;
+  text-transform: uppercase; font-size: clamp(1.4rem, 2.2vw, 2rem); line-height: 1; color: inherit;
+}
+.sb-shelf .sb-shelf__sum {
+  grid-column: 1; margin: 0; font-size: 0.9rem; line-height: 1.45; color: var(--sb-muted-light);
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+}
+.sb-shelf .sb-shelf__meta {
+  grid-column: 1; margin: 2px 0 0; display: flex; flex-wrap: wrap; gap: 4px 16px;
+  font-family: var(--sb-mono); font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase;
+  color: var(--sb-muted-light);
+}
+.sb-shelf .sb-shelf__go {
+  grid-column: 2; grid-row: 1 / span 3; align-self: center; justify-self: end; font-size: 1.4rem;
+  transition: transform var(--sb-dur-2, 240ms) var(--sb-ease-out, ease);
+}
+.sb-shelf a.sb-shelf__row:hover,
+.sb-shelf a.sb-shelf__row:focus-visible { background: var(--sb-paper); color: var(--sb-ink); }
+.sb-shelf a.sb-shelf__row:hover .sb-shelf__sum,
+.sb-shelf a.sb-shelf__row:focus-visible .sb-shelf__sum,
+.sb-shelf a.sb-shelf__row:hover .sb-shelf__meta,
+.sb-shelf a.sb-shelf__row:focus-visible .sb-shelf__meta { color: var(--sb-muted-dark); }
+.sb-shelf a.sb-shelf__row:hover .sb-shelf__go,
+.sb-shelf a.sb-shelf__row:focus-visible .sb-shelf__go { color: var(--sb-blue); transform: translateX(4px); }
+.sb-shelf a.sb-shelf__row:focus-visible { outline: 2px solid var(--sb-lime); outline-offset: -2px; }
+.sb-shelf .sb-shelf__empty { margin: 0; padding: 32px 0; color: var(--sb-muted-light); }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .sb-shelf .sb-book__face {
+      animation: sb-book-open linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+  }
+}
+@keyframes sb-book-open { from { transform: rotateY(-38deg); } to { transform: rotateY(-12deg); } }
+
+@media (max-width: 900px) {
+  .sb-shelf .sb-shelf__step { display: block; }
+  /* Phones: the book becomes a colour bar beside the domain heading. */
+  .sb-shelf .sb-shelf__cover {
+    position: static; gap: 4px; margin-bottom: 16px;
+    padding-left: 14px; border-left: 8px solid var(--book-bg);
+  }
+  .sb-shelf .sb-book { display: none; }
+  .sb-shelf .sb-shelf__domain { margin: 0; font-family: var(--sb-display); font-weight: 800; font-size: 2rem; letter-spacing: 0; line-height: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sb-shelf .sb-book__face { animation: none; }
+}

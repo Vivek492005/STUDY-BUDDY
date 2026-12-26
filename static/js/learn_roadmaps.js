@@ -1,4 +1,4 @@
-/* Learn roadmaps page JS (Wave 3 #18): skill filter, gap analyzer, progress toggles. */
+/* Learn roadmaps page JS (Wave 3 #18): roadmap search, gap analyzer, progress toggles. */
 (function () {
     'use strict';
 
@@ -14,20 +14,34 @@
             .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-    /* ---- skill domain filter + name search (roadmaps home) ---- */
-    var filter = document.getElementById('skill-filter');
+    /* ---- roadmap search (roadmaps home) ----
+       The browse list is one step per domain (templates/roadmaps.html).
+       Searching hides non-matching rows, then any domain step left empty,
+       and reports the count through a status line. */
     var skillSearch = document.getElementById('skill-search');
+    var shelfCount = document.getElementById('shelf-count');
+    var shelfEmpty = document.getElementById('shelf-empty');
     function applySkillFilters() {
-        var want = filter ? filter.value : '';
         var q = skillSearch ? skillSearch.value.trim().toLowerCase() : '';
-        document.querySelectorAll('.skill-card').forEach(function (card) {
-            var name = (card.querySelector('h3') || {}).textContent || '';
-            var okDomain = !want || card.dataset.domain === want;
-            var okName = !q || name.toLowerCase().indexOf(q) !== -1;
-            card.style.display = (okDomain && okName) ? '' : 'none';
+        var total = 0, shown = 0;
+        document.querySelectorAll('.sb-shelf__step').forEach(function (step) {
+            var any = false;
+            step.querySelectorAll('.skill-card').forEach(function (card) {
+                var name = (card.querySelector('.sb-shelf__name') || {}).textContent || '';
+                var ok = !q || name.toLowerCase().indexOf(q) !== -1;
+                card.parentElement.hidden = !ok;
+                total += 1;
+                if (ok) { any = true; shown += 1; }
+            });
+            step.hidden = !any;
         });
+        if (shelfEmpty) shelfEmpty.hidden = shown > 0;
+        if (shelfCount) {
+            shelfCount.textContent = q
+                ? shown + ' of ' + total + ' roadmaps match'
+                : 'Showing all ' + total + ' roadmaps';
+        }
     }
-    if (filter) filter.addEventListener('change', applySkillFilters);
     if (skillSearch) skillSearch.addEventListener('input', applySkillFilters);
 
     /* ---- hero Ripple Dissolve: same water-ripple filter as the Learn

@@ -84,45 +84,59 @@
     </div>
 </section>
 
-<section class="b-section" aria-label="All skills">
-    <div class="b-sec-head b-sec-head--center">
-        <h2>Browse <span class="b-grad">{{ skills|length }} skill roadmaps</span></h2>
-        <p>Every skill has beginner, intermediate, and advanced stages — topics, free resources, hands-on tasks, and a milestone checkpoint per stage.</p>
-    </div>
-    <div class="b-bento" style="grid-template-columns:repeat(2,1fr);max-width:860px;margin:0 auto 1.6rem;">
-        <div class="b-field">
-            <label class="b-label" for="skill-filter">Filter by domain</label>
-            <select class="b-select" id="skill-filter">
-                <option value="">All domains</option>
-                {% for domain, count in domains %}
-                <option value="{{ domain }}">{{ domain }} ({{ count }})</option>
-                {% endfor %}
-            </select>
+{# Browse (structure 3: one book per scroll step, after Seasoned's
+   storytelling scroll; Study-Buddy colours). One step per domain: a book
+   cover that sticks while that domain's roadmaps scroll past, then hands
+   over to the next. On phones the cover becomes a banner above its list.
+   Every count is computed from the roadmap data. #}
+<section class="b-section sb-shelf" aria-labelledby="shelf-title">
+    <header class="sb-shelf__head">
+        <p class="sb-kicker"><b>{{ skills|length }}</b> roadmaps / {{ domains|length }} domains</p>
+        <h2 class="sb-shelf__title" id="shelf-title">Browse skill roadmaps</h2>
+        <p class="sb-shelf__lede">Every skill has beginner, intermediate and advanced stages: topics, free resources, hands-on tasks and a milestone checkpoint per stage.</p>
+        <nav class="sb-shelf__jump" aria-label="Roadmap domains">
+            <ol>
+            {% for domain, count in domains %}
+                <li><a href="#rm-domain-{{ loop.index }}"><b>{{ '%02d' % loop.index }}</b>{{ domain }} <span>{{ count }}</span></a></li>
+            {% endfor %}
+            </ol>
+        </nav>
+        <div class="sb-shelf__search">
+            <label class="b-label" for="skill-search">Search roadmaps</label>
+            <input type="search" id="skill-search" class="b-input" placeholder="Try Python, MLOps, SQL" autocomplete="off" aria-describedby="shelf-count">
+            <p class="sb-shelf__count" id="shelf-count" role="status">Showing all {{ skills|length }} roadmaps</p>
         </div>
-        <div class="b-field">
-            <label class="b-label" for="skill-search">Or search skills</label>
-            <input type="search" id="skill-search" class="b-input" placeholder="Search roadmaps… (try NLP, MLOps, SQL)" autocomplete="off">
-        </div>
-    </div>
-    <div class="b-bento" id="skill-grid">
-        {% for s in skills %}
-        {# a11y (Eval 3, 2026-10-31): no aria-label — the accessible name
-           derives from the visible card content, so voice-input users can
-           activate the card by speaking its visible heading (WCAG 2.5.3).
-           An aria-label that omits the visible description fails
-           axe label-content-name-mismatch. #}
-        <a class="b-card b-card--feature b-reveal skill-card" data-domain="{{ s.domain }}" href="{{ url_for('learn.roadmap_detail', skill_id=s.id) }}">
-            <span class="b-tag">{{ s.domain }}</span>
-            <h3 style="margin:0;">{{ s.name }}</h3>
-            <p style="color:var(--b-muted);margin:0;font-size:.9rem;">{{ s.summary }}</p>
-            <div class="b-kv" style="margin-top:auto;">
-                <div class="b-kv-row"><span class="b-kv-label">Total effort</span><span class="b-kv-val">{{ s.total_weeks }} weeks</span></div>
-                <div class="b-kv-row"><span class="b-kv-label">Free resources</span><span class="b-kv-val">{{ s.num_resources }}</span></div>
-                <div class="b-kv-row"><span class="b-kv-label">Demand</span><span class="b-kv-val">{{ s.demand }}</span></div>
+    </header>
+
+    {% for domain, count in domains %}
+    {% set ds = skills|selectattr('domain', 'equalto', domain)|list %}
+    <section class="sb-shelf__step sb-tone-{{ loop.index0 % 6 }}" id="rm-domain-{{ loop.index }}" aria-labelledby="rm-domain-{{ loop.index }}-title">
+        <div class="sb-shelf__cover">
+            <div class="sb-book" aria-hidden="true">
+                <div class="sb-book__face">
+                    <span class="sb-book__num">{{ '%02d' % loop.index }}</span>
+                    <span class="sb-book__name">{{ domain }}</span>
+                    <span class="sb-book__foot">Study-Buddy roadmaps</span>
+                </div>
             </div>
-        </a>
-        {% endfor %}
-    </div>
+            <h3 class="sb-shelf__domain" id="rm-domain-{{ loop.index }}-title"><b>{{ '%02d' % loop.index }}</b> {{ domain }}</h3>
+            <p class="sb-shelf__stats">{{ count }} roadmap{{ 's' if count != 1 }} · {{ ds|sum(attribute='num_resources') }} free resources</p>
+        </div>
+        <ol class="sb-shelf__list">
+            {% for s in ds %}
+            {# a11y (Eval 3, 2026-10-31): no aria-label; the accessible name
+               comes from the visible text (WCAG 2.5.3). #}
+            <li><a class="sb-shelf__row skill-card" data-domain="{{ s.domain }}" href="{{ url_for('learn.roadmap_detail', skill_id=s.id) }}">
+                <h4 class="sb-shelf__name">{{ s.name }}</h4>
+                <p class="sb-shelf__sum">{{ s.summary }}</p>
+                <p class="sb-shelf__meta"><span>{{ s.total_weeks }} weeks</span><span>{{ s.num_resources }} resources</span><span>{{ s.demand }} demand</span></p>
+                <span class="sb-shelf__go" aria-hidden="true">&rarr;</span>
+            </a></li>
+            {% endfor %}
+        </ol>
+    </section>
+    {% endfor %}
+    <p class="sb-shelf__empty" id="shelf-empty" hidden>No roadmap matches that search. Try a shorter word.</p>
 </section>
 {% endblock %}
 
