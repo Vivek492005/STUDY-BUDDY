@@ -157,8 +157,8 @@ msgstr "बेहतर स्किल्स।"
 msgid "Brighter opportunities."
 msgstr "उज्ज्वल अवसर।"
 
-msgid "AI-Powered Resume Analysis"
-msgstr "AI-संचालित रिज़्यूमे विश्लेषण"
+msgid "Free Resume Check"
+msgstr "मुफ़्त रिज़्यूमे जाँच"
 
 msgid "Get instant feedback"
 msgstr "तुरंत फ़ीडबैक पाएँ"

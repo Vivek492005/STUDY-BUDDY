@@ -2,8 +2,8 @@
 {# Standalone page moved onto base.html (UI foundation, Dec 2026). The page's own
    markup is unchanged; base.html now owns the document shell. #}
 {% block theme %}resume{% endblock %}
-{% block title %}AI Resume Analyser | Study-Buddy{% endblock %}
-{% block meta_description %}AI-powered resume analyzer with ATS scoring, semantic job matching, skill gap detection, and interview preparation. Upload your resume and get instant career guidance.{% endblock %}
+{% block title %}Resume Analyser | Study-Buddy{% endblock %}
+{% block meta_description %}Free resume readiness check with a transparent, rule-based score, skill gap detection, a learning roadmap and interview preparation. Upload your resume and see exactly what to fix.{% endblock %}
 {% block body_class %}sb-workspace{% endblock %}
 {% block head_early %}
     <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -384,14 +384,14 @@
     <section id="features">
         <div class="b-wrap">
         <div class="b-sec-head b-reveal">
-            <h2>Powerful <span class="b-grad">AI Features</span></h2>
-            <p>Everything you need to supercharge your career, powered by AI retrieval and transparent heuristics.</p>
+            <h2>What the <span class="b-grad">analyser checks</span></h2>
+            <p>Every score here comes from rules you can read, not a black box. AI is an optional extra on job-description match and bullet rewrites, and those scores are computed without it.</p>
         </div>
         <div class="b-bento">
             <div class="b-card b-card--feature b-reveal">
                 <span class="b-icon" aria-hidden="true" style="margin-bottom:.4rem;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-6 4 3 5-8"/></svg></span>
                 <h3>Resume Readiness Analysis</h3>
-                <p>Get a detailed ATS compatibility score with breakdown across sections, skills, content quality, and formatting.</p>
+                <p>Get a 0&ndash;100 readiness estimate with a breakdown across sections, skills, content quality, and formatting.</p>
             </div>
             <div class="b-card b-card--feature b-reveal">
                 <span class="b-icon" aria-hidden="true" style="margin-bottom:.4rem;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span>
@@ -406,7 +406,7 @@
             <div class="b-card b-card--feature b-reveal">
                 <span class="b-icon" aria-hidden="true" style="margin-bottom:.4rem;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg></span>
                 <h3>Resume Improvement</h3>
-                <p>Receive AI-generated suggestions to enhance your resume's impact, from structure to content to keywords.</p>
+                <p>Get specific, rule-based suggestions to strengthen your resume's structure, content, and keywords.</p>
             </div>
             <div class="b-card b-card--feature b-reveal">
                 <span class="b-icon" aria-hidden="true" style="margin-bottom:.4rem;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg></span>
