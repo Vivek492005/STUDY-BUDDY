@@ -159,6 +159,40 @@ def test_readiness_never_called_an_ats_score():
     assert not offenders, f"templates call the readiness estimate an ATS score: {offenders}"
 
 
+
+# No job listings until a verified openings feed exists (see
+# test_recommendations_honestly_empty), so there are no skill gaps or
+# learning roadmap from /analyze either. JD Match is the honest way to
+# compare a resume with a real role.
+
+def test_resume_page_promises_no_job_listings():
+    from recommendation.job_recommender import get_recommendations
+    assert get_recommendations("Python developer", ["Python"]) == [], (
+        "job listings are back: update the resume and dashboard copy too")
+    html = _visible(_read("templates/resume_index.html")).lower()
+    for claim in ("smart job matching", "roles that fit", "top matching jobs",
+                  "learning roadmap"):
+        assert claim not in html, f"resume page still promises: {claim!r}"
+    assert 'href="#jd-match"' in html
+
+
+def test_report_without_listings_shows_no_empty_promises(client, sample_pdf):
+    resp = client.post(
+        "/analyze",
+        data={"resume": (io.BytesIO(sample_pdf), "resume.pdf")},
+        content_type="multipart/form-data",
+    )
+    assert resp.status_code == 200, resp.get_json()
+    page = client.get(resp.get_json()["redirect"])
+    assert page.status_code == 200
+    html = page.get_data(as_text=True)
+    assert "Top Job Recommendations" not in html
+    assert "skill gaps and roadmap below are based on your resume" not in html.lower()
+    assert "Estimated: 0 weeks" not in html
+    assert "No personal roadmap yet" in html
+    assert 'href="/learn/roadmaps"' in html
+
+
 # ---------- 4. opportunities honesty ----------
 
 REMOVED_EXPIRED = {

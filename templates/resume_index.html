@@ -3,7 +3,7 @@
    markup is unchanged; base.html now owns the document shell. #}
 {% block theme %}resume{% endblock %}
 {% block title %}Resume Analyser | Study-Buddy{% endblock %}
-{% block meta_description %}Free resume readiness check with a transparent, rule-based score, skill gap detection, a learning roadmap and interview preparation. Upload your resume and see exactly what to fix.{% endblock %}
+{% block meta_description %}Free resume readiness check with a transparent, rule-based score, a fix checklist, job-description matching and interview preparation. Upload your resume and see exactly what to fix.{% endblock %}
 {% block body_class %}sb-workspace{% endblock %}
 {% block head_early %}
     <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -395,13 +395,13 @@
             </div>
             <div class="b-card b-card--feature b-reveal">
                 <span class="b-icon" aria-hidden="true" style="margin-bottom:.4rem;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span>
-                <h3>Smart Job Matching</h3>
-                <p>Retrieval-based job matching (TF-IDF/BM25 + skill overlap) to find roles that fit your experience — semantic embeddings used where available.</p>
+                <h3><a href="#jd-match" style="color:inherit;text-decoration:none;">Job Description Match</a></h3>
+                <p>Paste any job posting to see which of its skills and keywords your resume covers, with a transparent 0&ndash;100 match score. There is no live job feed yet, and we won't show invented listings.</p>
             </div>
             <div class="b-card b-card--feature b-reveal">
                 <span class="b-icon" aria-hidden="true" style="margin-bottom:.4rem;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg></span>
                 <h3>Skill Gap Detection</h3>
-                <p>Instantly identify missing skills for your target roles, prioritized by demand across top matching jobs.</p>
+                <p>See the skills a job posting asks for that your resume doesn't show yet, taken from the posting you paste, not from a guessed list of roles.</p>
             </div>
             <div class="b-card b-card--feature b-reveal">
                 <span class="b-icon" aria-hidden="true" style="margin-bottom:.4rem;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg></span>
