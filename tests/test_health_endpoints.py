@@ -31,13 +31,27 @@ class TestReadyzLatency:
 
 
 class TestVersionBenchmarks:
-    def test_version_includes_benchmarks_when_file_exists(self, client):
-        with open(os.path.join(REPO, "benchmarks", "results.json")) as f:
-            on_disk = json.load(f)
+    def test_version_includes_benchmarks_when_file_exists(self, client,
+                                                            tmp_path,
+                                                            monkeypatch):
+        # A fixed temp file, not the committed one: reading the shared file
+        # twice raced any test or job that rewrites it.
+        scores = {"n_items": 7, "skill_f1": 0.75}
+        path = tmp_path / "results.json"
+        path.write_text(json.dumps(scores), encoding="utf-8")
+        real = unified_app._load_benchmark_scores
+        monkeypatch.setattr(unified_app, "_load_benchmark_scores",
+                            lambda p=None: real(p or str(path)))
         body = client.get("/version").get_json()
-        assert "benchmarks" in body
-        assert body["benchmarks"]["n_items"] == on_disk["n_items"]
-        assert body["benchmarks"]["skill_f1"] == on_disk["skill_f1"]
+        assert body["benchmarks"] == scores
+
+    def test_committed_results_file_is_valid(self):
+        # The file /version serves in production must stay readable.
+        scores = unified_app._load_benchmark_scores(
+            os.path.join(REPO, "benchmarks", "results.json"))
+        assert scores is not None
+        assert scores["n_items"] > 0
+        assert 0.0 <= scores["skill_f1"] <= 1.0
 
     def test_version_omits_benchmarks_when_unavailable(self, client,
                                                          monkeypatch):

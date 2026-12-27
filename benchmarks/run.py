@@ -1,6 +1,7 @@
 """ENG-09: Gold dataset benchmark harness.
 
-Usage: python benchmarks/run.py [--quick]
+Usage: python benchmarks/run.py [--quick] [--out PATH]
+--out defaults to benchmarks/results.json (the file /version serves).
 Computes field extraction P/R/F1, skill extraction P/R/F1, parse success rate.
 """
 import json
@@ -106,14 +107,48 @@ def run_benchmark(quick=False):
     return results
 
 
+def _out_path(argv):
+    """--out PATH, else benchmarks/results.json. Tests pass a temp path so
+    they never rewrite the committed file that /version serves."""
+    if "--out" in argv:
+        i = argv.index("--out")
+        if i + 1 < len(argv):
+            return argv[i + 1]
+    return os.path.join(os.path.dirname(__file__), "results.json")
+
+
+def _write_atomic(path, data, attempts=5):
+    """Write to a temp file, then os.replace it over the target, so a reader
+    sees either the old file or the new one, never a half-written one.
+
+    On Linux the replace is atomic even while the file is open. Windows
+    refuses to replace a file another process has open (PermissionError),
+    so retry briefly there; the temp file is removed if every try fails."""
+    import time
+    tmp = f"{path}.{os.getpid()}.tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=2)
+    try:
+        for attempt in range(attempts):
+            try:
+                os.replace(tmp, path)
+                return
+            except PermissionError:
+                if attempt == attempts - 1:
+                    raise
+                time.sleep(0.05 * (attempt + 1))
+    finally:
+        if os.path.exists(tmp):
+            os.remove(tmp)
+
+
 def main():
     quick = "--quick" in sys.argv
     results = run_benchmark(quick=quick)
     print(json.dumps(results, indent=2))
     # Write for CI badge
-    out = os.path.join(os.path.dirname(__file__), "results.json")
-    with open(out, "w") as f:
-        json.dump(results, f, indent=2)
+    out = _out_path(sys.argv)
+    _write_atomic(out, results)
     print(f"\nWrote {out}")
 
 
