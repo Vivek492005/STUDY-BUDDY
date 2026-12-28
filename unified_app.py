@@ -311,7 +311,7 @@ from preparation.coding_practice import (
     get_coding_questions,
     get_company_coding_stats,
 )
-from preparation.interview_questions import generate_interview_questions
+from preparation.interview_questions import generate_interview_questions, pick_interview_role
 from studybuddy.mock_interview import hub_company_questions, interview_hub_data
 from studybuddy.resume_insights import (
     analyze_bullets, build_fix_checklist, dimension_notes)
@@ -4767,8 +4767,16 @@ def register_routes(app):
             total_learning_time = estimate_total_time(roadmap)
             career_paths = suggest_career_paths(skill_names, experience_years)
 
-            top_role = recommendations[0]['title'] if recommendations else 'Software Engineer'
+            if recommendations:
+                top_role, picked_from = recommendations[0]['title'], None
+            else:
+                # No job listings: take the role from the closest career
+                # path, or show general questions (role None).
+                top_role = pick_interview_role(career_paths)
+                picked_from = career_paths[0]['path'] if top_role else None
             interview_qs = generate_interview_questions(top_role, skill_names[:5])
+            if picked_from:
+                interview_qs['picked_from'] = picked_from
 
             # Resume-insights layer: bullet evidence + honest fix checklist
             # (same math as the scorer; projected score is an estimate).

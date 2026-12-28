@@ -116,12 +116,48 @@ DEFAULT_QUESTIONS = {
 }
 
 
+# Career path (recommendation.career_guidance.CAREER_PATHS) -> the curated
+# question set above that genuinely fits it. Paths without a fitting set
+# (security, mobile, design, product, embedded, blockchain) get the general
+# questions under a "general" heading instead of a role they don't target.
+PATH_TO_ROLE = {
+    'Full Stack Web Development': 'Software Engineer',
+    'Data Science & Analytics': 'Data Scientist',
+    'Machine Learning & AI': 'Data Scientist',
+    'Cloud & DevOps': 'DevOps Engineer',
+}
+_FRONTEND_ONLY = {'javascript', 'html', 'css', 'react'}
+# One shared skill (say, SQL) is too thin to name a role from.
+MIN_MATCHED_SKILLS = 2
+
+
+def pick_interview_role(career_paths):
+    """Curated interview role for the closest career path, or None.
+
+    ``career_paths`` is suggest_career_paths() output, best match first.
+    Only the top path counts: falling through to a weaker path would give
+    a security resume software-engineering questions. None means "use the
+    general questions"; without job listings the role used to be
+    'Software Engineer' for every resume.
+    """
+    if not career_paths:
+        return None
+    top = career_paths[0]
+    matched = {str(s).lower() for s in top.get('matched_skills') or []}
+    if len(matched) < MIN_MATCHED_SKILLS:
+        return None
+    role = PATH_TO_ROLE.get(top.get('path'))
+    if role == 'Software Engineer' and matched <= _FRONTEND_ONLY:
+        return 'Frontend Developer'
+    return role
+
+
 def generate_interview_questions(role, skills=None):
     """
     Generate interview questions for a specific role.
     
     Args:
-        role: Job role title
+        role: Job role title, or None for the general question set
         skills: Optional list of candidate's skills for contextual questions
     
     Returns:
@@ -130,11 +166,13 @@ def generate_interview_questions(role, skills=None):
     # Find best matching role template
     questions = None
     for template_role, template_questions in ROLE_QUESTIONS.items():
+        if not role:
+            break
         if template_role.lower() in role.lower() or role.lower() in template_role.lower():
             questions = template_questions
             break
 
-    if not questions:
+    if not questions and role:
         # Try partial matching
         role_lower = role.lower()
         for template_role, template_questions in ROLE_QUESTIONS.items():
