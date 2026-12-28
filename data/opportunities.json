@@ -1,10 +1,10 @@
 {
   "meta": {
-    "last_refresh": "2026-12-12",
-    "last_updated": "2026-12-12",
+    "last_refresh": "2026-12-28",
+    "last_updated": "2026-12-28",
+    "last_verified": "2026-12-12",
     "notice": "Curated starter set for student guidance. Deadlines are indicative — always verify dates and eligibility on the official website before applying.",
-    "schema_doc": "See opportunities.py OPPS_SCHEMA for the documented JSON schema used to extend this dataset.",
-    "last_verified": "2026-12-12"
+    "schema_doc": "See opportunities.py OPPS_SCHEMA for the documented JSON schema used to extend this dataset."
   },
   "opportunities": [
     {
@@ -13,6 +13,7 @@
       "eligibility": "UG/PG science students; 2-month fellowship with an Academy fellow.",
       "id": "iasc-srfp-2027",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://www.ias.ac.in",
       "organization": "Indian Academy of Sciences",
       "source": "curated",
@@ -22,8 +23,7 @@
         "internship"
       ],
       "title": "IASc–INSA–NASI Summer Research Fellowship 2027",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": true,
@@ -31,6 +31,7 @@
       "eligibility": "Graduates; Group B and C posts in central government ministries.",
       "id": "ssc-cgl-2027",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://ssc.gov.in",
       "organization": "SSC",
       "source": "curated",
@@ -39,8 +40,7 @@
         "exam"
       ],
       "title": "SSC CGL 2027",
-      "type": "exam",
-      "last_verified": "2026-12-12"
+      "type": "exam"
     },
     {
       "curated": true,
@@ -48,6 +48,7 @@
       "eligibility": "Graduates seeking PG admission in central and participating universities.",
       "id": "cuet-pg-2027",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://cuet.nta.nic.in",
       "organization": "NTA",
       "source": "curated",
@@ -56,8 +57,7 @@
         "exam"
       ],
       "title": "CUET PG 2027",
-      "type": "exam",
-      "last_verified": "2026-12-12"
+      "type": "exam"
     },
     {
       "curated": true,
@@ -65,6 +65,7 @@
       "eligibility": "Graduates aged 21–32; IAS/IPS/IFS and other services.",
       "id": "upsc-cse-2027",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://www.upsc.gov.in",
       "organization": "UPSC",
       "source": "curated",
@@ -73,8 +74,7 @@
         "exam"
       ],
       "title": "UPSC Civil Services 2027",
-      "type": "exam",
-      "last_verified": "2026-12-12"
+      "type": "exam"
     },
     {
       "curated": true,
@@ -82,6 +82,7 @@
       "eligibility": "Class 12 with PCB; MBBS/BDS/AYUSH admissions across India.",
       "id": "neet-ug-2027",
       "india_relevance": "india",
+      "last_verified": "2026-12-12",
       "link": "https://neet.nta.nic.in",
       "organization": "NTA",
       "source": "curated",
@@ -90,8 +91,7 @@
         "exam"
       ],
       "title": "NEET UG 2027",
-      "type": "exam",
-      "last_verified": "2026-12-12"
+      "type": "exam"
     },
     {
       "curated": false,
@@ -99,6 +99,7 @@
       "eligibility": "Software Engineer Intern — Vancouver, BC, Canada (posted today)",
       "id": "simplify-electronic-arts-software-engineer-intern",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://jobs.ea.com/en_US/careers/JobDetail/Software-Engineer-Intern/216287?utm_source=Simplify&ref=Simplify",
       "organization": "Electronic Arts",
       "posted_days_ago": 0,
@@ -108,8 +109,7 @@
         "internship"
       ],
       "title": "Software Engineer Intern @ Electronic Arts",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": false,
@@ -117,6 +117,7 @@
       "eligibility": "Digital, Data, AI & Engineering Intern — London, UK (posted today)",
       "id": "simplify-bp-digital-data-ai-engineering-in",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://bpinternational.wd3.myworkdayjobs.com/bpEarlyCareers/job/GB-London---25-North-Colonnade/Summer-Internship---Digital---Data--AI---Engineering---UK_RQ117081?utm_source=Simplify&ref=Simplify",
       "organization": "BP",
       "posted_days_ago": 0,
@@ -126,8 +127,7 @@
         "internship"
       ],
       "title": "Digital, Data, AI & Engineering Intern @ BP",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": false,
@@ -135,6 +135,7 @@
       "eligibility": "Frontend Engineer Intern - Member of Technical Staff — Palo Alto, CA (posted today)",
       "id": "simplify-armadin-frontend-engineer-intern-membe",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://jobs.ashbyhq.com/armadin/571d7673-ce4b-414c-b736-38297d1d2b8b/application?embed=true&utm_source=Simplify&ref=Simplify",
       "organization": "Armadin",
       "posted_days_ago": 0,
@@ -144,8 +145,7 @@
         "internship"
       ],
       "title": "Frontend Engineer Intern - Member of Technical Staff @ Armadin",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": false,
@@ -153,6 +153,7 @@
       "eligibility": "Forward Deployed AI Engineer Intern 🎓 — 4 locationsBoston, MALAChicago, ILNYC (posted today)",
       "id": "simplify-boston-consulting-group-forward-deployed-ai-engineer-i",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://careers.bcg.com/global/en/job/59702?utm_source=Simplify&ref=Simplify",
       "organization": "Boston Consulting Group",
       "posted_days_ago": 0,
@@ -162,8 +163,7 @@
         "internship"
       ],
       "title": "Forward Deployed AI Engineer Intern 🎓 @ Boston Consulting Group",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": false,
@@ -171,6 +171,7 @@
       "eligibility": "Engineering Intern - Hardware & Software — Seattle, WA (posted today)",
       "id": "simplify-carbon-robotics-engineering-intern-hardware-so",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://carbonrobotics.com/job-openings?gh_jid=4721558006&utm_source=Simplify&ref=Simplify",
       "organization": "Carbon Robotics",
       "posted_days_ago": 0,
@@ -180,8 +181,7 @@
         "internship"
       ],
       "title": "Engineering Intern - Hardware & Software @ Carbon Robotics",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": false,
@@ -189,6 +189,7 @@
       "eligibility": "PhD Intern - Software Engineer - Graphics 🎓 — SFNYC (posted today)",
       "id": "simplify-figma-phd-intern-software-engineer-g",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://boards.greenhouse.io/figma/jobs/6219995004?utm_source=Simplify&ref=Simplify",
       "organization": "Figma",
       "posted_days_ago": 0,
@@ -198,8 +199,7 @@
         "internship"
       ],
       "title": "PhD Intern - Software Engineer - Graphics 🎓 @ Figma",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": false,
@@ -207,6 +207,7 @@
       "eligibility": "Technical Artist Co-op — Vancouver, BC, Canada (posted today)",
       "id": "simplify-electronic-arts-technical-artist-co-op",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://jobs.ea.com/en_US/careers/JobDetail/Technical-Artist-Co-op/216406?utm_source=Simplify&ref=Simplify",
       "organization": "Electronic Arts",
       "posted_days_ago": 0,
@@ -216,8 +217,7 @@
         "internship"
       ],
       "title": "Technical Artist Co-op @ Electronic Arts",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": false,
@@ -225,6 +225,7 @@
       "eligibility": "Software Engineer Intern — LALos Gatos, CA (posted today)",
       "id": "simplify-netflix-software-engineer-intern",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://explore.jobs.netflix.net/careers/job/790318904468?utm_source=Simplify&ref=Simplify",
       "organization": "Netflix",
       "posted_days_ago": 0,
@@ -234,8 +235,7 @@
         "internship"
       ],
       "title": "Software Engineer Intern @ Netflix",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": false,
@@ -243,6 +243,7 @@
       "eligibility": "Python Developer Intern — Cincinnati, OH (posted today)",
       "id": "simplify-medpace-python-developer-intern",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://careers.medpace.com/jobs/13059?icims=1&utm_source=Simplify&ref=Simplify",
       "organization": "Medpace",
       "posted_days_ago": 0,
@@ -252,8 +253,7 @@
         "internship"
       ],
       "title": "Python Developer Intern @ Medpace",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": false,
@@ -261,6 +261,7 @@
       "eligibility": "Software Engineer Intern — Sacramento, CA (posted today)",
       "id": "simplify-rhombus-software-engineer-intern",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://jobs.lever.co/rhombus-systems/59e7a5f3-b457-491d-af08-b629ad35e380/apply?utm_source=Simplify&ref=Simplify",
       "organization": "Rhombus",
       "posted_days_ago": 0,
@@ -270,8 +271,7 @@
         "internship"
       ],
       "title": "Software Engineer Intern @ Rhombus",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": false,
@@ -279,6 +279,7 @@
       "eligibility": "AI Engineering Associate Software Engineer Intern — 4 locationsSanta Clara, CAWest Palm Beach, FLKirkland, WASan Diego, CA (posted today)",
       "id": "simplify-servicenow-ai-engineering-associate-softw",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://jobs.smartrecruiters.com/ServiceNow/744000155345889?utm_source=Simplify&ref=Simplify",
       "organization": "ServiceNow",
       "posted_days_ago": 0,
@@ -288,8 +289,7 @@
         "internship"
       ],
       "title": "AI Engineering Associate Software Engineer Intern @ ServiceNow",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": false,
@@ -297,6 +297,7 @@
       "eligibility": "Software Engineer Intern 🎓 — 4 locationsSanta Clara, CAWest Palm Beach, FLKirkland, WASan Diego, CA (posted today)",
       "id": "simplify-opp-software-engineer-intern",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://jobs.smartrecruiters.com/ServiceNow/744000155345689?utm_source=Simplify&ref=Simplify",
       "organization": "",
       "posted_days_ago": 0,
@@ -306,8 +307,7 @@
         "internship"
       ],
       "title": "Software Engineer Intern 🎓 @ ",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": false,
@@ -315,6 +315,7 @@
       "eligibility": "Sparse Linear Algebra Libraries Intern 🎓 — Santa Clara, CA (posted 1d ago)",
       "id": "simplify-nvidia-sparse-linear-algebra-librarie",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/Sparse-Linear-Algebra-Libraries-Intern---Summer-2027_JR2027429?utm_source=Simplify&ref=Simplify",
       "organization": "NVIDIA",
       "posted_days_ago": 1,
@@ -324,8 +325,7 @@
         "internship"
       ],
       "title": "Sparse Linear Algebra Libraries Intern 🎓 @ NVIDIA",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": false,
@@ -333,6 +333,7 @@
       "eligibility": "Programmer Intern — Allentown, PA (posted 1d ago)",
       "id": "simplify-cai-programmer-intern",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://cai.wd5.myworkdayjobs.com/computer_aid/job/PA-CLIENT-STATE/Programmer-Intern_R8523?utm_source=Simplify&ref=Simplify",
       "organization": "CAI",
       "posted_days_ago": 1,
@@ -342,8 +343,7 @@
         "internship"
       ],
       "title": "Programmer Intern @ CAI",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": false,
@@ -351,6 +351,7 @@
       "eligibility": "Software Engineer Intern — 4 locationsSFBellevue, WAMountain View, CAVancouver, BC, Canada (posted 1d ago)",
       "id": "simplify-databricks-software-engineer-intern",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://boards.greenhouse.io/embed/job_app?token=6865687002&utm_source=Simplify&ref=Simplify",
       "organization": "Databricks",
       "posted_days_ago": 1,
@@ -360,8 +361,7 @@
         "internship"
       ],
       "title": "Software Engineer Intern @ Databricks",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": false,
@@ -369,6 +369,7 @@
       "eligibility": "Data and AI Engineer Intern 🎓 — Austin, TX (posted 1d ago)",
       "id": "simplify-electronic-arts-data-and-ai-engineer-intern",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://jobs.ea.com/en_US/careers/JobDetail/Data-AI-Engineering-Intern-Summer-2027/216238?utm_source=Simplify&ref=Simplify",
       "organization": "Electronic Arts",
       "posted_days_ago": 1,
@@ -378,8 +379,7 @@
         "internship"
       ],
       "title": "Data and AI Engineer Intern 🎓 @ Electronic Arts",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": false,
@@ -387,6 +387,7 @@
       "eligibility": "Forward Deployed Engineer Intern — NYCSunnyvale, CA (posted 1d ago)",
       "id": "simplify-google-forward-deployed-engineer-inte",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://www.google.com/about/careers/applications/jobs/results/75665705386549958?utm_source=Simplify&ref=Simplify",
       "organization": "Google",
       "posted_days_ago": 1,
@@ -396,8 +397,7 @@
         "internship"
       ],
       "title": "Forward Deployed Engineer Intern @ Google",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": false,
@@ -405,6 +405,7 @@
       "eligibility": "Technology Intern — London, UK (posted 1d ago)",
       "id": "simplify-capula-technology-intern",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://apply.workable.com/capula-investment-management-ltd/j/96EBCF5617/apply?utm_source=Simplify&ref=Simplify",
       "organization": "Capula",
       "posted_days_ago": 1,
@@ -414,8 +415,7 @@
         "internship"
       ],
       "title": "Technology Intern @ Capula",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": false,
@@ -423,6 +423,7 @@
       "eligibility": "AI Business Solutions Intern — Coventry, UK (posted 1d ago)",
       "id": "simplify-bosch-home-comfort-ai-business-solutions-intern",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://jobs.smartrecruiters.com/BoschGroup/744000154992819?utm_source=Simplify&ref=Simplify",
       "organization": "Bosch Home Comfort",
       "posted_days_ago": 1,
@@ -432,8 +433,7 @@
         "internship"
       ],
       "title": "AI Business Solutions Intern @ Bosch Home Comfort",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": false,
@@ -441,6 +441,7 @@
       "eligibility": "Consulting Software Engineer Intern — Richmond, VA (posted 1d ago)",
       "id": "simplify-captech-consulting-consulting-software-engineer-i",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://jobs.smartrecruiters.com/CapTechConsulting/744000155019115?utm_source=Simplify&ref=Simplify",
       "organization": "CapTech Consulting",
       "posted_days_ago": 1,
@@ -450,8 +451,7 @@
         "internship"
       ],
       "title": "Consulting Software Engineer Intern @ CapTech Consulting",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": false,
@@ -459,6 +459,7 @@
       "eligibility": "Software Engineer Intern — Fullerton, CA (posted 2d ago)",
       "id": "simplify-rtx-software-engineer-intern",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://globalhr.wd5.myworkdayjobs.com/rec_rtx_ext_gateway/job/US-CA-FULLERTON-675--1801-Hughes-Dr--BLDG-675/Software-Engineering-Intern--Summer-2027-_01879741?utm_source=Simplify&ref=Simplify",
       "organization": "RTX",
       "posted_days_ago": 2,
@@ -468,8 +469,7 @@
         "internship"
       ],
       "title": "Software Engineer Intern @ RTX",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": false,
@@ -477,6 +477,7 @@
       "eligibility": "Financial AI Engineer Intern — Franklin, TN (posted 2d ago)",
       "id": "simplify-nissan-global-financial-ai-engineer-intern",
       "india_relevance": "global",
+      "last_verified": "2026-12-12",
       "link": "https://alliance.wd3.myworkdayjobs.com/en-US/nissanjobs/job/Franklin-Tennessee---United-States-of-America/Financial-AI-Engineering-Intern---Summer-2027---Franklin--TN_R00214241?utm_source=Simplify&ref=Simplify",
       "organization": "Nissan Global",
       "posted_days_ago": 2,
@@ -486,8 +487,7 @@
         "internship"
       ],
       "title": "Financial AI Engineer Intern @ Nissan Global",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": false,
@@ -495,6 +495,7 @@
       "eligibility": "Engineering Intern — Nottingham, UK (posted 2d ago)",
       "id": "simplify-lseg-engineering-intern",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://lseg.wd3.myworkdayjobs.com/Graduate_Careers/job/Nottingham-United-Kingdom/Engineering-Summer-Internship-Programme_R0124221?utm_source=Simplify&ref=Simplify",
       "organization": "LSEG",
       "posted_days_ago": 2,
@@ -504,8 +505,7 @@
         "internship"
       ],
       "title": "Engineering Intern @ LSEG",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": false,
@@ -513,6 +513,7 @@
       "eligibility": "Android Software Engineer Intern — Schaumburg, IL (posted 2d ago)",
       "id": "simplify-life-fitness-android-software-engineer-inte",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://lifefitness.wd1.myworkdayjobs.com/searchLFN/job/Schaumburg-IL-60173/Android-Software-Intern_JR-025277?utm_source=Simplify&ref=Simplify",
       "organization": "Life Fitness",
       "posted_days_ago": 2,
@@ -522,8 +523,7 @@
         "internship"
       ],
       "title": "Android Software Engineer Intern @ Life Fitness",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": false,
@@ -531,6 +531,7 @@
       "eligibility": "Placement Technologist Intern — Londonderry, UK (posted 2d ago)",
       "id": "simplify-kainos-placement-technologist-intern",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://kainos.wd3.myworkdayjobs.com/kainos/job/Derry-Londonderry/Placement-Technologist--L-Derry----June-2027-Start-Date_JR_18557-1?utm_source=Simplify&ref=Simplify",
       "organization": "Kainos",
       "posted_days_ago": 2,
@@ -540,8 +541,7 @@
         "internship"
       ],
       "title": "Placement Technologist Intern @ Kainos",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": false,
@@ -549,6 +549,7 @@
       "eligibility": "Technologist Intern — Belfast, UK (posted 2d ago)",
       "id": "simplify-opp-technologist-intern",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://kainos.wd3.myworkdayjobs.com/kainos/job/Belfast/Placement-Technologist--Belfast----June-2027-Start-Date_JR_18556?utm_source=Simplify&ref=Simplify",
       "organization": "",
       "posted_days_ago": 2,
@@ -558,8 +559,7 @@
         "internship"
       ],
       "title": "Technologist Intern @ ",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": false,
@@ -567,6 +567,7 @@
       "eligibility": "Software Development Intern — Falls Church, VA (posted 2d ago)",
       "id": "simplify-general-dynamics-information-t-software-development-intern",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://gdit.wd5.myworkdayjobs.com/gdit_earlytalent/job/USA-VA-Falls-Church/Summer-2027-Software-Development-Internship_RQ228406-1?utm_source=Simplify&ref=Simplify",
       "organization": "General Dynamics Information Technology",
       "posted_days_ago": 2,
@@ -576,8 +577,7 @@
         "internship"
       ],
       "title": "Software Development Intern @ General Dynamics Information Technology",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": false,
@@ -585,6 +585,7 @@
       "eligibility": "Software Development Intern — Falls Church, VA (posted 2d ago)",
       "id": "simplify-opp-software-development-intern",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://gdit.wd5.myworkdayjobs.com/gdit_earlytalent/job/USA-VA-Falls-Church/Summer-2027-Software-Development-Internship_RQ228404-1?utm_source=Simplify&ref=Simplify",
       "organization": "",
       "posted_days_ago": 2,
@@ -594,8 +595,7 @@
         "internship"
       ],
       "title": "Software Development Intern @ ",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": false,
@@ -603,6 +603,7 @@
       "eligibility": "Mobile Engineer Intern — Seattle, WAAustin, TXSan Jose, CA (posted 2d ago)",
       "id": "simplify-expedia-group-mobile-engineer-intern",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://expedia.wd108.myworkdayjobs.com/search/job/Austin-Domain-11---HomeAway/Mobile-Engineering-Intern---2027---Austin--San-Jose--Seattle_R-110306-1?utm_source=Simplify&ref=Simplify",
       "organization": "Expedia Group",
       "posted_days_ago": 2,
@@ -612,8 +613,7 @@
         "internship"
       ],
       "title": "Mobile Engineer Intern @ Expedia Group",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": false,
@@ -621,6 +621,7 @@
       "eligibility": "Software Development Engineer Intern — Seattle, WAAustin, TXSan Jose, CA (posted 2d ago)",
       "id": "simplify-opp-software-development-engineer-",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://expedia.wd108.myworkdayjobs.com/search/job/Washington---Seattle-Campus/Software-Development-Engineering-Intern---2027---Austin--San-Jose--Seattle_R-110311-1?utm_source=Simplify&ref=Simplify",
       "organization": "",
       "posted_days_ago": 2,
@@ -630,8 +631,7 @@
         "internship"
       ],
       "title": "Software Development Engineer Intern @ ",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": false,
@@ -639,6 +639,7 @@
       "eligibility": "Digital Services Web and Mobile Developer Intern — Grand Rapids, MI (posted 2d ago)",
       "id": "simplify-corewell-health-digital-services-web-and-mobil",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://spectrumhealth.wd5.myworkdayjobs.com/CorewellHealthCareers/job/Grand-Rapids-MI/Digital-Services-Web-and-Mobile-Development-Internship-Summer-2027_R224434?utm_source=Simplify&ref=Simplify",
       "organization": "Corewell Health",
       "posted_days_ago": 2,
@@ -648,8 +649,7 @@
         "internship"
       ],
       "title": "Digital Services Web and Mobile Developer Intern @ Corewell Health",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": false,
@@ -657,6 +657,7 @@
       "eligibility": "Digital Services Development Support and Operations Internship — Grand Rapids, MISouthfield, MISt Joseph, MI (posted 2d ago)",
       "id": "simplify-opp-digital-services-development-s",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://spectrumhealth.wd5.myworkdayjobs.com/CorewellHealthCareers/job/Grand-Rapids-MI/Digital-Services-Development-Support-and-Operations-Internship-Summer-2027_R227468?utm_source=Simplify&ref=Simplify",
       "organization": "",
       "posted_days_ago": 2,
@@ -666,8 +667,7 @@
         "internship"
       ],
       "title": "Digital Services Development Support and Operations Internship @ ",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": false,
@@ -675,6 +675,7 @@
       "eligibility": "Software Developer Intern — Pennsylvania (posted 2d ago)",
       "id": "simplify-cai-software-developer-intern",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://cai.wd5.myworkdayjobs.com/computer_aid/job/PA-CLIENT-STATE/Software-Developer-Intern_R8554?utm_source=Simplify&ref=Simplify",
       "organization": "CAI",
       "posted_days_ago": 2,
@@ -684,8 +685,7 @@
         "internship"
       ],
       "title": "Software Developer Intern @ CAI",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": false,
@@ -693,6 +693,7 @@
       "eligibility": "Software Developer Intern — Denver, CO (posted 2d ago)",
       "id": "simplify-atkinsr-alis-software-developer-intern",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://slihrms.wd3.myworkdayjobs.com/careers/job/USCODenver/Software-Developer-Intern---Summer-2027_R-161580-1?utm_source=Simplify&ref=Simplify",
       "organization": "AtkinsRéalis",
       "posted_days_ago": 2,
@@ -702,8 +703,7 @@
         "internship"
       ],
       "title": "Software Developer Intern @ AtkinsRéalis",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": false,
@@ -711,6 +711,7 @@
       "eligibility": "Software Engineer Co-op — Vancouver, BC, Canada (posted 4d ago)",
       "id": "simplify-opp-software-engineer-co-op",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://jobs.ea.com/en_US/careers/JobDetail/Software-Engineer-Co-op/216231?utm_source=Simplify&ref=Simplify",
       "organization": "",
       "posted_days_ago": 4,
@@ -720,8 +721,7 @@
         "internship"
       ],
       "title": "Software Engineer Co-op @ ",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": false,
@@ -729,6 +729,7 @@
       "eligibility": "Gameplay Software Engineer Co-op — Vancouver, BC, Canada (posted 4d ago)",
       "id": "simplify-opp-gameplay-software-engineer-co-",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://jobs.ea.com/en_US/careers/JobDetail/Software-Engineer-Co-op/216230?utm_source=Simplify&ref=Simplify",
       "organization": "",
       "posted_days_ago": 4,
@@ -738,8 +739,7 @@
         "internship"
       ],
       "title": "Gameplay Software Engineer Co-op @ ",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": false,
@@ -747,6 +747,7 @@
       "eligibility": "Software Engineer Intern — Chicago, IL (posted 4d ago)",
       "id": "simplify-gcm-grosvenor-software-engineer-intern",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://job-boards.greenhouse.io/gcmgrosvenor/jobs/8015792003?utm_source=Simplify&ref=Simplify",
       "organization": "GCM Grosvenor",
       "posted_days_ago": 4,
@@ -756,8 +757,7 @@
         "internship"
       ],
       "title": "Software Engineer Intern @ GCM Grosvenor",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": false,
@@ -765,6 +765,7 @@
       "eligibility": "IT Engineer Intern - Early Careers — SF (posted 4d ago)",
       "id": "simplify-affirm-it-engineer-intern-early-caree",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://job-boards.greenhouse.io/affirm/jobs/8011375003?utm_source=Simplify&ref=Simplify",
       "organization": "Affirm",
       "posted_days_ago": 4,
@@ -774,8 +775,7 @@
         "internship"
       ],
       "title": "IT Engineer Intern - Early Careers @ Affirm",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": false,
@@ -783,6 +783,7 @@
       "eligibility": "Tech Execution Intern — NYC (posted 4d ago)",
       "id": "simplify-capstone-investment-advisors-tech-execution-intern",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://job-boards.greenhouse.io/capstoneinvestmentadvisors/jobs/8882130002?utm_source=Simplify&ref=Simplify",
       "organization": "Capstone Investment Advisors",
       "posted_days_ago": 4,
@@ -792,8 +793,7 @@
         "internship"
       ],
       "title": "Tech Execution Intern @ Capstone Investment Advisors",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": false,
@@ -801,6 +801,7 @@
       "eligibility": "Software Developer Intern — Reigate, UK (posted 4d ago)",
       "id": "simplify-wtw-software-developer-intern",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://eedu.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1003/job/202605435?utm_source=Simplify&ref=Simplify",
       "organization": "WTW",
       "posted_days_ago": 4,
@@ -810,8 +811,7 @@
         "internship"
       ],
       "title": "Software Developer Intern @ WTW",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": false,
@@ -819,6 +819,7 @@
       "eligibility": "Software Engineer Intern — Pleasanton, CA (posted 5d ago)",
       "id": "simplify-workday-software-engineer-intern",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://workday.wd5.myworkdayjobs.com/Workday_Early_Career/job/USA-CA-Pleasanton/Software-Development-Engineer-Intern_JR-0110810?utm_source=Simplify&ref=Simplify",
       "organization": "Workday",
       "posted_days_ago": 5,
@@ -828,8 +829,7 @@
         "internship"
       ],
       "title": "Software Engineer Intern @ Workday",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": false,
@@ -837,6 +837,7 @@
       "eligibility": "Software Application Development Engineer Intern — Pleasanton, CA (posted 5d ago)",
       "id": "simplify-opp-software-application-developme",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://workday.wd5.myworkdayjobs.com/Workday_Early_Career/job/USA-CA-Pleasanton/Software-Application-Development-Engineer-Intern_JR-0110811?utm_source=Simplify&ref=Simplify",
       "organization": "",
       "posted_days_ago": 5,
@@ -846,8 +847,7 @@
         "internship"
       ],
       "title": "Software Application Development Engineer Intern @ ",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": false,
@@ -855,6 +855,7 @@
       "eligibility": "Digital Development Intern — Atlanta, GA (posted 5d ago)",
       "id": "simplify-papa-john-s-digital-development-intern",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://papajohns.wd1.myworkdayjobs.com/papajohnscareers/job/HQ_Atlanta/XMLNAME-2027-Summer-Intern---Digital-Development_R26_0000002155?utm_source=Simplify&ref=Simplify",
       "organization": "Papa John's",
       "posted_days_ago": 5,
@@ -864,8 +865,7 @@
         "internship"
       ],
       "title": "Digital Development Intern @ Papa John's",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": false,
@@ -873,6 +873,7 @@
       "eligibility": "EA & Cloud Intern — Franklin, TN (posted 5d ago)",
       "id": "simplify-nissan-global-ea-cloud-intern",
       "india_relevance": "global",
+      "last_verified": "2026-12-12",
       "link": "https://alliance.wd3.myworkdayjobs.com/en-US/nissanjobs/job/Franklin-Tennessee---United-States-of-America/EA---Cloud-Intern---Summer-2027---Franklin--TN_R00214214?utm_source=Simplify&ref=Simplify",
       "organization": "Nissan Global",
       "posted_days_ago": 5,
@@ -882,8 +883,7 @@
         "internship"
       ],
       "title": "EA & Cloud Intern @ Nissan Global",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": false,
@@ -891,6 +891,7 @@
       "eligibility": "Software Engineer Intern — Austin, TXSanta Clara, CA (posted 5d ago)",
       "id": "simplify-globalfoundries-software-engineer-intern",
       "india_relevance": "global",
+      "last_verified": "2026-12-12",
       "link": "https://globalfoundries.wd1.myworkdayjobs.com/External/job/USA---Texas---Austin/Software-Engineering-Intern--Summer-2027-_JR-2604039?utm_source=Simplify&ref=Simplify",
       "organization": "GlobalFoundries",
       "posted_days_ago": 5,
@@ -900,8 +901,7 @@
         "internship"
       ],
       "title": "Software Engineer Intern @ GlobalFoundries",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": false,
@@ -909,6 +909,7 @@
       "eligibility": "Pet Health Sales Excellence Intern - AI Innovation & Enablement — Indianapolis, IN (posted 5d ago)",
       "id": "simplify-elanco-pet-health-sales-excellence-in",
       "india_relevance": "india",
+      "last_verified": "2026-12-12",
       "link": "https://elanco.wd5.myworkdayjobs.com/en-US/External_Career/job/Indianapolis-IN/US-Pet-Health-Sales-Excellence-Intern---AI-Innovation---Enablement--Summer-2027-_R0027467?utm_source=Simplify&ref=Simplify",
       "organization": "Elanco",
       "posted_days_ago": 5,
@@ -918,8 +919,7 @@
         "internship"
       ],
       "title": "Pet Health Sales Excellence Intern - AI Innovation & Enablement @ Elanco",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": false,
@@ -927,6 +927,7 @@
       "eligibility": "Software Development Intern — Topeka, KS (posted 5d ago)",
       "id": "simplify-peraton-software-development-intern",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://careers-peraton.icims.com/jobs/172061/job?mobile=true&needsRedirect=false&utm_source=Simplify&ref=Simplify",
       "organization": "Peraton",
       "posted_days_ago": 5,
@@ -936,8 +937,7 @@
         "internship"
       ],
       "title": "Software Development Intern @ Peraton",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": false,
@@ -945,6 +945,7 @@
       "eligibility": "Software/Systems Engineering Intern — Middletown, RI (posted 5d ago)",
       "id": "simplify-general-dynamics-mission-syste-software-systems-engineering-i",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://careers-gdms.icims.com/jobs/75463/job?mobile=true&needsRedirect=false&utm_source=Simplify&ref=Simplify",
       "organization": "General Dynamics Mission Systems",
       "posted_days_ago": 5,
@@ -954,25 +955,7 @@
         "internship"
       ],
       "title": "Software/Systems Engineering Intern @ General Dynamics Mission Systems",
-      "type": "internship",
-      "last_verified": "2026-12-12"
-    },
-    {
-      "curated": true,
-      "deadline": "2026-12-21",
-      "eligibility": "Graduates applying for MBA/PGDM admissions; PBT (last date 14 Dec 2026) and CBT modes available, re-attempts allowed.",
-      "id": "mat-dec-2026",
-      "india_relevance": "unknown",
-      "link": "https://mat.aima.in",
-      "organization": "AIMA",
-      "source": "curated",
-      "status": "open",
-      "tags": [
-        "exam"
-      ],
-      "title": "MAT December 2026",
-      "type": "exam",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": true,
@@ -980,6 +963,7 @@
       "eligibility": "Indian students in diploma, ITI, polytechnic, UG or PG courses with at least 55% in the previous exam and annual family income up to Rs 2.5 lakh; final cycle closes 31 Dec 2026.",
       "id": "hdfc-ecss-2026-27",
       "india_relevance": "india",
+      "last_verified": "2026-12-12",
       "link": "https://www.buddy4study.com/article/parivartan-ecss-programme",
       "organization": "HDFC Bank",
       "source": "curated",
@@ -988,8 +972,7 @@
         "scholarship"
       ],
       "title": "HDFC Bank Parivartan ECSS Scholarship 2026-27",
-      "type": "scholarship",
-      "last_verified": "2026-12-12"
+      "type": "scholarship"
     },
     {
       "curated": true,
@@ -998,6 +981,7 @@
       "eligibility": "Recognised undergraduate degree in any discipline; final-year undergraduates completing by summer 2027",
       "id": "young-india-fellowship-2028",
       "india_relevance": "india",
+      "last_verified": "2026-12-12",
       "link": "https://www.ashoka.edu.in/yif-admissions/",
       "organization": "Ashoka University",
       "source": "curated",
@@ -1007,8 +991,7 @@
         "scholarship"
       ],
       "title": "Young India Fellowship (Class of 2028)",
-      "type": "scholarship",
-      "last_verified": "2026-12-12"
+      "type": "scholarship"
     },
     {
       "curated": true,
@@ -1017,6 +1000,7 @@
       "eligibility": "UG or PG student from an IIT, NIT, IISc, IISER or selected centrally funded institution; PhD admission through the fellowship",
       "id": "pmrf-dec-2026",
       "india_relevance": "india",
+      "last_verified": "2026-12-12",
       "link": "https://www.pmrf.in",
       "organization": "Ministry of Education",
       "source": "curated",
@@ -1025,8 +1009,7 @@
         "fellowship"
       ],
       "title": "Prime Minister's Research Fellowship (PMRF) - December 2026 cycle",
-      "type": "scholarship",
-      "last_verified": "2026-12-12"
+      "type": "scholarship"
     },
     {
       "curated": true,
@@ -1035,6 +1018,7 @@
       "eligibility": "Bachelor's degree holder; applying to a specific Erasmus Mundus programme",
       "id": "erasmus-mundus-2027",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://erasmus-plus.ec.europa.eu",
       "organization": "European Commission",
       "source": "curated",
@@ -1043,8 +1027,7 @@
         "scholarship"
       ],
       "title": "Erasmus Mundus Joint Masters 2027",
-      "type": "scholarship",
-      "last_verified": "2026-12-12"
+      "type": "scholarship"
     },
     {
       "curated": true,
@@ -1053,6 +1036,7 @@
       "eligibility": "Indian undergraduate student in science or engineering; invited by a German host for a research stay",
       "id": "daad-wise-2026",
       "india_relevance": "india",
+      "last_verified": "2026-12-12",
       "link": "https://www.daad.in",
       "organization": "DAAD",
       "source": "curated",
@@ -1061,8 +1045,7 @@
         "scholarship"
       ],
       "title": "DAAD WISE Scholarship",
-      "type": "scholarship",
-      "last_verified": "2026-12-12"
+      "type": "scholarship"
     },
     {
       "curated": true,
@@ -1071,6 +1054,7 @@
       "eligibility": "Class 10 or 12 pass with at least 60% marks; first-year UG, diploma, ITI or vocational student; family income up to Rs 4.5 lakh per year",
       "id": "lic-golden-jubilee-2026",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://gjss.licindia.in",
       "organization": "LIC Golden Jubilee Foundation",
       "source": "curated",
@@ -1079,8 +1063,7 @@
         "scholarship"
       ],
       "title": "LIC Golden Jubilee Scholarship 2026-27",
-      "type": "scholarship",
-      "last_verified": "2026-12-12"
+      "type": "scholarship"
     },
     {
       "curated": true,
@@ -1089,6 +1072,7 @@
       "eligibility": "Class 12 pass or appearing; applying for UG law programmes at national law universities",
       "id": "clat-2027",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://consortiumofnlus.ac.in",
       "organization": "Consortium of NLUs",
       "source": "curated",
@@ -1097,8 +1081,7 @@
         "exam"
       ],
       "title": "CLAT 2027",
-      "type": "exam",
-      "last_verified": "2026-12-12"
+      "type": "exam"
     },
     {
       "curated": true,
@@ -1107,6 +1090,7 @@
       "eligibility": "Class 12 pass or appearing; registered with ICAI for the Foundation course",
       "id": "ca-foundation-2026",
       "india_relevance": "india",
+      "last_verified": "2026-12-12",
       "link": "https://www.icai.org",
       "organization": "Institute of Chartered Accountants of India",
       "source": "curated",
@@ -1115,8 +1099,7 @@
         "exam"
       ],
       "title": "CA Foundation",
-      "type": "exam",
-      "last_verified": "2026-12-12"
+      "type": "exam"
     },
     {
       "curated": true,
@@ -1125,6 +1108,7 @@
       "eligibility": "Candidate applying to graduate management programmes; no specific degree prerequisite",
       "id": "gmat-2026",
       "india_relevance": "global",
+      "last_verified": "2026-12-12",
       "link": "https://www.mba.com",
       "organization": "GMAC",
       "source": "curated",
@@ -1133,8 +1117,7 @@
         "exam"
       ],
       "title": "GMAT",
-      "type": "exam",
-      "last_verified": "2026-12-12"
+      "type": "exam"
     },
     {
       "curated": true,
@@ -1143,6 +1126,7 @@
       "eligibility": "Candidate applying to graduate programmes; no specific degree prerequisite",
       "id": "gre-2026",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://www.ets.org",
       "organization": "ETS",
       "source": "curated",
@@ -1151,8 +1135,7 @@
         "exam"
       ],
       "title": "GRE General Test",
-      "type": "exam",
-      "last_verified": "2026-12-12"
+      "type": "exam"
     },
     {
       "curated": true,
@@ -1161,6 +1144,7 @@
       "eligibility": "Candidate needing an English proficiency score for study, work or migration",
       "id": "ielts-2026",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://www.ielts.org",
       "organization": "British Council / IDP / Cambridge",
       "source": "curated",
@@ -1169,8 +1153,7 @@
         "exam"
       ],
       "title": "IELTS",
-      "type": "exam",
-      "last_verified": "2026-12-12"
+      "type": "exam"
     },
     {
       "curated": true,
@@ -1179,6 +1162,7 @@
       "eligibility": "Graduate in any discipline; within the age limits in the official notification",
       "id": "sbi-po-2027",
       "india_relevance": "india",
+      "last_verified": "2026-12-12",
       "link": "https://sbi.co.in",
       "organization": "State Bank of India",
       "source": "curated",
@@ -1187,8 +1171,7 @@
         "exam"
       ],
       "title": "SBI Probationary Officer (PO)",
-      "type": "exam",
-      "last_verified": "2026-12-12"
+      "type": "exam"
     },
     {
       "curated": true,
@@ -1197,6 +1180,7 @@
       "eligibility": "Graduate in any discipline; within the age limits in the official notification",
       "id": "rbi-grade-b-2026",
       "india_relevance": "india",
+      "last_verified": "2026-12-12",
       "link": "https://www.rbi.org.in",
       "organization": "Reserve Bank of India",
       "source": "curated",
@@ -1205,8 +1189,7 @@
         "exam"
       ],
       "title": "RBI Grade B Officer",
-      "type": "exam",
-      "last_verified": "2026-12-12"
+      "type": "exam"
     },
     {
       "curated": true,
@@ -1215,6 +1198,7 @@
       "eligibility": "Graduate in any discipline; within the age and marital-status limits in the notification",
       "id": "cds-2027",
       "india_relevance": "india",
+      "last_verified": "2026-12-12",
       "link": "https://upsc.gov.in",
       "organization": "UPSC",
       "source": "curated",
@@ -1223,8 +1207,7 @@
         "exam"
       ],
       "title": "CDS (Combined Defence Services)",
-      "type": "exam",
-      "last_verified": "2026-12-12"
+      "type": "exam"
     },
     {
       "curated": true,
@@ -1233,6 +1216,7 @@
       "eligibility": "Graduate in any discipline with 60% marks; within the age limits in the notification",
       "id": "afcat-2027",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://afcat.cdac.in",
       "organization": "Indian Air Force",
       "source": "curated",
@@ -1241,8 +1225,7 @@
         "exam"
       ],
       "title": "AFCAT",
-      "type": "exam",
-      "last_verified": "2026-12-12"
+      "type": "exam"
     },
     {
       "curated": true,
@@ -1251,6 +1234,7 @@
       "eligibility": "Master's degree holder or appearing; applying for Assistant Professor eligibility or PhD admission",
       "id": "ugc-net-dec-2026",
       "india_relevance": "india",
+      "last_verified": "2026-12-12",
       "link": "https://ugcnet.nta.nic.in",
       "organization": "NTA / UGC",
       "source": "curated",
@@ -1259,8 +1243,7 @@
         "exam"
       ],
       "title": "UGC NET December 2026",
-      "type": "exam",
-      "last_verified": "2026-12-12"
+      "type": "exam"
     },
     {
       "curated": true,
@@ -1269,6 +1252,7 @@
       "eligibility": "MSc or equivalent in life sciences or social sciences; within the age limit in the notification",
       "id": "icmr-jrf-2026",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://www.icmr.gov.in",
       "organization": "ICMR",
       "source": "curated",
@@ -1277,8 +1261,7 @@
         "exam"
       ],
       "title": "ICMR Junior Research Fellowship",
-      "type": "exam",
-      "last_verified": "2026-12-12"
+      "type": "exam"
     },
     {
       "curated": true,
@@ -1287,6 +1270,7 @@
       "eligibility": "Student aged 18 or older; team project using Microsoft technologies",
       "id": "imagine-cup-2026",
       "india_relevance": "global",
+      "last_verified": "2026-12-12",
       "link": "https://imaginecup.microsoft.com",
       "organization": "Microsoft",
       "source": "curated",
@@ -1295,8 +1279,7 @@
         "hackathon"
       ],
       "title": "Microsoft Imagine Cup",
-      "type": "hackathon",
-      "last_verified": "2026-12-12"
+      "type": "hackathon"
     },
     {
       "curated": true,
@@ -1305,6 +1288,7 @@
       "eligibility": "Aged 18 to 30; individual registration, then teams of 3",
       "id": "loreal-brandstorm-2026",
       "india_relevance": "global",
+      "last_verified": "2026-12-12",
       "link": "https://brandstorm.loreal.com",
       "organization": "L'Oréal Group",
       "source": "curated",
@@ -1313,8 +1297,7 @@
         "unknown"
       ],
       "title": "L'Oréal Brandstorm 2026",
-      "type": "competition",
-      "last_verified": "2026-12-12"
+      "type": "competition"
     },
     {
       "curated": true,
@@ -1323,6 +1306,7 @@
       "eligibility": "University student; team-based social enterprise pitch",
       "id": "hult-prize-2026",
       "india_relevance": "global",
+      "last_verified": "2026-12-12",
       "link": "https://www.hultprize.org",
       "organization": "Hult Prize Foundation",
       "source": "curated",
@@ -1331,8 +1315,7 @@
         "unknown"
       ],
       "title": "Hult Prize 2026",
-      "type": "competition",
-      "last_verified": "2026-12-12"
+      "type": "competition"
     },
     {
       "curated": true,
@@ -1341,6 +1324,7 @@
       "eligibility": "Full-time student; team-based business quiz",
       "id": "tata-crucible-2026",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://www.tatacrucible.com",
       "organization": "Tata Group",
       "source": "curated",
@@ -1349,8 +1333,7 @@
         "unknown"
       ],
       "title": "Tata Crucible",
-      "type": "competition",
-      "last_verified": "2026-12-12"
+      "type": "competition"
     },
     {
       "curated": true,
@@ -1359,6 +1342,7 @@
       "eligibility": "Engineering or science student; team-based robotics challenge",
       "id": "eyantra-2026",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://www.eyantra.in",
       "organization": "IIT Bombay",
       "source": "curated",
@@ -1367,8 +1351,7 @@
         "unknown"
       ],
       "title": "e-Yantra Robotics Competition",
-      "type": "competition",
-      "last_verified": "2026-12-12"
+      "type": "competition"
     },
     {
       "curated": true,
@@ -1377,6 +1360,7 @@
       "eligibility": "University student; team of 3 for the regional contest",
       "id": "icpc-2026",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://icpc.global",
       "organization": "ICPC Foundation",
       "source": "curated",
@@ -1385,8 +1369,7 @@
         "unknown"
       ],
       "title": "ICPC (International Collegiate Programming Contest)",
-      "type": "competition",
-      "last_verified": "2026-12-12"
+      "type": "competition"
     },
     {
       "curated": true,
@@ -1395,6 +1378,7 @@
       "eligibility": "Student; event-specific eligibility per competition",
       "id": "techfest-2026",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://www.techfest.org",
       "organization": "IIT Bombay",
       "source": "curated",
@@ -1403,8 +1387,7 @@
         "unknown"
       ],
       "title": "Techfest Competitions",
-      "type": "competition",
-      "last_verified": "2026-12-12"
+      "type": "competition"
     },
     {
       "curated": true,
@@ -1413,6 +1396,7 @@
       "eligibility": "UG student after 2nd year, PG or research scholar; application window 1st to 10th of every month",
       "id": "niti-aayog-internship-2026",
       "india_relevance": "india",
+      "last_verified": "2026-12-12",
       "link": "https://workforindia.niti.gov.in/intern/InternshipEntry/homepage.aspx",
       "organization": "NITI Aayog",
       "source": "curated",
@@ -1421,8 +1405,7 @@
         "internship"
       ],
       "title": "NITI Aayog Internship Scheme",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": true,
@@ -1431,6 +1414,7 @@
       "eligibility": "Engineering student from 6th semester, ME/MTech or MSc student; 60% aggregate or 6.32 CGPA",
       "id": "isro-internship-2026",
       "india_relevance": "india",
+      "last_verified": "2026-12-12",
       "link": "https://www.isro.gov.in",
       "organization": "ISRO / Department of Space",
       "source": "curated",
@@ -1439,8 +1423,7 @@
         "internship"
       ],
       "title": "ISRO Internship",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": true,
@@ -1449,6 +1432,7 @@
       "eligibility": "Student in the penultimate year of a degree in computer science or a related field",
       "id": "google-swe-internship-2027",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://careers.google.com",
       "organization": "Google",
       "source": "curated",
@@ -1457,8 +1441,7 @@
         "internship"
       ],
       "title": "Google Software Engineering Internship",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": true,
@@ -1467,6 +1450,7 @@
       "eligibility": "Student enrolled in a degree in computer science or a related field",
       "id": "microsoft-swe-internship-2027",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://careers.microsoft.com",
       "organization": "Microsoft",
       "source": "curated",
@@ -1475,8 +1459,7 @@
         "internship"
       ],
       "title": "Microsoft Software Engineering Internship",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": true,
@@ -1485,6 +1468,7 @@
       "eligibility": "Student enrolled in a degree in computer science or a related field",
       "id": "adobe-internship-2027",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://www.adobe.com",
       "organization": "Adobe",
       "source": "curated",
@@ -1493,8 +1477,7 @@
         "internship"
       ],
       "title": "Adobe Internship",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": true,
@@ -1503,6 +1486,7 @@
       "eligibility": "Student in the penultimate year of an undergraduate or postgraduate degree",
       "id": "goldman-sachs-internship-2027",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://www.goldmansachs.com",
       "organization": "Goldman Sachs",
       "source": "curated",
@@ -1511,8 +1495,7 @@
         "internship"
       ],
       "title": "Goldman Sachs Summer Internship",
-      "type": "internship",
-      "last_verified": "2026-12-12"
+      "type": "internship"
     },
     {
       "curated": true,
@@ -1521,6 +1504,7 @@
       "eligibility": "Student domiciled in Jammu and Kashmir or Ladakh; enrolled in a course outside the region through the scheme",
       "id": "pmsss-2026",
       "india_relevance": "unknown",
+      "last_verified": "2026-12-12",
       "link": "https://www.aicte-india.org",
       "organization": "AICTE",
       "source": "curated",
@@ -1529,8 +1513,7 @@
         "scholarship"
       ],
       "title": "PMSSS (Prime Minister's Special Scholarship Scheme)",
-      "type": "scholarship",
-      "last_verified": "2026-12-12"
+      "type": "scholarship"
     },
     {
       "curated": true,
@@ -1539,6 +1522,7 @@
       "eligibility": "Graduate in any discipline; Indian citizen or OCI card holder",
       "id": "teach-for-india-2027",
       "india_relevance": "india",
+      "last_verified": "2026-12-12",
       "link": "https://www.teachforindia.org",
       "organization": "Teach For India",
       "source": "curated",
@@ -1547,8 +1531,7 @@
         "fellowship"
       ],
       "title": "Teach For India Fellowship",
-      "type": "scholarship",
-      "last_verified": "2026-12-12"
+      "type": "scholarship"
     }
   ]
 }
